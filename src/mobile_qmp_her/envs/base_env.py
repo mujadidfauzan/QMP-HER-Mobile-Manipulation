@@ -46,11 +46,15 @@ class ThorGoalEnv(gym.Env):
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
         if options and "scenario_id" in options:
-            self.scenario = next((s for s in self.scenarios if s.id == options["scenario_id"]), None)
-            if self.scenario is None:
+            scenario = next((s for s in self.scenarios if s.id == options["scenario_id"]), None)
+            if scenario is None:
                 raise ValueError(f"Unknown scenario {options['scenario_id']}")
         else:
-            self.scenario = self.scenarios[self.np_random.integers(len(self.scenarios))]
+            scenario = self.scenarios[self.np_random.integers(len(self.scenarios))]
+        return self._reset_scenario(scenario)
+
+    def _reset_scenario(self, scenario):
+        self.scenario = scenario
         self.finished = False
         self.steps = 0
         self.picked = self.released = self.stable = False

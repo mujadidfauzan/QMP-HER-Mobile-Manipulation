@@ -77,16 +77,21 @@ class DiscreteSAC:
                 target_parameter.lerp_(parameter, self.tau)
         return {"critic_loss": critic_loss.item(), "actor_loss": actor_loss.item()}
 
-    def checkpoint(self):
+    def actor_checkpoint(self):
         return {
             "input_size": self.input_size,
             "action_count": self.action_count,
             "legal_actions": self.legal_actions.tolist(),
             "hidden_sizes": self.hidden_sizes,
+            "actor": self.actor.state_dict(),
+        }
+
+    def checkpoint(self):
+        return {
+            **self.actor_checkpoint(),
             "gamma": self.gamma,
             "alpha": self.alpha,
             "tau": self.tau,
-            "actor": self.actor.state_dict(),
             "critics": self.critics.state_dict(),
             "targets": self.targets.state_dict(),
             "actor_optimizer": self.actor_optimizer.state_dict(),

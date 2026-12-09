@@ -1,0 +1,8342 @@
+{
+  "purpose": "phase4-primitives",
+  "unity_commit": "f0825767cd50d69f666c7f282e54abfe58f1e917",
+  "qualification_seed": 401,
+  "splits": {
+    "train": [
+      {
+        "id": "floorplan1-navigation-01",
+        "task": "navigation",
+        "scene": "FloorPlan1",
+        "start": [
+          0.25,
+          0.900999128818512,
+          1.75
+        ],
+        "yaw_degrees": 240,
+        "goal": [
+          -0.5294229984283447,
+          1.3000004291534424,
+          4.188790321350098
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan1-navigation-02",
+        "task": "navigation",
+        "scene": "FloorPlan1",
+        "start": [
+          1.75,
+          0.900999128818512,
+          0.5
+        ],
+        "yaw_degrees": 180,
+        "goal": [
+          1.4000003337860107,
+          -1.0062179565429688,
+          3.665191411972046
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan1-navigation-03",
+        "task": "navigation",
+        "scene": "FloorPlan1",
+        "start": [
+          2.0,
+          0.900999128818512,
+          -1.0
+        ],
+        "yaw_degrees": 195,
+        "goal": [
+          1.2705904245376587,
+          -1.482962727546692,
+          4.71238899230957
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan1-navigation-04",
+        "task": "navigation",
+        "scene": "FloorPlan1",
+        "start": [
+          1.5,
+          0.900999128818512,
+          0.75
+        ],
+        "yaw_degrees": 30,
+        "goal": [
+          1.749999761581421,
+          1.183012843132019,
+          0.5235987901687622
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan1-navigation-05",
+        "task": "navigation",
+        "scene": "FloorPlan1",
+        "start": [
+          1.5,
+          0.900999128818512,
+          -0.75
+        ],
+        "yaw_degrees": 180,
+        "goal": [
+          1.6499998569488525,
+          0.4098077416419983,
+          3.665191411972046
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "id": "floorplan1-navigation-06",
+        "task": "navigation",
+        "scene": "FloorPlan1",
+        "start": [
+          0.75,
+          0.900999128818512,
+          -1.5
+        ],
+        "yaw_degrees": 0,
+        "goal": [
+          1.3562179803848267,
+          -0.6499997973442078,
+          1.0471975803375244
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan1-navigation-07",
+        "task": "navigation",
+        "scene": "FloorPlan1",
+        "start": [
+          2.0,
+          0.900999128818512,
+          0.75
+        ],
+        "yaw_degrees": 180,
+        "goal": [
+          2.0,
+          0.04999997466802597,
+          3.1415927410125732
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan1-navigation-08",
+        "task": "navigation",
+        "scene": "FloorPlan1",
+        "start": [
+          -0.5,
+          0.900999128818512,
+          1.5
+        ],
+        "yaw_degrees": 285,
+        "goal": [
+          -1.1761481761932373,
+          1.6294094324111938,
+          4.450589656829834
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "id": "floorplan1-navigation-09",
+        "task": "navigation",
+        "scene": "FloorPlan1",
+        "start": [
+          1.25,
+          0.900999128818512,
+          0.0
+        ],
+        "yaw_degrees": 15,
+        "goal": [
+          1.1811734437942505,
+          1.1091609001159668,
+          5.759586334228516
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan1-navigation-10",
+        "task": "navigation",
+        "scene": "FloorPlan1",
+        "start": [
+          1.25,
+          0.900999128818512,
+          1.75
+        ],
+        "yaw_degrees": 75,
+        "goal": [
+          1.732962727546692,
+          1.8794094324111938,
+          1.3089969158172607
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan1-navigation-11",
+        "task": "navigation",
+        "scene": "FloorPlan1",
+        "start": [
+          -0.5,
+          0.900999128818512,
+          1.25
+        ],
+        "yaw_degrees": 330,
+        "goal": [
+          -0.45000001788139343,
+          2.0294229984283447,
+          0.5235986113548279
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan1-navigation-12",
+        "task": "navigation",
+        "scene": "FloorPlan1",
+        "start": [
+          1.75,
+          0.900999128818512,
+          0.75
+        ],
+        "yaw_degrees": 300,
+        "goal": [
+          1.203589916229248,
+          1.296410322189331,
+          5.759586334228516
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan2-navigation-01",
+        "task": "navigation",
+        "scene": "FloorPlan2",
+        "start": [
+          -1.5,
+          0.9009992480278015,
+          2.75
+        ],
+        "yaw_degrees": 30,
+        "goal": [
+          -1.1500003337860107,
+          3.3562171459198,
+          0.5235987901687622
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan2-navigation-02",
+        "task": "navigation",
+        "scene": "FloorPlan2",
+        "start": [
+          1.0,
+          0.9009992480278015,
+          2.0
+        ],
+        "yaw_degrees": 0,
+        "goal": [
+          1.0499999523162842,
+          1.5133973360061646,
+          5.759586334228516
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "floorplan2-navigation-03",
+        "task": "navigation",
+        "scene": "FloorPlan2",
+        "start": [
+          0.0,
+          0.9009992480278015,
+          2.25
+        ],
+        "yaw_degrees": 225,
+        "goal": [
+          -1.1452409029006958,
+          1.5290234088897705,
+          4.450589656829834
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan2-navigation-04",
+        "task": "navigation",
+        "scene": "FloorPlan2",
+        "start": [
+          1.25,
+          0.9009992480278015,
+          1.0
+        ],
+        "yaw_degrees": 300,
+        "goal": [
+          0.7303845882415771,
+          1.299999713897705,
+          5.235987663269043
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan2-navigation-05",
+        "task": "navigation",
+        "scene": "FloorPlan2",
+        "start": [
+          -1.0,
+          0.9009992480278015,
+          2.5
+        ],
+        "yaw_degrees": 300,
+        "goal": [
+          -1.3464102745056152,
+          2.999999523162842,
+          -7.465465756695266e-08
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          0
+        ]
+      },
+      {
+        "id": "floorplan2-navigation-06",
+        "task": "navigation",
+        "scene": "FloorPlan2",
+        "start": [
+          -1.0,
+          0.9009992480278015,
+          2.5
+        ],
+        "yaw_degrees": 15,
+        "goal": [
+          -0.6515235900878906,
+          3.4141626358032227,
+          0.7853981852531433
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      {
+        "id": "floorplan2-navigation-07",
+        "task": "navigation",
+        "scene": "FloorPlan2",
+        "start": [
+          -0.25,
+          0.9009992480278015,
+          2.5
+        ],
+        "yaw_degrees": 15,
+        "goal": [
+          -0.042944759130477905,
+          3.2727413177490234,
+          0.2617994248867035
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan2-navigation-08",
+        "task": "navigation",
+        "scene": "FloorPlan2",
+        "start": [
+          -2.25,
+          0.9009992480278015,
+          2.25
+        ],
+        "yaw_degrees": 30,
+        "goal": [
+          -1.3704450130462646,
+          2.9249067306518555,
+          1.3089969158172607
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan2-navigation-09",
+        "task": "navigation",
+        "scene": "FloorPlan2",
+        "start": [
+          1.25,
+          0.9009992480278015,
+          0.75
+        ],
+        "yaw_degrees": 225,
+        "goal": [
+          1.2464466094970703,
+          -0.20977148413658142,
+          2.6179938316345215
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan2-navigation-10",
+        "task": "navigation",
+        "scene": "FloorPlan2",
+        "start": [
+          0.75,
+          0.9009992480278015,
+          -0.5
+        ],
+        "yaw_degrees": 60,
+        "goal": [
+          1.183012843132019,
+          -0.24999995529651642,
+          1.0471975803375244
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan2-navigation-11",
+        "task": "navigation",
+        "scene": "FloorPlan2",
+        "start": [
+          -0.25,
+          0.9009992480278015,
+          3.25
+        ],
+        "yaw_degrees": 240,
+        "goal": [
+          -1.3562180995941162,
+          2.9000003337860107,
+          4.71238899230957
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan2-navigation-12",
+        "task": "navigation",
+        "scene": "FloorPlan2",
+        "start": [
+          1.0,
+          0.9009992480278015,
+          -0.25
+        ],
+        "yaw_degrees": 345,
+        "goal": [
+          1.1705900430679321,
+          0.7525782585144043,
+          0.5235984921455383
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan3-navigation-01",
+        "task": "navigation",
+        "scene": "FloorPlan3",
+        "start": [
+          0.5,
+          1.123205542564392,
+          -0.25
+        ],
+        "yaw_degrees": 345,
+        "goal": [
+          0.29294443130493164,
+          0.5227406024932861,
+          6.021385192871094
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan3-navigation-02",
+        "task": "navigation",
+        "scene": "FloorPlan3",
+        "start": [
+          0.0,
+          1.123205542564392,
+          -1.0
+        ],
+        "yaw_degrees": 225,
+        "goal": [
+          0.07071080058813095,
+          -1.7778172492980957,
+          2.356194496154785
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan3-navigation-03",
+        "task": "navigation",
+        "scene": "FloorPlan3",
+        "start": [
+          0.25,
+          1.123205542564392,
+          -0.25
+        ],
+        "yaw_degrees": 270,
+        "goal": [
+          -0.5500001311302185,
+          0.15000000596046448,
+          4.510728857098911e-08
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan3-navigation-04",
+        "task": "navigation",
+        "scene": "FloorPlan3",
+        "start": [
+          -0.75,
+          1.123205542564392,
+          1.5
+        ],
+        "yaw_degrees": 60,
+        "goal": [
+          -0.3169872462749481,
+          1.749999761581421,
+          1.0471975803375244
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan3-navigation-05",
+        "task": "navigation",
+        "scene": "FloorPlan3",
+        "start": [
+          -0.25,
+          1.123205542564392,
+          0.25
+        ],
+        "yaw_degrees": 75,
+        "goal": [
+          0.4450949728488922,
+          0.5915414690971375,
+          0.7853981256484985
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "id": "floorplan3-navigation-06",
+        "task": "navigation",
+        "scene": "FloorPlan3",
+        "start": [
+          -0.25,
+          1.123205542564392,
+          0.5
+        ],
+        "yaw_degrees": 180,
+        "goal": [
+          -0.8295556306838989,
+          -0.5552912950515747,
+          4.450589656829834
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan3-navigation-07",
+        "task": "navigation",
+        "scene": "FloorPlan3",
+        "start": [
+          -0.5,
+          1.123205542564392,
+          -1.0
+        ],
+        "yaw_degrees": 330,
+        "goal": [
+          -0.9500001072883606,
+          -0.22057729959487915,
+          5.759586334228516
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan3-navigation-08",
+        "task": "navigation",
+        "scene": "FloorPlan3",
+        "start": [
+          0.0,
+          1.123205542564392,
+          -0.5
+        ],
+        "yaw_degrees": 285,
+        "goal": [
+          -0.850386381149292,
+          -0.00316716730594635,
+          6.02138614654541
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          0
+        ]
+      },
+      {
+        "id": "floorplan3-navigation-09",
+        "task": "navigation",
+        "scene": "FloorPlan3",
+        "start": [
+          -0.25,
+          1.123205542564392,
+          1.5
+        ],
+        "yaw_degrees": 90,
+        "goal": [
+          -1.0742640495300293,
+          1.9242639541625977,
+          2.356194496154785
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan3-navigation-10",
+        "task": "navigation",
+        "scene": "FloorPlan3",
+        "start": [
+          0.25,
+          1.123205542564392,
+          0.5
+        ],
+        "yaw_degrees": 195,
+        "goal": [
+          0.3794095814228058,
+          0.9829630255699158,
+          3.4033920764923096
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan3-navigation-11",
+        "task": "navigation",
+        "scene": "FloorPlan3",
+        "start": [
+          -0.75,
+          1.123205542564392,
+          -0.75
+        ],
+        "yaw_degrees": 165,
+        "goal": [
+          0.08143988996744156,
+          -1.5107285976409912,
+          1.8325954675674438
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan3-navigation-12",
+        "task": "navigation",
+        "scene": "FloorPlan3",
+        "start": [
+          -0.5,
+          1.123205542564392,
+          -1.0
+        ],
+        "yaw_degrees": 30,
+        "goal": [
+          -0.2794094383716583,
+          0.08918081969022751,
+          6.02138614654541
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan4-navigation-01",
+        "task": "navigation",
+        "scene": "FloorPlan4",
+        "start": [
+          -1.5,
+          0.9009998440742493,
+          1.25
+        ],
+        "yaw_degrees": 330,
+        "goal": [
+          -1.9000005722045898,
+          1.9428205490112305,
+          5.759586334228516
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan4-navigation-02",
+        "task": "navigation",
+        "scene": "FloorPlan4",
+        "start": [
+          -2.5,
+          0.9009998440742493,
+          2.0
+        ],
+        "yaw_degrees": 75,
+        "goal": [
+          -3.659111976623535,
+          1.8447086811065674,
+          1.832595705986023
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan4-navigation-03",
+        "task": "navigation",
+        "scene": "FloorPlan4",
+        "start": [
+          -2.25,
+          0.9009998440742493,
+          1.5
+        ],
+        "yaw_degrees": 75,
+        "goal": [
+          -3.0227413177490234,
+          1.092944860458374,
+          -4.510728857098911e-08
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "id": "floorplan4-navigation-04",
+        "task": "navigation",
+        "scene": "FloorPlan4",
+        "start": [
+          -1.25,
+          0.9009998440742493,
+          2.5
+        ],
+        "yaw_degrees": 225,
+        "goal": [
+          -1.603553295135498,
+          2.146446704864502,
+          3.9269907474517822
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan4-navigation-05",
+        "task": "navigation",
+        "scene": "FloorPlan4",
+        "start": [
+          -2.5,
+          0.9009998440742493,
+          1.5
+        ],
+        "yaw_degrees": 120,
+        "goal": [
+          -2.3035900592803955,
+          1.0401920080184937,
+          3.665191411972046
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0
+        ]
+      },
+      {
+        "id": "floorplan4-navigation-06",
+        "task": "navigation",
+        "scene": "FloorPlan4",
+        "start": [
+          -2.25,
+          0.9009998440742493,
+          2.0
+        ],
+        "yaw_degrees": 315,
+        "goal": [
+          -2.2328429222106934,
+          2.802457332611084,
+          0.5235986709594727
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan4-navigation-07",
+        "task": "navigation",
+        "scene": "FloorPlan4",
+        "start": [
+          -2.25,
+          0.9009998440742493,
+          1.75
+        ],
+        "yaw_degrees": 150,
+        "goal": [
+          -2.0500001907348633,
+          1.4035897254943848,
+          2.6179938316345215
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan4-navigation-08",
+        "task": "navigation",
+        "scene": "FloorPlan4",
+        "start": [
+          -2.25,
+          0.9009998440742493,
+          2.75
+        ],
+        "yaw_degrees": 105,
+        "goal": [
+          -1.520444631576538,
+          2.854515314102173,
+          0.5235987305641174
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "id": "floorplan4-navigation-09",
+        "task": "navigation",
+        "scene": "FloorPlan4",
+        "start": [
+          -3.25,
+          0.9009998440742493,
+          1.75
+        ],
+        "yaw_degrees": 270,
+        "goal": [
+          -1.8303859233856201,
+          2.049999713897705,
+          4.188790321350098
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan4-navigation-10",
+        "task": "navigation",
+        "scene": "FloorPlan4",
+        "start": [
+          -2.5,
+          0.9009998440742493,
+          2.0
+        ],
+        "yaw_degrees": 165,
+        "goal": [
+          -2.34470796585083,
+          1.4204447269439697,
+          2.879793167114258
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan4-navigation-11",
+        "task": "navigation",
+        "scene": "FloorPlan4",
+        "start": [
+          -2.0,
+          0.9009998440742493,
+          1.25
+        ],
+        "yaw_degrees": 270,
+        "goal": [
+          -2.499999523162842,
+          1.9500001668930054,
+          4.510728857098911e-08
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan4-navigation-12",
+        "task": "navigation",
+        "scene": "FloorPlan4",
+        "start": [
+          -1.25,
+          0.9009998440742493,
+          3.0
+        ],
+        "yaw_degrees": 270,
+        "goal": [
+          -2.0999999046325684,
+          2.3937828540802,
+          3.665191411972046
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan5-navigation-01",
+        "task": "navigation",
+        "scene": "FloorPlan5",
+        "start": [
+          -0.5,
+          0.9009991884231567,
+          -0.75
+        ],
+        "yaw_degrees": 345,
+        "goal": [
+          -0.6035277843475342,
+          -0.3636297583580017,
+          6.021385192871094
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan5-navigation-02",
+        "task": "navigation",
+        "scene": "FloorPlan5",
+        "start": [
+          0.25,
+          0.9009991884231567,
+          -0.5
+        ],
+        "yaw_degrees": 30,
+        "goal": [
+          0.5085787773132324,
+          0.3342416286468506,
+          5.497786998748779
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "id": "floorplan5-navigation-03",
+        "task": "navigation",
+        "scene": "FloorPlan5",
+        "start": [
+          2.0,
+          0.9009991884231567,
+          1.25
+        ],
+        "yaw_degrees": 180,
+        "goal": [
+          1.750000238418579,
+          0.3169870376586914,
+          3.665191411972046
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan5-navigation-04",
+        "task": "navigation",
+        "scene": "FloorPlan5",
+        "start": [
+          -0.25,
+          0.9009991884231567,
+          1.5
+        ],
+        "yaw_degrees": 270,
+        "goal": [
+          -0.8500001430511475,
+          1.5,
+          4.71238899230957
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan5-navigation-05",
+        "task": "navigation",
+        "scene": "FloorPlan5",
+        "start": [
+          1.0,
+          0.9009991884231567,
+          0.25
+        ],
+        "yaw_degrees": 75,
+        "goal": [
+          1.5795552730560303,
+          1.00529146194458,
+          -4.510728857098911e-08
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan5-navigation-06",
+        "task": "navigation",
+        "scene": "FloorPlan5",
+        "start": [
+          1.25,
+          0.9009991884231567,
+          1.75
+        ],
+        "yaw_degrees": 135,
+        "goal": [
+          2.060634136199951,
+          1.2222084999084473,
+          1.832595705986023
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan5-navigation-07",
+        "task": "navigation",
+        "scene": "FloorPlan5",
+        "start": [
+          1.5,
+          0.9009991884231567,
+          0.5
+        ],
+        "yaw_degrees": 75,
+        "goal": [
+          0.920444667339325,
+          0.3447086811065674,
+          1.3089969158172607
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan5-navigation-08",
+        "task": "navigation",
+        "scene": "FloorPlan5",
+        "start": [
+          0.5,
+          0.9009991884231567,
+          0.25
+        ],
+        "yaw_degrees": 345,
+        "goal": [
+          0.44315969944000244,
+          -0.5416874885559082,
+          0.7853979468345642
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "id": "floorplan5-navigation-09",
+        "task": "navigation",
+        "scene": "FloorPlan5",
+        "start": [
+          0.25,
+          0.9009991884231567,
+          1.5
+        ],
+        "yaw_degrees": 120,
+        "goal": [
+          0.7526900768280029,
+          0.763629138469696,
+          3.4033920764923096
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan5-navigation-10",
+        "task": "navigation",
+        "scene": "FloorPlan5",
+        "start": [
+          2.0,
+          0.9009991884231567,
+          1.75
+        ],
+        "yaw_degrees": 150,
+        "goal": [
+          2.1999998092651367,
+          1.4035897254943848,
+          2.6179938316345215
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan5-navigation-11",
+        "task": "navigation",
+        "scene": "FloorPlan5",
+        "start": [
+          0.25,
+          0.9009991884231567,
+          -0.75
+        ],
+        "yaw_degrees": 255,
+        "goal": [
+          -0.38825422525405884,
+          -0.2998538911342621,
+          6.02138614654541
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan5-navigation-12",
+        "task": "navigation",
+        "scene": "FloorPlan5",
+        "start": [
+          -0.5,
+          0.9009991884231567,
+          -0.5
+        ],
+        "yaw_degrees": 330,
+        "goal": [
+          -0.10176366567611694,
+          -1.4726078510284424,
+          0.26179924607276917
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3
+        ]
+      },
+      {
+        "id": "floorplan6-navigation-01",
+        "task": "navigation",
+        "scene": "FloorPlan6",
+        "start": [
+          1.5,
+          0.9009991884231567,
+          1.5
+        ],
+        "yaw_degrees": 180,
+        "goal": [
+          1.5,
+          2.1999998092651367,
+          3.1415927410125732
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan6-navigation-02",
+        "task": "navigation",
+        "scene": "FloorPlan6",
+        "start": [
+          -1.5,
+          0.9009991884231567,
+          0.5
+        ],
+        "yaw_degrees": 15,
+        "goal": [
+          -1.1188267469406128,
+          1.1761481761932373,
+          1.5707963705062866
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0
+        ]
+      },
+      {
+        "id": "floorplan6-navigation-03",
+        "task": "navigation",
+        "scene": "FloorPlan6",
+        "start": [
+          -1.0,
+          0.9009991884231567,
+          -0.5
+        ],
+        "yaw_degrees": 105,
+        "goal": [
+          0.1091608926653862,
+          -0.4311731457710266,
+          1.0471974611282349
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan6-navigation-04",
+        "task": "navigation",
+        "scene": "FloorPlan6",
+        "start": [
+          -1.0,
+          0.9009991884231567,
+          2.25
+        ],
+        "yaw_degrees": 135,
+        "goal": [
+          -1.4949746131896973,
+          2.7449746131896973,
+          2.356194496154785
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan6-navigation-05",
+        "task": "navigation",
+        "scene": "FloorPlan6",
+        "start": [
+          0.75,
+          0.9009991884231567,
+          -0.5
+        ],
+        "yaw_degrees": 315,
+        "goal": [
+          0.5448030233383179,
+          0.07262039929628372,
+          0.26179930567741394
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          0
+        ]
+      },
+      {
+        "id": "floorplan6-navigation-06",
+        "task": "navigation",
+        "scene": "FloorPlan6",
+        "start": [
+          -1.75,
+          0.9009991884231567,
+          0.0
+        ],
+        "yaw_degrees": 135,
+        "goal": [
+          -0.9245070219039917,
+          -0.4156855344772339,
+          1.0471974611282349
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan6-navigation-07",
+        "task": "navigation",
+        "scene": "FloorPlan6",
+        "start": [
+          0.0,
+          0.9009991884231567,
+          -0.75
+        ],
+        "yaw_degrees": 90,
+        "goal": [
+          0.40000006556510925,
+          -0.75,
+          1.5707963705062866
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan6-navigation-08",
+        "task": "navigation",
+        "scene": "FloorPlan6",
+        "start": [
+          -0.25,
+          0.9009991884231567,
+          -0.5
+        ],
+        "yaw_degrees": 30,
+        "goal": [
+          -1.1196154356002808,
+          -0.8062177896499634,
+          2.094395160675049
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan6-navigation-09",
+        "task": "navigation",
+        "scene": "FloorPlan6",
+        "start": [
+          -1.5,
+          0.9009991884231567,
+          -1.25
+        ],
+        "yaw_degrees": 90,
+        "goal": [
+          -0.5999997854232788,
+          -0.7499998807907104,
+          -4.510728857098911e-08
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan6-navigation-10",
+        "task": "navigation",
+        "scene": "FloorPlan6",
+        "start": [
+          -0.25,
+          0.9009991884231567,
+          -1.25
+        ],
+        "yaw_degrees": 0,
+        "goal": [
+          -0.25,
+          -0.8499999046325684,
+          0.0
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan6-navigation-11",
+        "task": "navigation",
+        "scene": "FloorPlan6",
+        "start": [
+          -1.75,
+          0.9009991884231567,
+          1.75
+        ],
+        "yaw_degrees": 330,
+        "goal": [
+          -1.8535529375076294,
+          0.9634338617324829,
+          0.7853981256484985
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan6-navigation-12",
+        "task": "navigation",
+        "scene": "FloorPlan6",
+        "start": [
+          -0.25,
+          0.9009991884231567,
+          -1.5
+        ],
+        "yaw_degrees": 330,
+        "goal": [
+          -1.0696154832839966,
+          -0.6803849339485168,
+          5.235987663269043
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan1-reaching-01",
+        "task": "reaching",
+        "scene": "FloorPlan1",
+        "start": [
+          0.5,
+          0.900999128818512,
+          -1.5
+        ],
+        "yaw_degrees": 120,
+        "goal": [
+          0.7002116441726685,
+          1.3189992904663086,
+          -2.0532238483428955
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          4,
+          5,
+          8,
+          6,
+          11,
+          7,
+          4
+        ]
+      },
+      {
+        "id": "floorplan1-reaching-02",
+        "task": "reaching",
+        "scene": "FloorPlan1",
+        "start": [
+          1.25,
+          0.900999128818512,
+          0.0
+        ],
+        "yaw_degrees": 165,
+        "goal": [
+          1.1099146604537964,
+          1.3689990043640137,
+          -0.5551776885986328
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          7,
+          8,
+          11,
+          8,
+          9,
+          5,
+          6,
+          8,
+          8
+        ]
+      },
+      {
+        "id": "floorplan1-reaching-03",
+        "task": "reaching",
+        "scene": "FloorPlan1",
+        "start": [
+          -1.0,
+          0.900999128818512,
+          -1.75
+        ],
+        "yaw_degrees": 210,
+        "goal": [
+          -1.4233248233795166,
+          1.3769991397857666,
+          -2.0252127647399902
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          11,
+          11,
+          5,
+          7,
+          7,
+          5,
+          10,
+          6,
+          8
+        ]
+      },
+      {
+        "id": "floorplan1-reaching-04",
+        "task": "reaching",
+        "scene": "FloorPlan1",
+        "start": [
+          -1.0,
+          0.900999128818512,
+          1.5
+        ],
+        "yaw_degrees": 135,
+        "goal": [
+          -1.0558617115020752,
+          1.2339993715286255,
+          0.878449559211731
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          11,
+          11,
+          4,
+          6,
+          11,
+          10,
+          4,
+          4,
+          8
+        ]
+      },
+      {
+        "id": "floorplan1-reaching-05",
+        "task": "reaching",
+        "scene": "FloorPlan1",
+        "start": [
+          1.5,
+          0.900999128818512,
+          -0.5
+        ],
+        "yaw_degrees": 345,
+        "goal": [
+          1.7754991054534912,
+          1.5189993381500244,
+          -0.06383350491523743
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          11,
+          10,
+          6,
+          10,
+          6,
+          4
+        ]
+      },
+      {
+        "id": "floorplan1-reaching-06",
+        "task": "reaching",
+        "scene": "FloorPlan1",
+        "start": [
+          1.0,
+          0.900999128818512,
+          1.75
+        ],
+        "yaw_degrees": 225,
+        "goal": [
+          0.4491615295410156,
+          1.2689990997314453,
+          1.6644399166107178
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          11,
+          8,
+          7,
+          8
+        ]
+      },
+      {
+        "id": "floorplan1-reaching-07",
+        "task": "reaching",
+        "scene": "FloorPlan1",
+        "start": [
+          1.75,
+          0.900999128818512,
+          0.75
+        ],
+        "yaw_degrees": 270,
+        "goal": [
+          1.3999998569488525,
+          1.1839993000030518,
+          1.4290030002593994
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          4,
+          4,
+          7,
+          4,
+          4,
+          4,
+          4,
+          11,
+          4
+        ]
+      },
+      {
+        "id": "floorplan1-reaching-08",
+        "task": "reaching",
+        "scene": "FloorPlan1",
+        "start": [
+          -1.0,
+          0.900999128818512,
+          -0.5
+        ],
+        "yaw_degrees": 210,
+        "goal": [
+          -1.3300225734710693,
+          1.3189990520477295,
+          -0.7136104106903076
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          8,
+          5,
+          5,
+          5,
+          9,
+          7
+        ]
+      },
+      {
+        "id": "floorplan1-reaching-09",
+        "task": "reaching",
+        "scene": "FloorPlan1",
+        "start": [
+          2.0,
+          0.900999128818512,
+          0.0
+        ],
+        "yaw_degrees": 135,
+        "goal": [
+          2.120915174484253,
+          1.5269992351531982,
+          -0.4447745084762573
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          7,
+          8,
+          9,
+          6,
+          5,
+          11,
+          10,
+          8,
+          5,
+          6
+        ]
+      },
+      {
+        "id": "floorplan1-reaching-10",
+        "task": "reaching",
+        "scene": "FloorPlan1",
+        "start": [
+          1.75,
+          0.900999128818512,
+          0.25
+        ],
+        "yaw_degrees": 15,
+        "goal": [
+          2.148902416229248,
+          1.2689990997314453,
+          0.6607524156570435
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          7,
+          8,
+          8,
+          11
+        ]
+      },
+      {
+        "id": "floorplan1-reaching-11",
+        "task": "reaching",
+        "scene": "FloorPlan1",
+        "start": [
+          0.25,
+          0.900999128818512,
+          -1.75
+        ],
+        "yaw_degrees": 120,
+        "goal": [
+          0.38860884308815,
+          1.6769993305206299,
+          -2.2099223136901855
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          8,
+          9,
+          6,
+          10,
+          4,
+          10,
+          5
+        ]
+      },
+      {
+        "id": "floorplan1-reaching-12",
+        "task": "reaching",
+        "scene": "FloorPlan1",
+        "start": [
+          -0.5,
+          0.900999128818512,
+          2.0
+        ],
+        "yaw_degrees": 60,
+        "goal": [
+          -0.032391250133514404,
+          1.5689990520477295,
+          1.8900775909423828
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          7,
+          8,
+          6,
+          6,
+          4,
+          6,
+          5,
+          9,
+          10,
+          6
+        ]
+      },
+      {
+        "id": "floorplan2-reaching-01",
+        "task": "reaching",
+        "scene": "FloorPlan2",
+        "start": [
+          -2.0,
+          0.9009992480278015,
+          3.0
+        ],
+        "yaw_degrees": 180,
+        "goal": [
+          -2.17900013923645,
+          1.4769991636276245,
+          2.6500000953674316
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          5
+        ]
+      },
+      {
+        "id": "floorplan2-reaching-02",
+        "task": "reaching",
+        "scene": "FloorPlan2",
+        "start": [
+          0.0,
+          0.9009992480278015,
+          2.0
+        ],
+        "yaw_degrees": 285,
+        "goal": [
+          -0.2882780134677887,
+          1.7769989967346191,
+          2.4696133136749268
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          10,
+          8,
+          6,
+          6,
+          6,
+          4
+        ]
+      },
+      {
+        "id": "floorplan2-reaching-03",
+        "task": "reaching",
+        "scene": "FloorPlan2",
+        "start": [
+          -2.5,
+          0.9009992480278015,
+          2.25
+        ],
+        "yaw_degrees": 240,
+        "goal": [
+          -2.9109108448028564,
+          1.1839990615844727,
+          2.1617178916931152
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          7,
+          7,
+          6,
+          7,
+          5,
+          5,
+          10,
+          8
+        ]
+      },
+      {
+        "id": "floorplan2-reaching-04",
+        "task": "reaching",
+        "scene": "FloorPlan2",
+        "start": [
+          0.5,
+          0.9009992480278015,
+          3.25
+        ],
+        "yaw_degrees": 120,
+        "goal": [
+          0.5636090636253357,
+          1.5769991874694824,
+          2.6601734161376953
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          6,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "floorplan2-reaching-05",
+        "task": "reaching",
+        "scene": "FloorPlan2",
+        "start": [
+          0.25,
+          0.9009992480278015,
+          3.25
+        ],
+        "yaw_degrees": 180,
+        "goal": [
+          -0.029000014066696167,
+          1.6269991397857666,
+          2.9000000953674316
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          6,
+          10,
+          8,
+          5
+        ]
+      },
+      {
+        "id": "floorplan2-reaching-06",
+        "task": "reaching",
+        "scene": "FloorPlan2",
+        "start": [
+          -1.75,
+          0.9009992480278015,
+          2.75
+        ],
+        "yaw_degrees": 120,
+        "goal": [
+          -1.5997883081436157,
+          1.183998942375183,
+          2.110173463821411
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          4,
+          8,
+          4,
+          7,
+          11,
+          6,
+          11,
+          10,
+          4
+        ]
+      },
+      {
+        "id": "floorplan2-reaching-07",
+        "task": "reaching",
+        "scene": "FloorPlan2",
+        "start": [
+          0.75,
+          0.9009992480278015,
+          -0.25
+        ],
+        "yaw_degrees": 60,
+        "goal": [
+          1.3542112112045288,
+          1.5769989490509033,
+          -0.39652496576309204
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          8,
+          8,
+          7,
+          6,
+          4,
+          10
+        ]
+      },
+      {
+        "id": "floorplan2-reaching-08",
+        "task": "reaching",
+        "scene": "FloorPlan2",
+        "start": [
+          1.25,
+          0.9009992480278015,
+          0.25
+        ],
+        "yaw_degrees": 135,
+        "goal": [
+          1.3355603218078613,
+          1.133998990058899,
+          -0.3715518116950989
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          9,
+          8,
+          5,
+          4,
+          8,
+          8,
+          7,
+          11,
+          4
+        ]
+      },
+      {
+        "id": "floorplan2-reaching-09",
+        "task": "reaching",
+        "scene": "FloorPlan2",
+        "start": [
+          -0.25,
+          0.9009992480278015,
+          2.0
+        ],
+        "yaw_degrees": 240,
+        "goal": [
+          -0.7859129905700684,
+          1.5769990682601929,
+          2.128223419189453
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          5,
+          6,
+          6,
+          11,
+          4,
+          8,
+          8,
+          4
+        ]
+      },
+      {
+        "id": "floorplan2-reaching-10",
+        "task": "reaching",
+        "scene": "FloorPlan2",
+        "start": [
+          -1.75,
+          0.9009992480278015,
+          2.25
+        ],
+        "yaw_degrees": 45,
+        "goal": [
+          -1.234519124031067,
+          1.218998908996582,
+          2.3002045154571533
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          11,
+          11,
+          11,
+          7
+        ]
+      },
+      {
+        "id": "floorplan2-reaching-11",
+        "task": "reaching",
+        "scene": "FloorPlan2",
+        "start": [
+          -0.75,
+          0.9009992480278015,
+          1.5
+        ],
+        "yaw_degrees": 120,
+        "goal": [
+          -0.5430892705917358,
+          1.1689988374710083,
+          1.0583782196044922
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          10,
+          11,
+          11,
+          8,
+          5,
+          11,
+          11,
+          4,
+          11
+        ]
+      },
+      {
+        "id": "floorplan2-reaching-12",
+        "task": "reaching",
+        "scene": "FloorPlan2",
+        "start": [
+          1.0,
+          0.9009992480278015,
+          -0.5
+        ],
+        "yaw_degrees": 90,
+        "goal": [
+          1.4000024795532227,
+          1.2769991159439087,
+          -0.8790026307106018
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          11,
+          7,
+          8,
+          7,
+          4,
+          7,
+          4,
+          11
+        ]
+      },
+      {
+        "id": "floorplan3-reaching-01",
+        "task": "reaching",
+        "scene": "FloorPlan3",
+        "start": [
+          -0.75,
+          1.123205542564392,
+          2.0
+        ],
+        "yaw_degrees": 45,
+        "goal": [
+          -0.19916367530822754,
+          1.3562054634094238,
+          2.085559844970703
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          7,
+          10,
+          11,
+          11,
+          6,
+          8,
+          9,
+          7,
+          8
+        ]
+      },
+      {
+        "id": "floorplan3-reaching-02",
+        "task": "reaching",
+        "scene": "FloorPlan3",
+        "start": [
+          0.25,
+          1.123205542564392,
+          0.5
+        ],
+        "yaw_degrees": 120,
+        "goal": [
+          0.3636090159416199,
+          1.6062054634094238,
+          -0.0032241344451904297
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          4,
+          4,
+          10,
+          5,
+          10
+        ]
+      },
+      {
+        "id": "floorplan3-reaching-03",
+        "task": "reaching",
+        "scene": "FloorPlan3",
+        "start": [
+          -0.5,
+          1.123205542564392,
+          1.0
+        ],
+        "yaw_degrees": 300,
+        "goal": [
+          -0.7069104313850403,
+          1.599205493927002,
+          1.4416213035583496
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          7,
+          8,
+          5,
+          5
+        ]
+      },
+      {
+        "id": "floorplan3-reaching-04",
+        "task": "reaching",
+        "scene": "FloorPlan3",
+        "start": [
+          0.0,
+          1.123205542564392,
+          -0.25
+        ],
+        "yaw_degrees": 15,
+        "goal": [
+          0.38596194982528687,
+          1.6412055492401123,
+          0.11245617270469666
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          7,
+          10,
+          6,
+          6,
+          4,
+          8,
+          7,
+          5,
+          5
+        ]
+      },
+      {
+        "id": "floorplan3-reaching-05",
+        "task": "reaching",
+        "scene": "FloorPlan3",
+        "start": [
+          -0.75,
+          1.123205542564392,
+          2.0
+        ],
+        "yaw_degrees": 105,
+        "goal": [
+          -0.4841368496417999,
+          1.441205620765686,
+          1.6399202346801758
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          10,
+          9,
+          5,
+          11,
+          7,
+          5,
+          11,
+          11,
+          4
+        ]
+      },
+      {
+        "id": "floorplan3-reaching-06",
+        "task": "reaching",
+        "scene": "FloorPlan3",
+        "start": [
+          0.25,
+          1.123205542564392,
+          0.5
+        ],
+        "yaw_degrees": 225,
+        "goal": [
+          -0.19477111101150513,
+          1.7992055416107178,
+          0.44979506731033325
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          5,
+          6,
+          9
+        ]
+      },
+      {
+        "id": "floorplan3-reaching-07",
+        "task": "reaching",
+        "scene": "FloorPlan3",
+        "start": [
+          -0.75,
+          1.123205542564392,
+          0.0
+        ],
+        "yaw_degrees": 90,
+        "goal": [
+          -0.3999994695186615,
+          1.3562054634094238,
+          -0.37900105118751526
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          11
+        ]
+      },
+      {
+        "id": "floorplan3-reaching-08",
+        "task": "reaching",
+        "scene": "FloorPlan3",
+        "start": [
+          -0.5,
+          1.123205542564392,
+          1.25
+        ],
+        "yaw_degrees": 75,
+        "goal": [
+          -0.07677429914474487,
+          1.7412054538726807,
+          1.0227971076965332
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          8,
+          8,
+          6,
+          10,
+          9,
+          10,
+          9
+        ]
+      },
+      {
+        "id": "floorplan3-reaching-09",
+        "task": "reaching",
+        "scene": "FloorPlan3",
+        "start": [
+          -1.0,
+          1.123205542564392,
+          0.5
+        ],
+        "yaw_degrees": 330,
+        "goal": [
+          -1.0199815034866333,
+          1.3062055110931396,
+          0.8926091194152832
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          11,
+          6,
+          11,
+          11,
+          5,
+          7,
+          7,
+          5,
+          5,
+          10
+        ]
+      },
+      {
+        "id": "floorplan3-reaching-10",
+        "task": "reaching",
+        "scene": "FloorPlan3",
+        "start": [
+          -0.5,
+          1.123205542564392,
+          0.75
+        ],
+        "yaw_degrees": 210,
+        "goal": [
+          -0.9666256308555603,
+          1.406205415725708,
+          0.4997865557670593
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          6,
+          8,
+          5,
+          8,
+          11,
+          9,
+          7,
+          11,
+          8
+        ]
+      },
+      {
+        "id": "floorplan3-reaching-11",
+        "task": "reaching",
+        "scene": "FloorPlan3",
+        "start": [
+          0.0,
+          1.123205542564392,
+          0.0
+        ],
+        "yaw_degrees": 315,
+        "goal": [
+          0.020506054162979126,
+          1.649205207824707,
+          0.5861913561820984
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          7,
+          6,
+          6,
+          4,
+          5,
+          11,
+          4,
+          11,
+          4
+        ]
+      },
+      {
+        "id": "floorplan3-reaching-12",
+        "task": "reaching",
+        "scene": "FloorPlan3",
+        "start": [
+          -1.0,
+          1.123205542564392,
+          0.0
+        ],
+        "yaw_degrees": 315,
+        "goal": [
+          -1.0855600833892822,
+          1.55620539188385,
+          0.4094148278236389
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          5,
+          4,
+          5,
+          11,
+          10,
+          5
+        ]
+      },
+      {
+        "id": "floorplan4-reaching-01",
+        "task": "reaching",
+        "scene": "FloorPlan4",
+        "start": [
+          -0.25,
+          0.9009998440742493,
+          1.0
+        ],
+        "yaw_degrees": 285,
+        "goal": [
+          -0.5029222369194031,
+          1.6269996166229248,
+          1.408375859260559
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          10
+        ]
+      },
+      {
+        "id": "floorplan4-reaching-02",
+        "task": "reaching",
+        "scene": "FloorPlan4",
+        "start": [
+          -2.75,
+          0.9009998440742493,
+          1.75
+        ],
+        "yaw_degrees": 315,
+        "goal": [
+          -2.694138526916504,
+          1.2839999198913574,
+          2.3008360862731934
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          4,
+          6
+        ]
+      },
+      {
+        "id": "floorplan4-reaching-03",
+        "task": "reaching",
+        "scene": "FloorPlan4",
+        "start": [
+          -2.75,
+          0.9009998440742493,
+          1.75
+        ],
+        "yaw_degrees": 105,
+        "goal": [
+          -2.435840129852295,
+          1.3339998722076416,
+          1.3769794702529907
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          11,
+          11,
+          5,
+          10,
+          8,
+          10,
+          9,
+          6
+        ]
+      },
+      {
+        "id": "floorplan4-reaching-04",
+        "task": "reaching",
+        "scene": "FloorPlan4",
+        "start": [
+          -2.0,
+          0.9009998440742493,
+          1.75
+        ],
+        "yaw_degrees": 240,
+        "goal": [
+          -2.4859111309051514,
+          1.4689998626708984,
+          1.791621208190918
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          11,
+          6,
+          6,
+          10,
+          8
+        ]
+      },
+      {
+        "id": "floorplan4-reaching-05",
+        "task": "reaching",
+        "scene": "FloorPlan4",
+        "start": [
+          -3.0,
+          0.9009998440742493,
+          1.75
+        ],
+        "yaw_degrees": 210,
+        "goal": [
+          -3.509927749633789,
+          1.7770003080368042,
+          1.5247881412506104
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          10,
+          6,
+          7,
+          10,
+          6,
+          10,
+          8,
+          10,
+          8
+        ]
+      },
+      {
+        "id": "floorplan4-reaching-06",
+        "task": "reaching",
+        "scene": "FloorPlan4",
+        "start": [
+          -2.25,
+          0.9009998440742493,
+          2.75
+        ],
+        "yaw_degrees": 120,
+        "goal": [
+          -1.9997884035110474,
+          1.319000005722046,
+          2.283378839492798
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          8,
+          7,
+          6,
+          8,
+          7,
+          5
+        ]
+      },
+      {
+        "id": "floorplan4-reaching-07",
+        "task": "reaching",
+        "scene": "FloorPlan4",
+        "start": [
+          -3.5,
+          0.9009998440742493,
+          1.25
+        ],
+        "yaw_degrees": 300,
+        "goal": [
+          -3.6136088371276855,
+          1.3839995861053467,
+          1.7532236576080322
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          10,
+          6,
+          4
+        ]
+      },
+      {
+        "id": "floorplan4-reaching-08",
+        "task": "reaching",
+        "scene": "FloorPlan4",
+        "start": [
+          -3.25,
+          0.9009998440742493,
+          1.5
+        ],
+        "yaw_degrees": 30,
+        "goal": [
+          -2.703474998474121,
+          1.3189998865127563,
+          1.5886088609695435
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          11,
+          4
+        ]
+      },
+      {
+        "id": "floorplan4-reaching-09",
+        "task": "reaching",
+        "scene": "FloorPlan4",
+        "start": [
+          -1.5,
+          0.9009998440742493,
+          2.25
+        ],
+        "yaw_degrees": 75,
+        "goal": [
+          -0.9801821112632751,
+          1.6770001649856567,
+          2.0486788749694824
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          11,
+          6,
+          5,
+          10,
+          8,
+          4,
+          8,
+          6,
+          10,
+          10
+        ]
+      },
+      {
+        "id": "floorplan4-reaching-10",
+        "task": "reaching",
+        "scene": "FloorPlan4",
+        "start": [
+          -3.0,
+          0.9009998440742493,
+          1.75
+        ],
+        "yaw_degrees": 75,
+        "goal": [
+          -2.563833713531494,
+          1.5189999341964722,
+          1.4745007753372192
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          6,
+          4,
+          10
+        ]
+      },
+      {
+        "id": "floorplan4-reaching-11",
+        "task": "reaching",
+        "scene": "FloorPlan4",
+        "start": [
+          -1.25,
+          0.9009998440742493,
+          3.25
+        ],
+        "yaw_degrees": 90,
+        "goal": [
+          -0.8999990224838257,
+          1.626999855041504,
+          2.9709999561309814
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          7,
+          6,
+          5,
+          6
+        ]
+      },
+      {
+        "id": "floorplan4-reaching-12",
+        "task": "reaching",
+        "scene": "FloorPlan4",
+        "start": [
+          -2.5,
+          0.9009998440742493,
+          2.25
+        ],
+        "yaw_degrees": 60,
+        "goal": [
+          -2.107391357421875,
+          1.3839998245239258,
+          2.269981622695923
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          6,
+          5,
+          5,
+          6
+        ]
+      },
+      {
+        "id": "floorplan5-reaching-01",
+        "task": "reaching",
+        "scene": "FloorPlan5",
+        "start": [
+          2.0,
+          0.9009991884231567,
+          0.75
+        ],
+        "yaw_degrees": 45,
+        "goal": [
+          2.480125665664673,
+          1.476999044418335,
+          0.9062705039978027
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          7,
+          8,
+          5,
+          6
+        ]
+      },
+      {
+        "id": "floorplan5-reaching-02",
+        "task": "reaching",
+        "scene": "FloorPlan5",
+        "start": [
+          -0.5,
+          0.9009991884231567,
+          -0.25
+        ],
+        "yaw_degrees": 300,
+        "goal": [
+          -0.7319101095199585,
+          1.4269989728927612,
+          0.14832061529159546
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          7,
+          5,
+          10,
+          8,
+          8,
+          11,
+          9
+        ]
+      },
+      {
+        "id": "floorplan5-reaching-03",
+        "task": "reaching",
+        "scene": "FloorPlan5",
+        "start": [
+          0.5,
+          0.9009991884231567,
+          0.0
+        ],
+        "yaw_degrees": 45,
+        "goal": [
+          1.0861918926239014,
+          1.3839991092681885,
+          0.12091507017612457
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          8,
+          10,
+          6,
+          8
+        ]
+      },
+      {
+        "id": "floorplan5-reaching-04",
+        "task": "reaching",
+        "scene": "FloorPlan5",
+        "start": [
+          0.5,
+          0.9009991884231567,
+          1.25
+        ],
+        "yaw_degrees": 195,
+        "goal": [
+          -0.06620931625366211,
+          1.2339990139007568,
+          0.9876022934913635
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          11,
+          10,
+          4,
+          4,
+          11,
+          4,
+          8
+        ]
+      },
+      {
+        "id": "floorplan5-reaching-05",
+        "task": "reaching",
+        "scene": "FloorPlan5",
+        "start": [
+          1.0,
+          0.9009991884231567,
+          -0.25
+        ],
+        "yaw_degrees": 330,
+        "goal": [
+          1.078223705291748,
+          1.4689991474151611,
+          0.3725131154060364
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          10,
+          10,
+          4,
+          7,
+          8,
+          6
+        ]
+      },
+      {
+        "id": "floorplan5-reaching-06",
+        "task": "reaching",
+        "scene": "FloorPlan5",
+        "start": [
+          -1.0,
+          0.9009991884231567,
+          1.25
+        ],
+        "yaw_degrees": 0,
+        "goal": [
+          -0.7709999084472656,
+          1.1839990615844727,
+          1.6000001430511475
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          8,
+          8,
+          10,
+          9,
+          7,
+          5,
+          9
+        ]
+      },
+      {
+        "id": "floorplan5-reaching-07",
+        "task": "reaching",
+        "scene": "FloorPlan5",
+        "start": [
+          0.5,
+          0.9009991884231567,
+          0.75
+        ],
+        "yaw_degrees": 345,
+        "goal": [
+          0.6306102275848389,
+          1.5269992351531982,
+          1.147343635559082
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          5,
+          7,
+          6,
+          5
+        ]
+      },
+      {
+        "id": "floorplan5-reaching-08",
+        "task": "reaching",
+        "scene": "FloorPlan5",
+        "start": [
+          -0.25,
+          0.9009991884231567,
+          -0.75
+        ],
+        "yaw_degrees": 75,
+        "goal": [
+          0.2698182463645935,
+          1.1769990921020508,
+          -0.9513211250305176
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          7,
+          11,
+          6,
+          7,
+          11,
+          11,
+          7,
+          8
+        ]
+      },
+      {
+        "id": "floorplan5-reaching-09",
+        "task": "reaching",
+        "scene": "FloorPlan5",
+        "start": [
+          2.75,
+          0.9009991884231567,
+          1.0
+        ],
+        "yaw_degrees": 285,
+        "goal": [
+          2.3263068199157715,
+          1.3189992904663086,
+          1.3506065607070923
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          7,
+          8,
+          5,
+          4,
+          5,
+          8,
+          5
+        ]
+      },
+      {
+        "id": "floorplan5-reaching-10",
+        "task": "reaching",
+        "scene": "FloorPlan5",
+        "start": [
+          2.5,
+          0.9009991884231567,
+          1.0
+        ],
+        "yaw_degrees": 195,
+        "goal": [
+          2.0303852558135986,
+          1.4689991474151611,
+          0.7117200493812561
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          6,
+          4,
+          11,
+          8
+        ]
+      },
+      {
+        "id": "floorplan5-reaching-11",
+        "task": "reaching",
+        "scene": "FloorPlan5",
+        "start": [
+          1.0,
+          0.9009991884231567,
+          -1.0
+        ],
+        "yaw_degrees": 180,
+        "goal": [
+          0.620999813079834,
+          1.4269992113113403,
+          -1.4500000476837158
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          7,
+          4,
+          8,
+          5,
+          10,
+          7,
+          11,
+          4
+        ]
+      },
+      {
+        "id": "floorplan5-reaching-12",
+        "task": "reaching",
+        "scene": "FloorPlan5",
+        "start": [
+          0.75,
+          0.9009991884231567,
+          1.75
+        ],
+        "yaw_degrees": 195,
+        "goal": [
+          0.37697625160217285,
+          1.3769991397857666,
+          1.4358381032943726
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          8,
+          9,
+          7,
+          8,
+          11,
+          5,
+          11
+        ]
+      },
+      {
+        "id": "floorplan6-reaching-01",
+        "task": "reaching",
+        "scene": "FloorPlan6",
+        "start": [
+          -0.75,
+          0.9009991884231567,
+          -1.0
+        ],
+        "yaw_degrees": 300,
+        "goal": [
+          -0.8636091947555542,
+          1.726999044418335,
+          -0.49677610397338867
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          6,
+          9,
+          10,
+          4,
+          4,
+          6,
+          6,
+          5
+        ]
+      },
+      {
+        "id": "floorplan6-reaching-02",
+        "task": "reaching",
+        "scene": "FloorPlan6",
+        "start": [
+          0.0,
+          0.9009991884231567,
+          -0.75
+        ],
+        "yaw_degrees": 45,
+        "goal": [
+          0.5154811143875122,
+          1.3269991874694824,
+          -0.6290847063064575
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          5,
+          11,
+          8,
+          4,
+          7,
+          7
+        ]
+      },
+      {
+        "id": "floorplan6-reaching-03",
+        "task": "reaching",
+        "scene": "FloorPlan6",
+        "start": [
+          -1.5,
+          0.9009991884231567,
+          1.0
+        ],
+        "yaw_degrees": 255,
+        "goal": [
+          -1.9102840423583984,
+          1.3269989490509033,
+          1.1789066791534424
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          7,
+          7,
+          11,
+          4,
+          8,
+          11,
+          5,
+          6,
+          5,
+          9
+        ]
+      },
+      {
+        "id": "floorplan6-reaching-04",
+        "task": "reaching",
+        "scene": "FloorPlan6",
+        "start": [
+          -1.5,
+          0.9009991884231567,
+          -0.75
+        ],
+        "yaw_degrees": 75,
+        "goal": [
+          -1.063833236694336,
+          1.6769990921020508,
+          -1.0254992246627808
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          10,
+          4,
+          6
+        ]
+      },
+      {
+        "id": "floorplan6-reaching-05",
+        "task": "reaching",
+        "scene": "FloorPlan6",
+        "start": [
+          -0.75,
+          0.9009991884231567,
+          -0.25
+        ],
+        "yaw_degrees": 255,
+        "goal": [
+          -1.1732254028320312,
+          1.6769990921020508,
+          -0.022797465324401855
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          8,
+          8,
+          4,
+          6,
+          5,
+          10,
+          6,
+          9,
+          9
+        ]
+      },
+      {
+        "id": "floorplan6-reaching-06",
+        "task": "reaching",
+        "scene": "FloorPlan6",
+        "start": [
+          0.5,
+          0.9009991884231567,
+          1.75
+        ],
+        "yaw_degrees": 30,
+        "goal": [
+          0.8733198642730713,
+          1.5269992351531982,
+          1.938609004020691
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          5,
+          6
+        ]
+      },
+      {
+        "id": "floorplan6-reaching-07",
+        "task": "reaching",
+        "scene": "FloorPlan6",
+        "start": [
+          0.5,
+          0.9009991884231567,
+          -0.25
+        ],
+        "yaw_degrees": 15,
+        "goal": [
+          0.8730210065841675,
+          1.2689992189407349,
+          0.0641600489616394
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          11,
+          6,
+          11,
+          7,
+          8,
+          7
+        ]
+      },
+      {
+        "id": "floorplan6-reaching-08",
+        "task": "reaching",
+        "scene": "FloorPlan6",
+        "start": [
+          0.75,
+          0.9009991884231567,
+          -0.75
+        ],
+        "yaw_degrees": 345,
+        "goal": [
+          1.0608543157577515,
+          1.5269989967346191,
+          -0.2525961101055145
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          5,
+          7,
+          4,
+          4,
+          4,
+          10,
+          4,
+          6,
+          8
+        ]
+      },
+      {
+        "id": "floorplan6-reaching-09",
+        "task": "reaching",
+        "scene": "FloorPlan6",
+        "start": [
+          -1.25,
+          0.9009991884231567,
+          1.0
+        ],
+        "yaw_degrees": 300,
+        "goal": [
+          -1.3386090993881226,
+          1.1339991092681885,
+          1.546525478363037
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          7,
+          10,
+          4,
+          7,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "floorplan6-reaching-10",
+        "task": "reaching",
+        "scene": "FloorPlan6",
+        "start": [
+          1.25,
+          0.9009991884231567,
+          2.0
+        ],
+        "yaw_degrees": 300,
+        "goal": [
+          1.1113908290863037,
+          1.4339991807937622,
+          2.4599225521087646
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          10,
+          7,
+          5,
+          7,
+          10,
+          10,
+          10,
+          6,
+          10
+        ]
+      },
+      {
+        "id": "floorplan6-reaching-11",
+        "task": "reaching",
+        "scene": "FloorPlan6",
+        "start": [
+          1.25,
+          0.9009991884231567,
+          1.75
+        ],
+        "yaw_degrees": 345,
+        "goal": [
+          1.4642616510391235,
+          1.2189991474151611,
+          2.221522092819214
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          7,
+          11,
+          11
+        ]
+      },
+      {
+        "id": "floorplan6-reaching-12",
+        "task": "reaching",
+        "scene": "FloorPlan6",
+        "start": [
+          0.5,
+          0.9009991884231567,
+          -0.5
+        ],
+        "yaw_degrees": 135,
+        "goal": [
+          0.47949373722076416,
+          1.5769989490509033,
+          -1.0154838562011719
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          11,
+          10,
+          6
+        ]
+      }
+    ],
+    "validation": [
+      {
+        "id": "floorplan21-navigation-01",
+        "task": "navigation",
+        "scene": "FloorPlan21",
+        "start": [
+          -1.5,
+          0.8696960806846619,
+          -2.75
+        ],
+        "yaw_degrees": 300,
+        "goal": [
+          -0.8937820196151733,
+          -3.0999996662139893,
+          5.235987663269043
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan21-navigation-02",
+        "task": "navigation",
+        "scene": "FloorPlan21",
+        "start": [
+          -1.25,
+          0.8696960806846619,
+          -1.0
+        ],
+        "yaw_degrees": 30,
+        "goal": [
+          -0.6000001430511475,
+          -0.3937820792198181,
+          1.5707963705062866
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan21-navigation-03",
+        "task": "navigation",
+        "scene": "FloorPlan21",
+        "start": [
+          -1.0,
+          0.8696960806846619,
+          -2.25
+        ],
+        "yaw_degrees": 105,
+        "goal": [
+          -0.4135093092918396,
+          -2.7657806873321533,
+          2.879793643951416
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan21-navigation-04",
+        "task": "navigation",
+        "scene": "FloorPlan21",
+        "start": [
+          -1.0,
+          0.8696960806846619,
+          -2.5
+        ],
+        "yaw_degrees": 255,
+        "goal": [
+          -1.482962727546692,
+          -2.6294100284576416,
+          4.450589656829834
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan21-navigation-05",
+        "task": "navigation",
+        "scene": "FloorPlan21",
+        "start": [
+          -0.5,
+          0.8696960806846619,
+          -1.0
+        ],
+        "yaw_degrees": 315,
+        "goal": [
+          -1.0656852722167969,
+          -0.03431474417448044,
+          -8.86420821188949e-08
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan21-navigation-06",
+        "task": "navigation",
+        "scene": "FloorPlan21",
+        "start": [
+          -1.5,
+          0.8696960806846619,
+          -2.25
+        ],
+        "yaw_degrees": 135,
+        "goal": [
+          -0.9204447269439697,
+          -3.2538199424743652,
+          2.879793167114258
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan21-navigation-07",
+        "task": "navigation",
+        "scene": "FloorPlan21",
+        "start": [
+          0.0,
+          0.8696960806846619,
+          -3.5
+        ],
+        "yaw_degrees": 90,
+        "goal": [
+          0.5000000596046448,
+          -3.5,
+          1.5707963705062866
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan21-navigation-08",
+        "task": "navigation",
+        "scene": "FloorPlan21",
+        "start": [
+          -0.5,
+          0.8696960806846619,
+          -1.75
+        ],
+        "yaw_degrees": 330,
+        "goal": [
+          -0.7688269019126892,
+          -0.2944287061691284,
+          0.26179924607276917
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan21-navigation-09",
+        "task": "navigation",
+        "scene": "FloorPlan21",
+        "start": [
+          -1.25,
+          0.8696960806846619,
+          -2.75
+        ],
+        "yaw_degrees": 135,
+        "goal": [
+          -0.4841943383216858,
+          -3.16225266456604,
+          1.832595705986023
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan21-navigation-10",
+        "task": "navigation",
+        "scene": "FloorPlan21",
+        "start": [
+          -0.75,
+          0.8696960806846619,
+          -1.0
+        ],
+        "yaw_degrees": 105,
+        "goal": [
+          -1.619333028793335,
+          -0.7670630216598511,
+          1.832595705986023
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan21-navigation-11",
+        "task": "navigation",
+        "scene": "FloorPlan21",
+        "start": [
+          -1.0,
+          0.8696960806846619,
+          -1.75
+        ],
+        "yaw_degrees": 315,
+        "goal": [
+          -0.30490511655807495,
+          -2.7986485958099365,
+          6.02138614654541
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan21-navigation-12",
+        "task": "navigation",
+        "scene": "FloorPlan21",
+        "start": [
+          -1.5,
+          0.8696960806846619,
+          -0.25
+        ],
+        "yaw_degrees": 135,
+        "goal": [
+          -0.998090386390686,
+          -0.9640418291091919,
+          2.879793167114258
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          0
+        ]
+      },
+      {
+        "id": "floorplan22-navigation-01",
+        "task": "navigation",
+        "scene": "FloorPlan22",
+        "start": [
+          -2.0,
+          0.9009991884231567,
+          2.5
+        ],
+        "yaw_degrees": 240,
+        "goal": [
+          -2.346409797668457,
+          2.3000001907348633,
+          4.188790321350098
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan22-navigation-02",
+        "task": "navigation",
+        "scene": "FloorPlan22",
+        "start": [
+          -2.25,
+          0.9009991884231567,
+          1.75
+        ],
+        "yaw_degrees": 30,
+        "goal": [
+          -2.4330124855041504,
+          2.4330122470855713,
+          5.235987663269043
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan22-navigation-03",
+        "task": "navigation",
+        "scene": "FloorPlan22",
+        "start": [
+          -1.5,
+          0.9009991884231567,
+          1.5
+        ],
+        "yaw_degrees": 345,
+        "goal": [
+          -1.2571172714233398,
+          2.0863699913024902,
+          1.0471973419189453
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan22-navigation-04",
+        "task": "navigation",
+        "scene": "FloorPlan22",
+        "start": [
+          -1.25,
+          0.9009991884231567,
+          1.25
+        ],
+        "yaw_degrees": 225,
+        "goal": [
+          -0.6136040687561035,
+          1.8863959312438965,
+          3.9269907474517822
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan22-navigation-05",
+        "task": "navigation",
+        "scene": "FloorPlan22",
+        "start": [
+          -1.75,
+          0.9009991884231567,
+          1.0
+        ],
+        "yaw_degrees": 75,
+        "goal": [
+          -1.0204448699951172,
+          0.8954837322235107,
+          2.6179938316345215
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0
+        ]
+      },
+      {
+        "id": "floorplan22-navigation-06",
+        "task": "navigation",
+        "scene": "FloorPlan22",
+        "start": [
+          -1.75,
+          0.9009991884231567,
+          1.0
+        ],
+        "yaw_degrees": 300,
+        "goal": [
+          -1.6669868230819702,
+          0.14378216862678528,
+          0.5235987305641174
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan22-navigation-07",
+        "task": "navigation",
+        "scene": "FloorPlan22",
+        "start": [
+          0.75,
+          0.9009991884231567,
+          0.0
+        ],
+        "yaw_degrees": 135,
+        "goal": [
+          0.2550252676010132,
+          0.49497485160827637,
+          2.356194496154785
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan22-navigation-08",
+        "task": "navigation",
+        "scene": "FloorPlan22",
+        "start": [
+          -1.0,
+          0.9009991884231567,
+          2.0
+        ],
+        "yaw_degrees": 165,
+        "goal": [
+          -1.1534329652786255,
+          1.2341946363449097,
+          3.9269907474517822
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan22-navigation-09",
+        "task": "navigation",
+        "scene": "FloorPlan22",
+        "start": [
+          -2.5,
+          0.9009991884231567,
+          2.25
+        ],
+        "yaw_degrees": 105,
+        "goal": [
+          -1.6306664943695068,
+          1.4170618057250977,
+          3.1415927410125732
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan22-navigation-10",
+        "task": "navigation",
+        "scene": "FloorPlan22",
+        "start": [
+          -1.5,
+          0.9009991884231567,
+          1.5
+        ],
+        "yaw_degrees": 45,
+        "goal": [
+          -1.2171573638916016,
+          1.7828426361083984,
+          0.7853982448577881
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan22-navigation-11",
+        "task": "navigation",
+        "scene": "FloorPlan22",
+        "start": [
+          -1.5,
+          0.9009991884231567,
+          0.25
+        ],
+        "yaw_degrees": 150,
+        "goal": [
+          -1.6696157455444336,
+          -0.6562178134918213,
+          4.188790321350098
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan22-navigation-12",
+        "task": "navigation",
+        "scene": "FloorPlan22",
+        "start": [
+          -1.25,
+          0.9009991884231567,
+          0.25
+        ],
+        "yaw_degrees": 225,
+        "goal": [
+          -1.834632158279419,
+          -0.5795814394950867,
+          2.879793167114258
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "id": "floorplan21-reaching-01",
+        "task": "reaching",
+        "scene": "FloorPlan21",
+        "start": [
+          -0.25,
+          0.8696960806846619,
+          -0.5
+        ],
+        "yaw_degrees": 225,
+        "goal": [
+          -0.8008378744125366,
+          1.4376959800720215,
+          -0.5148493051528931
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          4,
+          4,
+          4,
+          5,
+          5,
+          10,
+          6,
+          8,
+          4
+        ]
+      },
+      {
+        "id": "floorplan21-reaching-02",
+        "task": "reaching",
+        "scene": "FloorPlan21",
+        "start": [
+          0.75,
+          0.8696960806846619,
+          -3.5
+        ],
+        "yaw_degrees": 330,
+        "goal": [
+          0.9032236337661743,
+          1.5956958532333374,
+          -3.0073909759521484
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          10,
+          10
+        ]
+      },
+      {
+        "id": "floorplan21-reaching-03",
+        "task": "reaching",
+        "scene": "FloorPlan21",
+        "start": [
+          -1.0,
+          0.8696960806846619,
+          0.0
+        ],
+        "yaw_degrees": 15,
+        "goal": [
+          -0.614038348197937,
+          1.052695631980896,
+          0.3624560832977295
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          6,
+          10,
+          8,
+          11,
+          11,
+          11,
+          5,
+          11,
+          11
+        ]
+      },
+      {
+        "id": "floorplan21-reaching-04",
+        "task": "reaching",
+        "scene": "FloorPlan21",
+        "start": [
+          0.0,
+          0.8696960806846619,
+          -3.0
+        ],
+        "yaw_degrees": 225,
+        "goal": [
+          -0.5861934423446655,
+          1.2956955432891846,
+          -3.0502047538757324
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          10,
+          11,
+          11,
+          8,
+          7,
+          11,
+          10,
+          4,
+          7
+        ]
+      },
+      {
+        "id": "floorplan21-reaching-05",
+        "task": "reaching",
+        "scene": "FloorPlan21",
+        "start": [
+          -1.0,
+          0.8696960806846619,
+          -2.0
+        ],
+        "yaw_degrees": 120,
+        "goal": [
+          -0.7430893778800964,
+          1.4456958770751953,
+          -2.3550190925598145
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          8,
+          10,
+          4,
+          5,
+          11,
+          11,
+          5,
+          5
+        ]
+      },
+      {
+        "id": "floorplan21-reaching-06",
+        "task": "reaching",
+        "scene": "FloorPlan21",
+        "start": [
+          0.0,
+          0.8696960806846619,
+          -1.0
+        ],
+        "yaw_degrees": 15,
+        "goal": [
+          0.41184377670288086,
+          1.2526957988739014,
+          -0.5409513711929321
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          10,
+          5,
+          11,
+          6,
+          8,
+          8,
+          8
+        ]
+      },
+      {
+        "id": "floorplan21-reaching-07",
+        "task": "reaching",
+        "scene": "FloorPlan21",
+        "start": [
+          -0.25,
+          0.8696960806846619,
+          -1.5
+        ],
+        "yaw_degrees": 195,
+        "goal": [
+          -0.7549710273742676,
+          1.1026957035064697,
+          -1.727041482925415
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          11,
+          4,
+          11,
+          7,
+          6,
+          4,
+          11
+        ]
+      },
+      {
+        "id": "floorplan21-reaching-08",
+        "task": "reaching",
+        "scene": "FloorPlan21",
+        "start": [
+          0.25,
+          0.8696960806846619,
+          -0.75
+        ],
+        "yaw_degrees": 105,
+        "goal": [
+          0.6478111743927002,
+          1.152695894241333,
+          -1.1971986293792725
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          7,
+          7,
+          8,
+          10,
+          7,
+          10,
+          8
+        ]
+      },
+      {
+        "id": "floorplan21-reaching-09",
+        "task": "reaching",
+        "scene": "FloorPlan21",
+        "start": [
+          -1.0,
+          0.8696960806846619,
+          -2.5
+        ],
+        "yaw_degrees": 135,
+        "goal": [
+          -0.8790845274925232,
+          1.152695655822754,
+          -3.0154850482940674
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          10,
+          10,
+          5,
+          11,
+          11,
+          10,
+          11,
+          8
+        ]
+      },
+      {
+        "id": "floorplan21-reaching-10",
+        "task": "reaching",
+        "scene": "FloorPlan21",
+        "start": [
+          -0.5,
+          0.8696960806846619,
+          -2.5
+        ],
+        "yaw_degrees": 75,
+        "goal": [
+          0.03275895118713379,
+          1.2526960372924805,
+          -2.749617338180542
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          4,
+          8
+        ]
+      },
+      {
+        "id": "floorplan21-reaching-11",
+        "task": "reaching",
+        "scene": "FloorPlan21",
+        "start": [
+          0.75,
+          0.8696960806846619,
+          -3.0
+        ],
+        "yaw_degrees": 165,
+        "goal": [
+          0.6193891763687134,
+          1.3956959247589111,
+          -3.397343635559082
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          7
+        ]
+      },
+      {
+        "id": "floorplan21-reaching-12",
+        "task": "reaching",
+        "scene": "FloorPlan21",
+        "start": [
+          -1.0,
+          0.8696960806846619,
+          -0.75
+        ],
+        "yaw_degrees": 105,
+        "goal": [
+          -0.615129828453064,
+          1.2456958293914795,
+          -1.2454948425292969
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          11,
+          11,
+          5,
+          7,
+          4,
+          8,
+          7,
+          4,
+          8
+        ]
+      },
+      {
+        "id": "floorplan22-reaching-01",
+        "task": "reaching",
+        "scene": "FloorPlan22",
+        "start": [
+          -1.25,
+          0.9009991884231567,
+          0.5
+        ],
+        "yaw_degrees": 75,
+        "goal": [
+          -0.8397156596183777,
+          1.0839991569519043,
+          0.32109320163726807
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          8,
+          5,
+          9,
+          9,
+          10,
+          11,
+          11,
+          7
+        ]
+      },
+      {
+        "id": "floorplan22-reaching-02",
+        "task": "reaching",
+        "scene": "FloorPlan22",
+        "start": [
+          -1.5,
+          0.9009991884231567,
+          2.5
+        ],
+        "yaw_degrees": 285,
+        "goal": [
+          -1.8271009922027588,
+          1.3189990520477295,
+          2.8247246742248535
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          5,
+          5,
+          11
+        ]
+      },
+      {
+        "id": "floorplan22-reaching-03",
+        "task": "reaching",
+        "scene": "FloorPlan22",
+        "start": [
+          -0.75,
+          0.9009991884231567,
+          2.0
+        ],
+        "yaw_degrees": 15,
+        "goal": [
+          -0.412334144115448,
+          1.2339990139007568,
+          2.375396966934204
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          8,
+          5
+        ]
+      },
+      {
+        "id": "floorplan22-reaching-04",
+        "task": "reaching",
+        "scene": "FloorPlan22",
+        "start": [
+          -0.25,
+          0.9009991884231567,
+          2.5
+        ],
+        "yaw_degrees": 135,
+        "goal": [
+          -0.16444015502929688,
+          1.3769989013671875,
+          2.0198702812194824
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          5,
+          8,
+          11,
+          11
+        ]
+      },
+      {
+        "id": "floorplan22-reaching-05",
+        "task": "reaching",
+        "scene": "FloorPlan22",
+        "start": [
+          -0.25,
+          0.9009991884231567,
+          2.25
+        ],
+        "yaw_degrees": 150,
+        "goal": [
+          -0.4215247929096222,
+          1.0839991569519043,
+          1.6890900135040283
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          6,
+          11,
+          4,
+          11,
+          11,
+          4,
+          5,
+          8
+        ]
+      },
+      {
+        "id": "floorplan22-reaching-06",
+        "task": "reaching",
+        "scene": "FloorPlan22",
+        "start": [
+          0.25,
+          0.9009991884231567,
+          0.5
+        ],
+        "yaw_degrees": 150,
+        "goal": [
+          0.22668038308620453,
+          1.1339991092681885,
+          0.08239120244979858
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          10,
+          10,
+          5,
+          7,
+          7,
+          9,
+          11,
+          5
+        ]
+      },
+      {
+        "id": "floorplan22-reaching-07",
+        "task": "reaching",
+        "scene": "FloorPlan22",
+        "start": [
+          -0.5,
+          0.9009991884231567,
+          1.5
+        ],
+        "yaw_degrees": 210,
+        "goal": [
+          -0.9166233539581299,
+          1.3339990377426147,
+          1.3363909721374512
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          11,
+          6,
+          5,
+          6,
+          10
+        ]
+      },
+      {
+        "id": "floorplan22-reaching-08",
+        "task": "reaching",
+        "scene": "FloorPlan22",
+        "start": [
+          -1.75,
+          0.9009991884231567,
+          0.75
+        ],
+        "yaw_degrees": 270,
+        "goal": [
+          -2.150001049041748,
+          1.6269991397857666,
+          1.1790026426315308
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          10,
+          8,
+          4,
+          7,
+          6,
+          5,
+          4,
+          4
+        ]
+      },
+      {
+        "id": "floorplan22-reaching-09",
+        "task": "reaching",
+        "scene": "FloorPlan22",
+        "start": [
+          -2.0,
+          0.9009991884231567,
+          -0.25
+        ],
+        "yaw_degrees": 15,
+        "goal": [
+          -1.482089877128601,
+          1.383998990058899,
+          0.025337040424346924
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          11,
+          6,
+          10,
+          11,
+          6,
+          10,
+          10,
+          4,
+          8
+        ]
+      },
+      {
+        "id": "floorplan22-reaching-10",
+        "task": "reaching",
+        "scene": "FloorPlan22",
+        "start": [
+          -1.5,
+          0.9009991884231567,
+          0.75
+        ],
+        "yaw_degrees": 165,
+        "goal": [
+          -1.617671251296997,
+          1.2839992046356201,
+          0.3043568730354309
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          5,
+          10,
+          5,
+          11,
+          6,
+          7,
+          8,
+          5
+        ]
+      },
+      {
+        "id": "floorplan22-reaching-11",
+        "task": "reaching",
+        "scene": "FloorPlan22",
+        "start": [
+          -1.75,
+          0.9009991884231567,
+          0.0
+        ],
+        "yaw_degrees": 150,
+        "goal": [
+          -1.8532233238220215,
+          1.4189993143081665,
+          -0.5792114734649658
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          4,
+          9,
+          7,
+          6,
+          11,
+          8,
+          8,
+          6,
+          10
+        ]
+      },
+      {
+        "id": "floorplan22-reaching-12",
+        "task": "reaching",
+        "scene": "FloorPlan22",
+        "start": [
+          -2.0,
+          0.9009991884231567,
+          0.5
+        ],
+        "yaw_degrees": 0,
+        "goal": [
+          -1.6709997653961182,
+          1.5769990682601929,
+          0.9500001668930054
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          5,
+          8,
+          8,
+          4
+        ]
+      }
+    ],
+    "test": [
+      {
+        "id": "floorplan26-navigation-01",
+        "task": "navigation",
+        "scene": "FloorPlan26",
+        "start": [
+          -2.0,
+          0.9015909433364868,
+          1.25
+        ],
+        "yaw_degrees": 45,
+        "goal": [
+          -1.4343147277832031,
+          1.8156852722167969,
+          0.7853982448577881
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan26-navigation-02",
+        "task": "navigation",
+        "scene": "FloorPlan26",
+        "start": [
+          -0.75,
+          0.9015909433364868,
+          1.75
+        ],
+        "yaw_degrees": 0,
+        "goal": [
+          -0.6792893409729004,
+          2.220710515975952,
+          0.7853981852531433
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          3,
+          3
+        ]
+      },
+      {
+        "id": "floorplan26-navigation-03",
+        "task": "navigation",
+        "scene": "FloorPlan26",
+        "start": [
+          -2.0,
+          0.9015909433364868,
+          1.5
+        ],
+        "yaw_degrees": 30,
+        "goal": [
+          -1.250000238418579,
+          2.106217861175537,
+          1.5707963705062866
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan26-navigation-04",
+        "task": "navigation",
+        "scene": "FloorPlan26",
+        "start": [
+          -2.5,
+          0.9015909433364868,
+          1.0
+        ],
+        "yaw_degrees": 90,
+        "goal": [
+          -1.6000003814697266,
+          1.0,
+          1.5707963705062866
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan26-navigation-05",
+        "task": "navigation",
+        "scene": "FloorPlan26",
+        "start": [
+          -2.25,
+          0.9015909433364868,
+          2.0
+        ],
+        "yaw_degrees": 195,
+        "goal": [
+          -2.624359369277954,
+          1.3756159543991089,
+          4.974188327789307
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0
+        ]
+      },
+      {
+        "id": "floorplan26-navigation-06",
+        "task": "navigation",
+        "scene": "FloorPlan26",
+        "start": [
+          -2.5,
+          0.9015909433364868,
+          1.75
+        ],
+        "yaw_degrees": 180,
+        "goal": [
+          -2.0669877529144287,
+          1.1000001430511475,
+          2.094395160675049
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan26-navigation-07",
+        "task": "navigation",
+        "scene": "FloorPlan26",
+        "start": [
+          -1.75,
+          0.9015909433364868,
+          1.25
+        ],
+        "yaw_degrees": 90,
+        "goal": [
+          -0.9499998092651367,
+          1.25,
+          1.5707963705062866
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan26-navigation-08",
+        "task": "navigation",
+        "scene": "FloorPlan26",
+        "start": [
+          -1.25,
+          0.9015909433364868,
+          1.5
+        ],
+        "yaw_degrees": 345,
+        "goal": [
+          -1.565659523010254,
+          2.0985021591186523,
+          5.497786998748779
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "id": "floorplan26-navigation-09",
+        "task": "navigation",
+        "scene": "FloorPlan26",
+        "start": [
+          -1.75,
+          0.9015909433364868,
+          2.25
+        ],
+        "yaw_degrees": 180,
+        "goal": [
+          -1.4671573638916016,
+          1.4671574831008911,
+          2.356194496154785
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan26-navigation-10",
+        "task": "navigation",
+        "scene": "FloorPlan26",
+        "start": [
+          -1.0,
+          0.9015909433364868,
+          1.5
+        ],
+        "yaw_degrees": 120,
+        "goal": [
+          -0.566987156867981,
+          1.2499996423721313,
+          2.094395160675049
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan26-navigation-11",
+        "task": "navigation",
+        "scene": "FloorPlan26",
+        "start": [
+          -1.0,
+          0.9015909433364868,
+          2.25
+        ],
+        "yaw_degrees": 225,
+        "goal": [
+          -0.26701146364212036,
+          2.912277936935425,
+          4.450589656829834
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "id": "floorplan26-navigation-12",
+        "task": "navigation",
+        "scene": "FloorPlan26",
+        "start": [
+          -1.5,
+          0.9015909433364868,
+          4.5
+        ],
+        "yaw_degrees": 210,
+        "goal": [
+          -1.4669867753982544,
+          3.5571794509887695,
+          2.094395160675049
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan27-navigation-01",
+        "task": "navigation",
+        "scene": "FloorPlan27",
+        "start": [
+          1.25,
+          0.9010001420974731,
+          1.75
+        ],
+        "yaw_degrees": 210,
+        "goal": [
+          0.8500002026557922,
+          1.0571794509887695,
+          3.665191411972046
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan27-navigation-02",
+        "task": "navigation",
+        "scene": "FloorPlan27",
+        "start": [
+          0.75,
+          0.9010001420974731,
+          1.25
+        ],
+        "yaw_degrees": 255,
+        "goal": [
+          -0.022740691900253296,
+          1.146472454071045,
+          4.974188327789307
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      {
+        "id": "floorplan27-navigation-03",
+        "task": "navigation",
+        "scene": "FloorPlan27",
+        "start": [
+          1.25,
+          0.9010001420974731,
+          0.5
+        ],
+        "yaw_degrees": 300,
+        "goal": [
+          0.34116730093955994,
+          1.4329628944396973,
+          6.02138614654541
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan27-navigation-04",
+        "task": "navigation",
+        "scene": "FloorPlan27",
+        "start": [
+          1.0,
+          0.9010001420974731,
+          1.5
+        ],
+        "yaw_degrees": 30,
+        "goal": [
+          1.249999761581421,
+          1.933012843132019,
+          0.5235987901687622
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan27-navigation-05",
+        "task": "navigation",
+        "scene": "FloorPlan27",
+        "start": [
+          0.5,
+          0.9010001420974731,
+          0.5
+        ],
+        "yaw_degrees": 150,
+        "goal": [
+          1.2000001668930054,
+          -0.019615188241004944,
+          1.5707963705062866
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan27-navigation-06",
+        "task": "navigation",
+        "scene": "FloorPlan27",
+        "start": [
+          0.5,
+          0.9010001420974731,
+          1.75
+        ],
+        "yaw_degrees": 135,
+        "goal": [
+          0.6414213180541992,
+          1.042893409729004,
+          3.9269907474517822
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan27-navigation-07",
+        "task": "navigation",
+        "scene": "FloorPlan27",
+        "start": [
+          0.75,
+          0.9010001420974731,
+          1.75
+        ],
+        "yaw_degrees": 300,
+        "goal": [
+          0.40358972549438477,
+          1.9499998092651367,
+          5.235987663269043
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan27-navigation-08",
+        "task": "navigation",
+        "scene": "FloorPlan27",
+        "start": [
+          1.5,
+          0.9010001420974731,
+          0.5
+        ],
+        "yaw_degrees": 315,
+        "goal": [
+          1.146446704864502,
+          1.4535534381866455,
+          -8.86420821188949e-08
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan27-navigation-09",
+        "task": "navigation",
+        "scene": "FloorPlan27",
+        "start": [
+          1.25,
+          0.9010001420974731,
+          1.25
+        ],
+        "yaw_degrees": 330,
+        "goal": [
+          1.196409821510315,
+          2.142820358276367,
+          1.0471974611282349
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan27-navigation-10",
+        "task": "navigation",
+        "scene": "FloorPlan27",
+        "start": [
+          1.0,
+          0.9010001420974731,
+          1.0
+        ],
+        "yaw_degrees": 330,
+        "goal": [
+          1.4500006437301636,
+          0.22057729959487915,
+          5.759586334228516
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan27-navigation-11",
+        "task": "navigation",
+        "scene": "FloorPlan27",
+        "start": [
+          0.25,
+          0.9010001420974731,
+          -0.5
+        ],
+        "yaw_degrees": 165,
+        "goal": [
+          0.3464723229408264,
+          0.23278066515922546,
+          3.665191173553467
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          1,
+          1,
+          1,
+          1,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "floorplan27-navigation-12",
+        "task": "navigation",
+        "scene": "FloorPlan27",
+        "start": [
+          0.75,
+          0.9010001420974731,
+          0.25
+        ],
+        "yaw_degrees": 240,
+        "goal": [
+          0.23038452863693237,
+          -0.550000011920929,
+          3.1415927410125732
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "floorplan26-reaching-01",
+        "task": "reaching",
+        "scene": "FloorPlan26",
+        "start": [
+          -1.0,
+          0.9015909433364868,
+          1.75
+        ],
+        "yaw_degrees": 150,
+        "goal": [
+          -1.066620945930481,
+          1.0345909595489502,
+          1.3073909282684326
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          7,
+          8,
+          9,
+          7,
+          7
+        ]
+      },
+      {
+        "id": "floorplan26-reaching-02",
+        "task": "reaching",
+        "scene": "FloorPlan26",
+        "start": [
+          -1.25,
+          0.9015909433364868,
+          3.5
+        ],
+        "yaw_degrees": 225,
+        "goal": [
+          -1.6947710514068604,
+          1.6275907754898071,
+          3.4497954845428467
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          10,
+          6
+        ]
+      },
+      {
+        "id": "floorplan26-reaching-03",
+        "task": "reaching",
+        "scene": "FloorPlan26",
+        "start": [
+          -1.25,
+          0.9015909433364868,
+          1.0
+        ],
+        "yaw_degrees": 60,
+        "goal": [
+          -0.6274871826171875,
+          1.3695907592773438,
+          0.9217761754989624
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          7,
+          4,
+          8,
+          8,
+          9,
+          10,
+          5,
+          8,
+          8,
+          4
+        ]
+      },
+      {
+        "id": "floorplan26-reaching-04",
+        "task": "reaching",
+        "scene": "FloorPlan26",
+        "start": [
+          -1.75,
+          0.9015909433364868,
+          2.75
+        ],
+        "yaw_degrees": 120,
+        "goal": [
+          -1.4747881889343262,
+          1.0345908403396606,
+          2.3266797065734863
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          11,
+          7,
+          5,
+          6,
+          11,
+          8,
+          7,
+          11,
+          5
+        ]
+      },
+      {
+        "id": "floorplan26-reaching-05",
+        "task": "reaching",
+        "scene": "FloorPlan26",
+        "start": [
+          -1.0,
+          0.9015909433364868,
+          1.25
+        ],
+        "yaw_degrees": 120,
+        "goal": [
+          -0.8363910913467407,
+          1.219590663909912,
+          0.8333786129951477
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          11,
+          7
+        ]
+      },
+      {
+        "id": "floorplan26-reaching-06",
+        "task": "reaching",
+        "scene": "FloorPlan26",
+        "start": [
+          -2.5,
+          0.9015909433364868,
+          1.0
+        ],
+        "yaw_degrees": 195,
+        "goal": [
+          -2.8730223178863525,
+          1.1195906400680542,
+          0.6858391761779785
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          11,
+          11,
+          7,
+          8,
+          9,
+          7,
+          11,
+          8
+        ]
+      },
+      {
+        "id": "floorplan26-reaching-07",
+        "task": "reaching",
+        "scene": "FloorPlan26",
+        "start": [
+          -1.25,
+          0.9015909433364868,
+          1.0
+        ],
+        "yaw_degrees": 30,
+        "goal": [
+          -0.7150771617889404,
+          1.3845906257629395,
+          1.2685128450393677
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          8,
+          8,
+          8,
+          4,
+          4,
+          10,
+          10,
+          6
+        ]
+      },
+      {
+        "id": "floorplan26-reaching-08",
+        "task": "reaching",
+        "scene": "FloorPlan26",
+        "start": [
+          -1.25,
+          0.9015909433364868,
+          3.5
+        ],
+        "yaw_degrees": 135,
+        "goal": [
+          -1.1290847063064575,
+          1.0845909118652344,
+          3.0552263259887695
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          11,
+          10,
+          5,
+          4,
+          8,
+          11,
+          5,
+          7
+        ]
+      },
+      {
+        "id": "floorplan26-reaching-09",
+        "task": "reaching",
+        "scene": "FloorPlan26",
+        "start": [
+          -1.25,
+          0.9015909433364868,
+          1.25
+        ],
+        "yaw_degrees": 255,
+        "goal": [
+          -1.6344022750854492,
+          1.0845907926559448,
+          1.332314133644104
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          7,
+          7,
+          4,
+          5,
+          7,
+          5,
+          10,
+          5,
+          11,
+          5
+        ]
+      },
+      {
+        "id": "floorplan26-reaching-10",
+        "task": "reaching",
+        "scene": "FloorPlan26",
+        "start": [
+          -0.75,
+          0.9015909433364868,
+          1.75
+        ],
+        "yaw_degrees": 165,
+        "goal": [
+          -0.9030259847640991,
+          1.5275907516479492,
+          1.2431182861328125
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          6,
+          8,
+          10,
+          8,
+          8,
+          5,
+          7,
+          9
+        ]
+      },
+      {
+        "id": "floorplan26-reaching-11",
+        "task": "reaching",
+        "scene": "FloorPlan26",
+        "start": [
+          -2.0,
+          0.9015909433364868,
+          4.5
+        ],
+        "yaw_degrees": 120,
+        "goal": [
+          -1.7564868927001953,
+          1.234590768814087,
+          3.9217748641967773
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          8,
+          4,
+          9,
+          11,
+          8,
+          6,
+          4,
+          5,
+          8
+        ]
+      },
+      {
+        "id": "floorplan26-reaching-12",
+        "task": "reaching",
+        "scene": "FloorPlan26",
+        "start": [
+          -1.5,
+          0.9015909433364868,
+          4.0
+        ],
+        "yaw_degrees": 300,
+        "goal": [
+          -1.681910514831543,
+          1.2195909023284912,
+          4.484923362731934
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          10,
+          7,
+          6,
+          4,
+          8,
+          11,
+          5,
+          11,
+          11,
+          7
+        ]
+      },
+      {
+        "id": "floorplan27-reaching-01",
+        "task": "reaching",
+        "scene": "FloorPlan27",
+        "start": [
+          1.0,
+          0.9010001420974731,
+          1.0
+        ],
+        "yaw_degrees": 210,
+        "goal": [
+          0.49007219076156616,
+          1.3340001106262207,
+          0.7747865319252014
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          6,
+          8,
+          10,
+          7,
+          7,
+          8,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "id": "floorplan27-reaching-02",
+        "task": "reaching",
+        "scene": "FloorPlan27",
+        "start": [
+          1.0,
+          0.9010001420974731,
+          1.25
+        ],
+        "yaw_degrees": 90,
+        "goal": [
+          1.4500033855438232,
+          1.3839998245239258,
+          0.9709980487823486
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          7,
+          5,
+          8,
+          10,
+          8,
+          6,
+          9,
+          6
+        ]
+      },
+      {
+        "id": "floorplan27-reaching-03",
+        "task": "reaching",
+        "scene": "FloorPlan27",
+        "start": [
+          1.25,
+          0.9010001420974731,
+          1.75
+        ],
+        "yaw_degrees": 315,
+        "goal": [
+          1.1997954845428467,
+          1.7269997596740723,
+          2.336191177368164
+        ],
+        "arm_height": 0.76,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          7,
+          8,
+          10,
+          6,
+          8,
+          4,
+          6,
+          10,
+          6
+        ]
+      },
+      {
+        "id": "floorplan27-reaching-04",
+        "task": "reaching",
+        "scene": "FloorPlan27",
+        "start": [
+          0.5,
+          0.9010001420974731,
+          0.75
+        ],
+        "yaw_degrees": 300,
+        "goal": [
+          0.22478824853897095,
+          1.3340001106262207,
+          1.1733201742172241
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          10,
+          8,
+          10,
+          8,
+          5,
+          5
+        ]
+      },
+      {
+        "id": "floorplan27-reaching-05",
+        "task": "reaching",
+        "scene": "FloorPlan27",
+        "start": [
+          0.75,
+          0.9010001420974731,
+          1.25
+        ],
+        "yaw_degrees": 330,
+        "goal": [
+          0.8532235026359558,
+          1.3840001821517944,
+          1.829211711883545
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          6,
+          10,
+          8,
+          4,
+          10,
+          5
+        ]
+      },
+      {
+        "id": "floorplan27-reaching-06",
+        "task": "reaching",
+        "scene": "FloorPlan27",
+        "start": [
+          0.75,
+          0.9010001420974731,
+          1.25
+        ],
+        "yaw_degrees": 255,
+        "goal": [
+          0.35265684127807617,
+          1.2690000534057617,
+          1.3806101083755493
+        ],
+        "arm_height": 0.68,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          5,
+          5,
+          11,
+          7,
+          5
+        ]
+      },
+      {
+        "id": "floorplan27-reaching-07",
+        "task": "reaching",
+        "scene": "FloorPlan27",
+        "start": [
+          0.75,
+          0.9010001420974731,
+          0.75
+        ],
+        "yaw_degrees": 285,
+        "goal": [
+          0.47466304898262024,
+          1.0840001106262207,
+          1.267909288406372
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          4,
+          7,
+          11,
+          8,
+          10,
+          7,
+          9,
+          7,
+          4
+        ]
+      },
+      {
+        "id": "floorplan27-reaching-08",
+        "task": "reaching",
+        "scene": "FloorPlan27",
+        "start": [
+          0.75,
+          0.9010001420974731,
+          1.75
+        ],
+        "yaw_degrees": 255,
+        "goal": [
+          0.2560643255710602,
+          1.2339999675750732,
+          1.8547282218933105
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          8,
+          6,
+          5,
+          11,
+          7,
+          10,
+          8,
+          10,
+          5,
+          7
+        ]
+      },
+      {
+        "id": "floorplan27-reaching-09",
+        "task": "reaching",
+        "scene": "FloorPlan27",
+        "start": [
+          1.25,
+          0.9010001420974731,
+          0.75
+        ],
+        "yaw_degrees": 330,
+        "goal": [
+          1.2733198404312134,
+          1.0839999914169312,
+          1.1676088571548462
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          7,
+          11,
+          6,
+          11,
+          11,
+          5
+        ]
+      },
+      {
+        "id": "floorplan27-reaching-10",
+        "task": "reaching",
+        "scene": "FloorPlan27",
+        "start": [
+          0.75,
+          0.9010001420974731,
+          0.5
+        ],
+        "yaw_degrees": 315,
+        "goal": [
+          0.6290846467018127,
+          1.3840000629425049,
+          0.9447699785232544
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          4,
+          6,
+          8,
+          5,
+          8,
+          6,
+          5,
+          9
+        ]
+      },
+      {
+        "id": "floorplan27-reaching-11",
+        "task": "reaching",
+        "scene": "FloorPlan27",
+        "start": [
+          1.0,
+          0.9010001420974731,
+          0.75
+        ],
+        "yaw_degrees": 30,
+        "goal": [
+          1.3983197212219238,
+          1.284000039100647,
+          0.9819101095199585
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          5,
+          5,
+          5,
+          8,
+          4
+        ]
+      },
+      {
+        "id": "floorplan27-reaching-12",
+        "task": "reaching",
+        "scene": "FloorPlan27",
+        "start": [
+          0.75,
+          0.9010001420974731,
+          1.75
+        ],
+        "yaw_degrees": 255,
+        "goal": [
+          0.29141950607299805,
+          0.9340000748634338,
+          1.9159656763076782
+        ],
+        "arm_height": 0.58,
+        "wrist": [
+          0.0,
+          0.0,
+          0.35
+        ],
+        "object_id": null,
+        "supports": [],
+        "reference_actions": [
+          11,
+          8,
+          7,
+          11,
+          11,
+          7,
+          7,
+          5
+        ]
+      }
+    ]
+  }
+}

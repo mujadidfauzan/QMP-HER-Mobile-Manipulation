@@ -1,0 +1,19 @@
+{
+  "task": "navigation",
+  "method": "M1",
+  "device": "cuda",
+  "num_envs": 16,
+  "startup_batch": 8,
+  "backend": "headless",
+  "manifest": "manifests/phase4-primitives.json",
+  "split": "train",
+  "steps": 600000,
+  "horizon": 150,
+  "warmup": 5120,
+  "batch_size": 256,
+  "replay_capacity": 100000,
+  "utd": 0.25,
+  "timeout": 180,
+  "log_every": 16000,
+  "validation_every": 50000
+}

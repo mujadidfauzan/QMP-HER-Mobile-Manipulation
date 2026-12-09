@@ -1,4 +1,4 @@
-"""Manifest-based pilot episodes and explicit split membership."""
+"""Manifest-based scenarios and explicit split membership."""
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -19,6 +19,7 @@ class Scenario:
     wrist: tuple[float, float, float] = (0.0, 0.0, 0.35)
     object_id: str | None = None
     supports: tuple[str, ...] = ()
+    reference_actions: tuple[int, ...] = ()
 
 
 def load_scenarios(path, task, split, *, unity_commit=None):

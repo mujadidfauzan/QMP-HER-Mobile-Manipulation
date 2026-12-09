@@ -1,6 +1,6 @@
 # Mobile QMP-HER di ManipulaTHOR
 
-Implementasi Phase 0–3 untuk Mobile Pick-and-Place berbasis state simulator. Tiga environment berbagi action space diskret. Navigation dan Stationary Reaching memakai subset aksi masing-masing. Task placement memerlukan pickup dan release eksplisit, posisi tujuan yang sesuai, serta stabilitas pada support yang benar. Fase pelatihan primitive dan integrasi Q-switch mengikuti urutan dalam [PLAN.md](PLAN.md).
+Implementasi Phase 0–4B untuk Mobile Pick-and-Place berbasis state simulator. Phase 4A melatih primitive Navigation dan Phase 4B melatih primitive Stationary Reaching. Keduanya memakai subset dari action space diskret yang juga digunakan Mobile Pick-and-Place. Task placement memerlukan pickup dan release eksplisit, posisi tujuan yang sesuai, serta stabilitas pada support yang benar.
 
 ## Phase 0 dan keputusan implementasi
 
@@ -40,6 +40,41 @@ Collector membuka Unity per worker secara bergelombang lalu menjalankan langkah 
 
 ## PC remote
 
-Profil [phase3-remote.json](configs/phase3-remote.json) memakai CUDA, CloudRendering, dan 64 worker. Jumlah environment bisa diatur lewat `--num-envs`, termasuk 128. Instal driver NVIDIA dan wheel PyTorch yang mendukung Blackwell di mesin remote, lalu verifikasi satu instance dan ukur stabilitas scaling sesuai [G3 di PLAN.md](PLAN.md#132-scaling-gate-g3). Gunakan konfigurasi sensor dan rasio update per transisi yang sama saat membandingkan throughput. [CloudRendering AI2-THOR](https://ai2thor.allenai.org/ithor/documentation/#headless-setup) · [Dukungan Blackwell PyTorch](https://pytorch.org/blog/pytorch-2-7/)
+Profil [phase3-remote.json](configs/phase3-remote.json) memakai CUDA, backend `headless`, dan 16 worker untuk observasi berbasis metadata. Pada pilot RTX 3050, 16 dan 32 worker masing-masing menyelesaikan 12.800 transisi dan 2.400 update SAC, dengan throughput 311,0 dan 309,7 langkah per detik. Gunakan 16 worker untuk uji stabilitas berdurasi lebih panjang dan catat RAM, swap, VRAM, serta throughput setelah warm-up.
+
+Di PC remote, aktifkan env `qmp-her` dan jalankan perintah berikut dari root repo.
+
+```bash
+python -m mobile_qmp_her.train --config configs/phase3-remote.json --output runs/remote-pilot-16
+```
+
+Jumlah environment dapat diatur lewat `--num-envs`. Gunakan `--backend cloud` jika eksperimen memerlukan rendering dan verifikasi ulang throughput untuk konfigurasi sensornya. [CloudRendering AI2-THOR](https://ai2thor.allenai.org/ithor/documentation/#headless-setup)
 
 Setiap run menyimpan konfigurasi dan versi paket di `run.json`, metrik agregat di `progress.jsonl`, metrik episode di `episodes.jsonl`, dan checkpoint di `checkpoint.pt`. Untuk placement, log juga mencatat langkah pickup, release, valid placement, perpindahan objek, dan statistik hindsight. Metrik pilot memverifikasi pipeline. Klaim sample efficiency memerlukan perbandingan seed dan evaluasi held-out pada fase eksperimen.
+
+## Phase 4A dan 4B
+
+- **4A Navigation** memakai aksi gerak maju, mundur, dan rotasi base. Goal adalah posisi world `(x, z)` dan yaw, dengan toleransi 0,20 m dan 15°. Observasi menyertakan sampel clearance lokal dari grid yang terjangkau.
+- **4B Stationary Reaching** memakai aksi wrist dan arm lift dengan base diam. Goal adalah posisi wrist world `(x, y, z)` dengan toleransi 0,05 m. Episode memakai beberapa tinggi awal arm lift.
+
+[Manifest Phase 4](manifests/phase4-primitives.json) memisahkan scene train `FloorPlan1–6`, validation `FloorPlan21–22`, dan test `FloorPlan26–27`. Setiap scene berisi 12 skenario per primitive. Urutan aksi referensi mereproduksi keberhasilan di Unity dan hanya dipakai untuk verifikasi manifest. Kedua actor belajar dari pengalaman yang dikumpulkan SAC + HER.
+
+Jalankan kedua eksperimen secara berurutan dari root repo di PC remote. Masing-masing memakai 16 worker headless dan CUDA untuk learner. Budget awalnya 600.000 transisi per primitive.
+
+```bash
+conda activate qmp-her
+export PYTHONPATH="$PWD/src"
+python -m mobile_qmp_her.train --config configs/phase4a-navigation.json --output runs/phase4a-nav-seed11
+python -m mobile_qmp_her.train --config configs/phase4b-reaching.json --output runs/phase4b-reach-seed11
+```
+
+Trainer menjeda collector untuk mengevaluasi actor secara greedy pada seluruh skenario validation setiap 50.000 transisi dan di akhir run. Evaluasi memakai satu instance Unity sementara. `validation.jsonl` berisi success rate, timeout, action failure, collision, panjang lintasan, dan error akhir per skenario. `best-actor.pt` berisi actor terpilih berdasarkan success rate, dengan mean return, jumlah collision, dan error posisi sebagai pemecah seri. `checkpoint.pt` menyimpan learner di akhir run. Target awal sebelum membekukan actor untuk eksperimen berikutnya adalah minimal 90% sukses di validation. Gunakan split test untuk pelaporan setelah pemilihan actor.
+
+```bash
+python -m mobile_qmp_her.evaluate runs/phase4a-nav-seed11/best-actor.pt \
+  --split test --all-scenarios --output runs/phase4a-nav-seed11/test.json
+python -m mobile_qmp_her.evaluate runs/phase4b-reach-seed11/best-actor.pt \
+  --split test --all-scenarios --output runs/phase4b-reach-seed11/test.json
+```
+
+Untuk memutar ulang semua skenario referensi di Unity headless, jalankan `python -m mobile_qmp_her.qualify_primitives manifests/phase4-primitives.json --verify`. Integrasi Q-switch dan pengujian primitive saat membawa objek ada pada fase berikutnya.

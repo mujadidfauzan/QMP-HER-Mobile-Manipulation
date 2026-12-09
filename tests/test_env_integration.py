@@ -6,10 +6,28 @@ import numpy as np
 
 from mobile_qmp_her.algorithms.replay import Episode, EpisodeReplay, Transition, snapshot
 from mobile_qmp_her.envs.factory import EnvironmentFactory
-from mobile_qmp_her.envs.thor_controller import Action, command_for
+from mobile_qmp_her.envs.task_sampler import load_scenarios
+from mobile_qmp_her.envs.thor_controller import Action, LEGAL_ACTIONS, UNITY_COMMIT, command_for
+from mobile_qmp_her.goals import Task
 from mobile_qmp_her.scripted_demo import rollout
 
 MANIFEST = Path(__file__).resolve().parents[1] / "manifests" / "pilot.json"
+
+
+class PrimitiveManifestTests(unittest.TestCase):
+    def test_phase4_has_disjoint_scene_coverage_and_legal_reference_actions(self):
+        manifest = MANIFEST.with_name("phase4-primitives.json")
+        for task in (Task.NAVIGATION, Task.REACHING):
+            seen_scenes = set()
+            for split in ("train", "validation", "test"):
+                scenarios = load_scenarios(manifest, task, split, unity_commit=UNITY_COMMIT)
+                scenes = {scenario.scene for scenario in scenarios}
+                self.assertTrue(seen_scenes.isdisjoint(scenes))
+                self.assertGreaterEqual(len(scenes), 2)
+                for scenario in scenarios:
+                    self.assertTrue(scenario.reference_actions)
+                    self.assertTrue(set(scenario.reference_actions).issubset(LEGAL_ACTIONS[task]))
+                seen_scenes.update(scenes)
 
 
 @unittest.skipUnless(os.environ.get("RUN_THOR") == "1", "requires the pinned Unity build")

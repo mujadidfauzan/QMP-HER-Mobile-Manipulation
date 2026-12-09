@@ -1,8 +1,8 @@
-"""Train the Phase 3 M0/M1 discrete-SAC baseline on toy or THOR tasks."""
+"""Train M0/M1 discrete SAC on toy, placement, or THOR primitive tasks."""
 
 import argparse
 from collections import deque
-from dataclasses import asdict, dataclass, fields
+from dataclasses import asdict, dataclass, fields, replace
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -16,6 +16,7 @@ from mobile_qmp_her.algorithms.replay import EpisodeReplay
 from mobile_qmp_her.collector import CollectorError, ParallelCollector
 from mobile_qmp_her.envs.factory import EnvironmentFactory
 from mobile_qmp_her.envs.thor_controller import ThorConfig, UNITY_COMMIT
+from mobile_qmp_her.evaluate import evaluate_actor
 from mobile_qmp_her.goals import Task
 
 
@@ -45,6 +46,7 @@ class RunConfig:
     alpha: float = 0.05
     tau: float = 0.005
     log_every: int = 512
+    validation_every: int = 0
 
     def __post_init__(self):
         if self.task not in ("toy", "navigation", "reaching", "placement") or self.method not in ("M0", "M1"):
@@ -55,6 +57,8 @@ class RunConfig:
             raise ValueError("Invalid seed, warm-up, update ratio, entropy coefficient or tau")
         if self.placement_only and self.task != "placement":
             raise ValueError("Placement-only relabeling requires the placement task")
+        if self.validation_every < 0 or (self.validation_every and (self.task == "toy" or self.split != "train")):
+            raise ValueError("Held-out validation requires the THOR train split and a positive interval")
 
     def factory(self, output=None):
         log_dir = str(output / "unity") if output is not None and self.task != "toy" else None
@@ -101,6 +105,10 @@ def train(config, output):
     if config.replay_capacity < max(prototype.horizon, config.batch_size):
         raise ValueError("Replay capacity must fit one full episode and one training batch")
     prototype.close()
+    validation_env = None
+    if config.validation_every:
+        validation_config = replace(config, split="validation", validation_every=0)
+        validation_env = validation_config.factory(output / "validation")(0)
     learner = DiscreteSAC(
         input_size, action_count, legal_actions, device=config.device, hidden_sizes=config.hidden_sizes,
         learning_rate=config.learning_rate, gamma=config.gamma, alpha=config.alpha, tau=config.tau,
@@ -125,6 +133,8 @@ def train(config, output):
     updates = complete_episodes = 0
     update_credit = 0.0
     next_log = config.log_every
+    next_validation = config.validation_every
+    best_validation = None
     last_losses = {}
     successes = deque(maxlen=100)
     latencies = deque(maxlen=4096)
@@ -186,6 +196,34 @@ def train(config, output):
                 logs.flush()
                 print(line, flush=True)
                 next_log = (collector.accepted // config.log_every + 1) * config.log_every
+            if validation_env is not None and (
+                collector.accepted == config.steps or (updates and collector.accepted >= next_validation)
+            ):
+                validation_start = perf_counter()
+                try:
+                    metrics = evaluate_actor(
+                        validation_env, learner.actor, learner.legal_actions, episodes=None, seed=2026, device=learner.device,
+                    )
+                finally:
+                    validation_env.close()
+                score = (
+                    metrics["success_rate"], metrics["mean_return"], -metrics["mean_collisions"],
+                    -metrics["mean_final_position_error_m"],
+                )
+                validation = {
+                    "split": "validation", "seed": 2026, "transitions": collector.accepted,
+                    "updates": updates, "seconds": perf_counter() - validation_start,
+                    "selected": best_validation is None or score > best_validation, **metrics,
+                }
+                if validation["selected"]:
+                    best_validation = score
+                    scratch = output / "best-actor.tmp"
+                    torch.save({"learner": learner.actor_checkpoint(), "run": provenance, "validation": validation}, scratch)
+                    scratch.replace(output / "best-actor.pt")
+                with (output / "validation.jsonl").open("a", encoding="utf-8") as stream:
+                    stream.write(json.dumps(validation) + "\n")
+                print(json.dumps({"validation": {key: value for key, value in validation.items() if key != "results"}}), flush=True)
+                next_validation = (collector.accepted // config.validation_every + 1) * config.validation_every
     checkpoint = {
         "learner": learner.checkpoint(), "run": provenance, "progress": progress,
         "torch_rng": torch.get_rng_state(), "numpy_rng": rng.bit_generator.state,
@@ -208,7 +246,10 @@ def arguments():
     parser.add_argument("--manifest")
     parser.add_argument("--split")
     parser.add_argument("--backend", choices=("headless", "window", "cloud"))
-    for key in ("seed", "num_envs", "startup_batch", "steps", "horizon", "warmup", "batch_size", "replay_capacity", "log_every"):
+    for key in (
+        "seed", "num_envs", "startup_batch", "steps", "horizon", "warmup", "batch_size",
+        "replay_capacity", "log_every", "validation_every",
+    ):
         parser.add_argument("--" + key.replace("_", "-"), type=int)
     parser.add_argument("--utd", type=float)
     return parser.parse_args()

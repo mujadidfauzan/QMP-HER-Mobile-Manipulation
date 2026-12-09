@@ -39,14 +39,14 @@ class SACTests(unittest.TestCase):
 
     def test_evaluate_from_actor_only_checkpoint(self):
         learner = DiscreteSAC(4, 2, (0, 1), hidden_sizes=(8,))
-        keys = ("input_size", "action_count", "legal_actions", "hidden_sizes", "actor")
-        checkpoint = learner.checkpoint()
         with TemporaryDirectory() as directory:
             path = Path(directory) / "actor.pt"
             torch.save({
-                "learner": {key: checkpoint[key] for key in keys},
+                "learner": learner.actor_checkpoint(),
                 "run": {"config": asdict(RunConfig())},
             }, path)
             result = evaluate(path, episodes=2)
         self.assertEqual(result["episodes"], 2)
         self.assertEqual(result["results"][0]["scenario"], "toy-reach")
+        self.assertEqual(result["collision_episode_rate"], 0.0)
+        self.assertGreaterEqual(result["results"][0]["final_position_error_m"], 0)
