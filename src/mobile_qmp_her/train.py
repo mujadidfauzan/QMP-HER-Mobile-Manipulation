@@ -1,0 +1,228 @@
+"""Train the Phase 3 M0/M1 discrete-SAC baseline on toy or THOR tasks."""
+
+import argparse
+from collections import deque
+from dataclasses import asdict, dataclass, fields
+from hashlib import sha256
+import json
+from pathlib import Path
+import platform
+from time import perf_counter
+from uuid import uuid4
+
+import numpy as np
+
+from mobile_qmp_her.algorithms.replay import EpisodeReplay
+from mobile_qmp_her.collector import CollectorError, ParallelCollector
+from mobile_qmp_her.envs.factory import EnvironmentFactory
+from mobile_qmp_her.envs.thor_controller import ThorConfig, UNITY_COMMIT
+from mobile_qmp_her.goals import Task
+
+
+@dataclass(frozen=True)
+class RunConfig:
+    task: str = "toy"
+    method: str = "M1"
+    device: str = "cpu"
+    seed: int = 11
+    num_envs: int = 1
+    startup_batch: int = 8
+    backend: str = "headless"
+    manifest: str = "manifests/pilot.json"
+    split: str = "pilot"
+    steps: int = 1600
+    horizon: int | None = None
+    timeout: float = 90
+    warmup: int = 64
+    batch_size: int = 64
+    hidden_sizes: tuple[int, ...] = (64, 64)
+    replay_capacity: int = 4000
+    utd: float = 0.25
+    her_probability: float = 0.8
+    placement_only: bool = False
+    learning_rate: float = 3e-4
+    gamma: float = 0.99
+    alpha: float = 0.05
+    tau: float = 0.005
+    log_every: int = 512
+
+    def __post_init__(self):
+        if self.task not in ("toy", "navigation", "reaching", "placement") or self.method not in ("M0", "M1"):
+            raise ValueError("Unknown task or baseline method")
+        if min(self.steps, self.num_envs, self.batch_size, self.replay_capacity, self.log_every) < 1:
+            raise ValueError("Training sizes must be positive")
+        if self.seed < 0 or self.warmup < 0 or self.utd < 0 or self.alpha < 0 or not 0 < self.tau <= 1:
+            raise ValueError("Invalid seed, warm-up, update ratio, entropy coefficient or tau")
+        if self.placement_only and self.task != "placement":
+            raise ValueError("Placement-only relabeling requires the placement task")
+
+    def factory(self, output=None):
+        log_dir = str(output / "unity") if output is not None and self.task != "toy" else None
+        return EnvironmentFactory(
+            task=self.task, manifest=self.manifest, split=self.split,
+            simulator=ThorConfig(backend=self.backend, log_dir=log_dir), horizon=self.horizon, gamma=self.gamma,
+        )
+
+
+def episode_metrics(episode, placement):
+    steps = episode.transitions
+    last = steps[-1]
+    result = {
+        "episode_id": episode.key, "success": last.reward == 0.0, "steps": len(steps),
+        "return": sum(step.reward for step in steps), "physical_failure": last.physical_failure,
+        "truncated": last.truncated,
+    }
+    if placement:
+        for kind in ("pickup", "release"):
+            result[f"first_{kind}_step"] = next(
+                (i for i, step in enumerate(steps, 1) if getattr(step, kind + "_event")), None
+            )
+        states = episode.achieved_states
+        result["max_object_displacement_m"] = float(np.linalg.norm(states[:, :3] - states[0, :3], axis=1).max())
+        result["first_valid_placement_step"] = next((i for i, state in enumerate(states[1:], 1) if state[4] == 1), None)
+    return result
+
+
+def train(config, output):
+    # Spawned simulator workers import this module without importing Torch.
+    import torch
+    from importlib.metadata import version
+    from mobile_qmp_her.algorithms.discrete_sac import DiscreteSAC
+
+    torch.manual_seed(config.seed)
+    if config.device == "cpu":
+        torch.set_num_threads(1)
+    rng = np.random.default_rng(config.seed)
+    factory = config.factory(output)
+    prototype = factory(0)
+    goal_spec = prototype.goal_spec
+    action_count, legal_actions = prototype.action_space.n, prototype.legal_actions
+    input_size = prototype.observation_space["observation"].shape[0] + goal_spec.feature_size
+    if config.replay_capacity < max(prototype.horizon, config.batch_size):
+        raise ValueError("Replay capacity must fit one full episode and one training batch")
+    prototype.close()
+    learner = DiscreteSAC(
+        input_size, action_count, legal_actions, device=config.device, hidden_sizes=config.hidden_sizes,
+        learning_rate=config.learning_rate, gamma=config.gamma, alpha=config.alpha, tau=config.tau,
+    )
+    replay = EpisodeReplay(
+        goal_spec, config.replay_capacity, config.seed,
+        her_probability=config.her_probability if config.method == "M1" else 0.0,
+        placement_only=config.placement_only,
+    )
+    output.mkdir(parents=True, exist_ok=False)
+    run_id = uuid4().hex
+    manifest_hash = sha256(Path(config.manifest).read_bytes()).hexdigest() if config.task != "toy" else None
+    provenance = {
+        "run_id": run_id, "config": asdict(config), "python": platform.python_version(),
+        "platform": platform.platform(), "processor": platform.processor(),
+        "gpu": torch.cuda.get_device_name(learner.device) if learner.device.type == "cuda" else None,
+        "versions": {name: version(name) for name in ("ai2thor", "gymnasium", "numpy", "torch")},
+        "unity_commit": UNITY_COMMIT if config.task != "toy" else None,
+        "manifest_sha256": manifest_hash,
+    }
+    (output / "run.json").write_text(json.dumps(provenance, indent=2) + "\n")
+    updates = complete_episodes = 0
+    update_credit = 0.0
+    next_log = config.log_every
+    last_losses = {}
+    successes = deque(maxlen=100)
+    latencies = deque(maxlen=4096)
+    startup = perf_counter()
+    with (
+        ParallelCollector(
+            factory, config.num_envs, seed=config.seed, run_id=run_id,
+            startup_batch=config.startup_batch, timeout=config.timeout,
+        ) as collector,
+        (output / "progress.jsonl").open("x", encoding="utf-8") as logs,
+        (output / "episodes.jsonl").open("x", encoding="utf-8") as episode_log,
+    ):
+        start = perf_counter()
+        while collector.accepted < config.steps:
+            before = collector.accepted
+            count = min(config.num_envs, config.steps - before)
+            random_count = min(count, max(0, config.warmup - before))
+            actions = np.empty(count, dtype=np.int64)
+            actions[:random_count] = rng.choice(legal_actions, size=random_count)
+            if random_count < count:
+                inputs = [goal_spec.policy_input(state) for state in collector.observations[random_count:count]]
+                actions[random_count:] = learner.act(np.stack(inputs))
+            collect_start = perf_counter()
+            result = collector.collect(actions)
+            latencies.append(perf_counter() - collect_start)
+            for episode in result.episodes:
+                replay.add(episode)
+                complete_episodes += 1
+                metrics = episode_metrics(episode, goal_spec.task is Task.PLACEMENT)
+                successes.append(metrics["success"])
+                episode_log.write(json.dumps(metrics) + "\n")
+            if len(replay) >= config.batch_size:
+                eligible = max(0, collector.accepted - max(before, config.warmup))
+                update_credit += config.utd * eligible
+                while update_credit >= 1.0 - 1e-12:
+                    last_losses = learner.update(replay.sample(config.batch_size))
+                    if not all(np.isfinite(loss) for loss in last_losses.values()):
+                        raise FloatingPointError(f"Non-finite SAC loss at step {collector.accepted}")
+                    updates += 1
+                    update_credit = max(0.0, update_credit - 1.0)
+            if collector.accepted >= next_log or collector.accepted == config.steps:
+                elapsed = perf_counter() - start
+                progress = {
+                    "transitions": collector.accepted, "simulator_calls": collector.simulator_calls,
+                    "reset_simulator_calls": collector.reset_simulator_calls,
+                    "startup_seconds": start - startup, "seconds": elapsed,
+                    "steps_per_second": collector.accepted / elapsed, "updates_per_second": updates / elapsed,
+                    "collection_p50_ms": float(np.percentile(latencies, 50)) * 1000,
+                    "collection_p95_ms": float(np.percentile(latencies, 95)) * 1000,
+                    "updates": updates, "recent_success": float(np.mean(successes)) if successes else None,
+                    "episodes": complete_episodes, "partial_transitions": sum(map(len, collector.episode_steps)),
+                    "replay_transitions": len(replay), "her_requested": replay.requested,
+                    "her_accepted": replay.accepted, "her_positive": replay.positive,
+                    "her_unchanged_placement_goals": replay.unchanged_placement_goals,
+                    "her_unique_placement_goal_bins": len(replay.placement_goal_bins), **last_losses,
+                }
+                line = json.dumps(progress)
+                logs.write(line + "\n")
+                logs.flush()
+                print(line, flush=True)
+                next_log = (collector.accepted // config.log_every + 1) * config.log_every
+    checkpoint = {
+        "learner": learner.checkpoint(), "run": provenance, "progress": progress,
+        "torch_rng": torch.get_rng_state(), "numpy_rng": rng.bit_generator.state,
+    }
+    if learner.device.type == "cuda":
+        checkpoint["cuda_rng"] = torch.cuda.get_rng_state_all()
+    scratch = output / "checkpoint.tmp"
+    torch.save(checkpoint, scratch)
+    scratch.replace(output / "checkpoint.pt")
+    return progress
+
+
+def arguments():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--task", choices=("toy", "navigation", "reaching", "placement"))
+    parser.add_argument("--method", choices=("M0", "M1"))
+    parser.add_argument("--device")
+    parser.add_argument("--manifest")
+    parser.add_argument("--split")
+    parser.add_argument("--backend", choices=("headless", "window", "cloud"))
+    for key in ("seed", "num_envs", "startup_batch", "steps", "horizon", "warmup", "batch_size", "replay_capacity", "log_every"):
+        parser.add_argument("--" + key.replace("_", "-"), type=int)
+    parser.add_argument("--utd", type=float)
+    return parser.parse_args()
+
+
+if __name__ == "__main__":
+    args = arguments()
+    settings = json.loads(args.config.read_text(encoding="utf-8")) if args.config else {}
+    settings.update({
+        field.name: getattr(args, field.name) for field in fields(RunConfig)
+        if getattr(args, field.name, None) is not None
+    })
+    try:
+        train(RunConfig(**settings), args.output)
+    except CollectorError as error:
+        (args.output / "collector_error.json").write_text(json.dumps({"error": str(error)}, indent=2) + "\n")
+        raise

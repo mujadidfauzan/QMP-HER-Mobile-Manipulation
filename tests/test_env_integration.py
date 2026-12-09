@@ -1,0 +1,94 @@
+import os
+from pathlib import Path
+import unittest
+
+import numpy as np
+
+from mobile_qmp_her.algorithms.replay import Episode, EpisodeReplay, Transition, snapshot
+from mobile_qmp_her.envs.factory import EnvironmentFactory
+from mobile_qmp_her.envs.thor_controller import Action, command_for
+from mobile_qmp_her.scripted_demo import rollout
+
+MANIFEST = Path(__file__).resolve().parents[1] / "manifests" / "pilot.json"
+
+
+@unittest.skipUnless(os.environ.get("RUN_THOR") == "1", "requires the pinned Unity build")
+class ThorIntegrationTests(unittest.TestCase):
+    def test_navigation_and_wrist_actions(self):
+        nav = EnvironmentFactory("navigation", str(MANIFEST))(0)
+        try:
+            options = {"scenario_id": "floorplan1-nav-straight"}
+            first, info = nav.reset(seed=2, options=options)
+            self.assertTrue(nav.observation_space.contains(first))
+            with self.assertRaises(ValueError):
+                nav.step(Action.PICKUP)
+            for _ in range(5):
+                _, reward, terminated, _, info = nav.step(Action.FORWARD)
+                if terminated:
+                    break
+            self.assertTrue(info["success"])
+            self.assertEqual(reward, 0)
+            again, _ = nav.reset(seed=2, options=options)
+            for key in first:
+                np.testing.assert_allclose(first[key], again[key], atol=0.001)
+        finally:
+            nav.close()
+
+        reach = EnvironmentFactory("reaching", str(MANIFEST))(0)
+        try:
+            first, info = reach.reset(seed=2)
+            self.assertTrue(reach.observation_space.contains(first))
+            first_height = info["arm_base_y"]
+            after, _, _, _, info = reach.step(Action.ARM_BASE_UP)
+            self.assertAlmostEqual(info["arm_base_y"] - first_height, 0.05, places=3)
+            self.assertAlmostEqual(float(after["achieved_goal"][1] - first["achieved_goal"][1]), 0.05, places=3)
+            motion = command_for(Action.BACKWARD, reach.controller.last_event.metadata, reach.config)
+            self.assertEqual(motion["ahead"], -0.10)
+            for _ in range(3):
+                _, _, terminated, _, info = reach.step(Action.WRIST_Y_UP)
+                if terminated:
+                    break
+            self.assertTrue(info["success"])
+        finally:
+            reach.close()
+
+    def test_pickup_release_history_and_offline_replay(self):
+        env = EnvironmentFactory("placement", str(MANIFEST))(0)
+        try:
+            _, _ = env.reset(seed=2)
+            _, reward, _, _, info = env.step(Action.RELEASE)
+            self.assertEqual(reward, -1)
+            self.assertFalse(info["release_event"])
+            _, reward, _, _, info = env.step(Action.PICKUP)
+            self.assertEqual(reward, -1)
+            self.assertFalse(info["pickup_event"])
+            trace, _ = rollout(env)
+            self.assertTrue(trace[-1]["info"]["success"])
+            self.assertTrue(trace[-1]["info"]["stable"])
+            self.assertEqual(trace[-1]["observation"]["achieved_goal"][3], 2)
+            self.assertFalse(trace[-1]["info"]["held"])
+            self.assertTrue(any(row["info"].get("pickup_event") for row in trace))
+            self.assertTrue(trace[-1]["info"]["release_event"])
+            self.assertNotEqual(trace[0]["info"]["base_position"], trace[-1]["info"]["base_position"])
+            states = [snapshot(row["observation"]) for row in trace]
+            steps = []
+            for index, entry in enumerate(trace[1:]):
+                reward, terminated = env.goal_spec.outcome(
+                    states[index + 1]["achieved_goal"], states[index]["desired_goal"],
+                    physical_failure=entry["info"]["physical_failure"],
+                )
+                self.assertEqual(float(reward), entry["reward"])
+                self.assertEqual(bool(terminated), entry["terminated"])
+                steps.append(Transition(
+                    states[index], entry["action"], entry["reward"], states[index + 1],
+                    entry["terminated"], entry["truncated"], object_id=entry["info"]["object_id"],
+                ))
+            episode = Episode(("simulator", 0, 0), tuple(steps))
+            replay = EpisodeReplay(env.goal_spec, 100, seed=1)
+            replay.add(episode)
+            relabeled = replay.sample_transition(episode, len(steps) - 1, future_index=len(steps) - 1)
+            self.assertTrue(relabeled.relabeled)
+            self.assertEqual(relabeled.reward, 0.0)
+            self.assertFalse(relabeled.bootstrap)
+        finally:
+            env.close()

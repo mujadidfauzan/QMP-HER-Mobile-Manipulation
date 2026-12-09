@@ -1,0 +1,12 @@
+{
+  "task": "toy",
+  "method": "M1",
+  "device": "cpu",
+  "num_envs": 1,
+  "steps": 1600,
+  "warmup": 64,
+  "batch_size": 64,
+  "hidden_sizes": [64, 64],
+  "replay_capacity": 4000,
+  "utd": 0.25
+}

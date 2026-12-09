@@ -1,0 +1,16 @@
+{
+  "task": "placement",
+  "method": "M1",
+  "device": "cuda",
+  "num_envs": 64,
+  "startup_batch": 8,
+  "backend": "cloud",
+  "manifest": "manifests/pilot.json",
+  "split": "pilot",
+  "steps": 20480,
+  "warmup": 5120,
+  "batch_size": 256,
+  "replay_capacity": 100000,
+  "utd": 0.25,
+  "timeout": 180
+}
