@@ -150,13 +150,17 @@ def command_for(action, metadata, config, object_id=None):
         wrist[index // 2] += config.wrist_step * (1 if index % 2 == 0 else -1)
         return dict(action="MoveArm", position=position(wrist), coordinateSpace="armBase", restrictMovement=True, **motion)
     if action < Action.PICKUP:
-        current_height = arm[0]["position"]["y"]
-        agent_height = metadata["agent"]["position"]["y"]
-        # The measured endpoints correspond to an agent at y=0.900999.
-        min_y = config.arm_min_y + agent_height - 0.900999
-        span = config.arm_max_y - config.arm_min_y
-        height = current_height + config.height_step * (1 if action == Action.ARM_BASE_UP else -1)
-        return dict(action="MoveArmBase", y=float(np.clip((height - min_y) / span, 0, 1)), **motion)
+        delta = config.height_step * (1 if action == Action.ARM_BASE_UP else -1)
+        return lift_command(metadata, config, delta, motion)
     if action == Action.PICKUP:
         return dict(action="PickupObject", objectIdCandidates=[object_id])
     return dict(action="ReleaseObject")
+
+
+def lift_command(metadata, config, delta, motion):
+    current_height = metadata["arm"]["joints"][0]["position"]["y"]
+    agent_height = metadata["agent"]["position"]["y"]
+    # The measured endpoints correspond to an agent at y=0.900999.
+    min_y = config.arm_min_y + agent_height - 0.900999
+    span = config.arm_max_y - config.arm_min_y
+    return dict(action="MoveArmBase", y=float(np.clip((current_height + delta - min_y) / span, 0, 1)), **motion)

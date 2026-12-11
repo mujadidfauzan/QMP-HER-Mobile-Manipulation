@@ -13,6 +13,18 @@ def observation(achieved, desired):
 
 
 class ReplayTests(unittest.TestCase):
+    def test_future_her_preserves_continuous_action_vector(self):
+        spec = GoalSpec(Task.REACHING, 0.05)
+        action = np.array([0.4, -0.15, 0.2, 0.0], dtype=np.float32)
+        start = observation([0, 0, 0], [1, 0, 0])
+        end = observation([0.3, 0, 0], [1, 0, 0])
+        replay = EpisodeReplay(spec, 4, seed=1, her_probability=1.0)
+        replay.add(Episode(("run", 0, 0), (Transition(start, action, -1, end, False, True),)))
+        batch = replay.sample(2)
+        np.testing.assert_array_equal(batch["actions"], np.stack([action, action]))
+        np.testing.assert_array_equal(batch["rewards"], [0, 0])
+        np.testing.assert_array_equal(batch["bootstrap"], [0, 0])
+
     def test_original_terminal_is_bootstrapped_under_different_goal(self):
         spec = GoalSpec(Task.REACHING, 0.05)
         start = observation([0, 0, 0], [1, 0, 0])

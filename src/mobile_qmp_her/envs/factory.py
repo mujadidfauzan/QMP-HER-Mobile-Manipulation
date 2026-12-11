@@ -62,8 +62,12 @@ class EnvironmentFactory:
     simulator: ThorConfig = ThorConfig()
     horizon: int | None = None
     gamma: float = 0.99
+    continuous: bool = False
+    action_gain_jitter: float = 0.0
 
     def __call__(self, worker_id):
+        if self.continuous and self.task not in (Task.NAVIGATION.value, Task.REACHING.value):
+            raise ValueError("Continuous actions require a navigation or reaching primitive")
         if self.task == "toy":
             return ToyReachEnv(horizon=8 if self.horizon is None else self.horizon, gamma=self.gamma)
 
@@ -73,8 +77,13 @@ class EnvironmentFactory:
 
         task = Task(self.task)
         env_class = {Task.NAVIGATION: NavigationEnv, Task.REACHING: ReachingEnv, Task.PLACEMENT: MobilePickPlaceEnv}[task]
+        if self.continuous:
+            from mobile_qmp_her.envs.continuous_env import ContinuousNavigationEnv, ObjectReachingEnv
+
+            env_class = {Task.NAVIGATION: ContinuousNavigationEnv, Task.REACHING: ObjectReachingEnv}[task]
         scenarios = load_scenarios(self.manifest, task, self.split, unity_commit=UNITY_COMMIT)
         config = self.simulator
         if config.log_dir is not None:
             config = replace(config, log_dir=str(Path(config.log_dir) / f"worker-{worker_id}"))
-        return env_class(scenarios, config, horizon=self.horizon, gamma=self.gamma)
+        options = {"action_gain_jitter": self.action_gain_jitter} if self.continuous else {}
+        return env_class(scenarios, config, horizon=self.horizon, gamma=self.gamma, **options)

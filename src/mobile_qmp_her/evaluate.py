@@ -1,4 +1,4 @@
-"""Evaluate the greedy actor in an M0/M1 checkpoint."""
+"""Evaluate the deterministic actor in an M0/M1 checkpoint."""
 
 import argparse
 from dataclasses import replace
@@ -21,7 +21,8 @@ def evaluate_actor(env, actor, legal_actions, *, episodes, seed, device):
         episodes = len(scenarios)
     if episodes < 1:
         raise ValueError("episodes must be positive")
-    legal_actions = torch.as_tensor(legal_actions, dtype=torch.long, device=device)
+    if legal_actions is not None:
+        legal_actions = torch.as_tensor(legal_actions, dtype=torch.long, device=device)
     task = env.goal_spec.task
     position_dims = 2 if task is Task.NAVIGATION else 3
     was_training = actor.training
@@ -38,8 +39,9 @@ def evaluate_actor(env, actor, legal_actions, *, episodes, seed, device):
                 previous = observation["achieved_goal"][:position_dims]
                 inputs = env.goal_spec.policy_input(observation)
                 with torch.inference_mode():
-                    logits = actor(torch.from_numpy(inputs).to(device))
-                    action = int(legal_actions[logits[legal_actions].argmax()].item())
+                    prediction = actor(torch.from_numpy(inputs).to(device))
+                    action = (prediction.cpu().numpy() if legal_actions is None
+                              else int(legal_actions[prediction[legal_actions].argmax()].item()))
                 observation, reward, terminated, truncated, info = env.step(action)
                 total += reward
                 collisions += bool(info.get("collision"))
@@ -52,8 +54,10 @@ def evaluate_actor(env, actor, legal_actions, *, episodes, seed, device):
             row = {
                 "scenario": reset_info["scenario_id"], "success": bool(info["success"]),
                 "scene": reset_info.get("scene"), "steps": step + 1, "return": total,
+                "object_id": reset_info.get("object_id"),
                 "collisions": collisions, "failed_actions": failed_actions, "timeout": bool(truncated),
                 "physical_failure": bool(info.get("physical_failure")),
+                "physical_failure_reason": info.get("physical_failure_reason"),
                 "simulator_calls": simulator_calls, "path_length_m": path_length,
                 "reset_simulator_calls": reset_info.get("reset_simulator_calls", 0),
                 "final_position_error_m": float(np.linalg.norm(error[:position_dims])),
@@ -90,7 +94,12 @@ def evaluate(checkpoint, *, episodes=20, seed=2026, device="cpu", split=None, ba
         torch.set_num_threads(1)
     saved = torch.load(checkpoint, map_location=device, weights_only=True)
     model = saved["learner"]
-    actor = network(model["input_size"], model["action_count"], model["hidden_sizes"]).to(device)
+    if "action_dims" in model:
+        from mobile_qmp_her.algorithms.continuous_sac import GaussianActor
+
+        actor = GaussianActor(model["input_size"], model["action_dims"], model["hidden_sizes"]).to(device)
+    else:
+        actor = network(model["input_size"], model["action_count"], model["hidden_sizes"]).to(device)
     actor.load_state_dict(model["actor"])
     config = RunConfig(**saved["run"]["config"])
     if config.validation_every:
@@ -100,7 +109,7 @@ def evaluate(checkpoint, *, episodes=20, seed=2026, device="cpu", split=None, ba
     config = replace(config, split=split or config.split, backend=backend or config.backend, validation_every=0)
     env = config.factory()(0)
     try:
-        summary = evaluate_actor(env, actor, model["legal_actions"], episodes=episodes, seed=seed, device=device)
+        summary = evaluate_actor(env, actor, model.get("legal_actions"), episodes=episodes, seed=seed, device=device)
         return {"split": config.split, **summary}
     finally:
         env.close()

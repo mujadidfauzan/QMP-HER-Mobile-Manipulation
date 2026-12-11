@@ -8,11 +8,36 @@ import numpy as np
 import torch
 
 from mobile_qmp_her.algorithms.discrete_sac import DiscreteSAC
+from mobile_qmp_her.algorithms.continuous_sac import ContinuousSAC
 from mobile_qmp_her.evaluate import evaluate
 from mobile_qmp_her.train import RunConfig
 
 
 class SACTests(unittest.TestCase):
+    def test_continuous_sac_updates_vector_policy_and_temperature(self):
+        torch.manual_seed(7)
+        torch.set_num_threads(1)
+        learner = ContinuousSAC(
+            3, 2, device="cpu", hidden_sizes=(8,), learning_rate=3e-4, gamma=0.99, alpha=0.05, tau=0.005,
+        )
+        observations = np.ones((4, 3), dtype=np.float32)
+        actions = learner.act(observations)
+        self.assertEqual(actions.shape, (4, 2))
+        self.assertTrue(np.all(np.abs(actions) <= 1))
+        self.assertTrue(np.all(actions[0] != actions[1]))
+        before_policy = [p.detach().clone() for p in learner.actor.parameters()]
+        before_alpha = learner.log_alpha.item()
+        losses = learner.update({
+            "observations": observations, "actions": actions,
+            "next_observations": -observations, "rewards": np.full(4, -1, np.float32),
+            "bootstrap": np.array([0, 1, 1, 0], np.float32),
+        })
+        self.assertTrue(all(np.isfinite(loss) for loss in losses.values()))
+        self.assertNotEqual(before_alpha, learner.log_alpha.item())
+        self.assertTrue(any(not torch.equal(a, b) for a, b in zip(before_policy, learner.actor.parameters())))
+        deterministic = learner.act(observations, deterministic=True)
+        np.testing.assert_array_equal(deterministic, learner.act(observations, deterministic=True))
+
     def test_updates_and_legal_global_actions(self):
         torch.manual_seed(3)
         torch.set_num_threads(1)

@@ -1,4 +1,4 @@
-"""Train M0/M1 discrete SAC on toy, placement, or THOR primitive tasks."""
+"""Train M0/M1 SAC on toy, placement, or THOR primitive tasks."""
 
 import argparse
 from collections import deque
@@ -47,6 +47,9 @@ class RunConfig:
     tau: float = 0.005
     log_every: int = 512
     validation_every: int = 0
+    action_mode: str = "discrete"
+    console_format: str = "human"
+    action_gain_jitter: float = 0.0
 
     def __post_init__(self):
         if self.task not in ("toy", "navigation", "reaching", "placement") or self.method not in ("M0", "M1"):
@@ -59,12 +62,20 @@ class RunConfig:
             raise ValueError("Placement-only relabeling requires the placement task")
         if self.validation_every < 0 or (self.validation_every and (self.task == "toy" or self.split != "train")):
             raise ValueError("Held-out validation requires the THOR train split and a positive interval")
+        if self.action_mode not in ("discrete", "continuous") or self.console_format not in ("human", "json"):
+            raise ValueError("Unknown action mode or console format")
+        if self.action_mode == "continuous" and (self.task not in ("navigation", "reaching") or self.alpha <= 0):
+            raise ValueError("Continuous SAC requires a primitive task and positive initial alpha")
+        if not 0 <= self.action_gain_jitter < 1 or (self.action_gain_jitter and self.action_mode != "continuous"):
+            raise ValueError("Action gain jitter must be in [0, 1) and requires continuous actions")
 
     def factory(self, output=None):
         log_dir = str(output / "unity") if output is not None and self.task != "toy" else None
         return EnvironmentFactory(
             task=self.task, manifest=self.manifest, split=self.split,
             simulator=ThorConfig(backend=self.backend, log_dir=log_dir), horizon=self.horizon, gamma=self.gamma,
+            continuous=self.action_mode == "continuous",
+            action_gain_jitter=self.action_gain_jitter if self.split == "train" else 0.0,
         )
 
 
@@ -75,7 +86,11 @@ def episode_metrics(episode, placement):
         "episode_id": episode.key, "success": last.reward == 0.0, "steps": len(steps),
         "return": sum(step.reward for step in steps), "physical_failure": last.physical_failure,
         "truncated": last.truncated,
+        "scenario": last.scenario_id, "collisions": sum(step.collision for step in steps),
+        "failed_actions": sum(not step.action_success for step in steps),
     }
+    if last.action_gains is not None:
+        result["action_gains"] = last.action_gains
     if placement:
         for kind in ("pickup", "release"):
             result[f"first_{kind}_step"] = next(
@@ -91,7 +106,7 @@ def train(config, output):
     # Spawned simulator workers import this module without importing Torch.
     import torch
     from importlib.metadata import version
-    from mobile_qmp_her.algorithms.discrete_sac import DiscreteSAC
+    from mobile_qmp_her.train_report import report_progress, report_validation
 
     torch.manual_seed(config.seed)
     if config.device == "cpu":
@@ -100,7 +115,8 @@ def train(config, output):
     factory = config.factory(output)
     prototype = factory(0)
     goal_spec = prototype.goal_spec
-    action_count, legal_actions = prototype.action_space.n, prototype.legal_actions
+    action_shape = prototype.action_space.shape
+    legal_actions = prototype.legal_actions
     input_size = prototype.observation_space["observation"].shape[0] + goal_spec.feature_size
     if config.replay_capacity < max(prototype.horizon, config.batch_size):
         raise ValueError("Replay capacity must fit one full episode and one training batch")
@@ -109,10 +125,18 @@ def train(config, output):
     if config.validation_every:
         validation_config = replace(config, split="validation", validation_every=0)
         validation_env = validation_config.factory(output / "validation")(0)
-    learner = DiscreteSAC(
-        input_size, action_count, legal_actions, device=config.device, hidden_sizes=config.hidden_sizes,
+    settings = dict(
+        device=config.device, hidden_sizes=config.hidden_sizes,
         learning_rate=config.learning_rate, gamma=config.gamma, alpha=config.alpha, tau=config.tau,
     )
+    if action_shape:
+        from mobile_qmp_her.algorithms.continuous_sac import ContinuousSAC
+
+        learner = ContinuousSAC(input_size, action_shape[0], **settings)
+    else:
+        from mobile_qmp_her.algorithms.discrete_sac import DiscreteSAC
+
+        learner = DiscreteSAC(input_size, prototype.action_space.n, legal_actions, **settings)
     replay = EpisodeReplay(
         goal_spec, config.replay_capacity, config.seed,
         her_probability=config.her_probability if config.method == "M1" else 0.0,
@@ -130,14 +154,24 @@ def train(config, output):
         "manifest_sha256": manifest_hash,
     }
     (output / "run.json").write_text(json.dumps(provenance, indent=2) + "\n")
+    if config.console_format == "human":
+        print(
+            f"[setup] {config.task} | SAC {config.action_mode} | {config.method} | seed {config.seed}"
+            f" | {config.num_envs} envs | {config.backend} | {learner.device}"
+            + (f" | action gain ±{config.action_gain_jitter:.0%}"
+               if config.split == "train" and config.action_gain_jitter else "")
+            + f" | {output}",
+            flush=True,
+        )
     updates = complete_episodes = 0
     update_credit = 0.0
     next_log = config.log_every
     next_validation = config.validation_every
     best_validation = None
     last_losses = {}
-    successes = deque(maxlen=100)
+    recent = deque(maxlen=100)
     latencies = deque(maxlen=4096)
+    validation_seconds = 0.0
     startup = perf_counter()
     with (
         ParallelCollector(
@@ -152,8 +186,12 @@ def train(config, output):
             before = collector.accepted
             count = min(config.num_envs, config.steps - before)
             random_count = min(count, max(0, config.warmup - before))
-            actions = np.empty(count, dtype=np.int64)
-            actions[:random_count] = rng.choice(legal_actions, size=random_count)
+            if action_shape:
+                actions = np.empty((count, *action_shape), dtype=np.float32)
+                actions[:random_count] = rng.uniform(-1, 1, size=(random_count, *action_shape))
+            else:
+                actions = np.empty(count, dtype=np.int64)
+                actions[:random_count] = rng.choice(legal_actions, size=random_count)
             if random_count < count:
                 inputs = [goal_spec.policy_input(state) for state in collector.observations[random_count:count]]
                 actions[random_count:] = learner.act(np.stack(inputs))
@@ -164,7 +202,7 @@ def train(config, output):
                 replay.add(episode)
                 complete_episodes += 1
                 metrics = episode_metrics(episode, goal_spec.task is Task.PLACEMENT)
-                successes.append(metrics["success"])
+                recent.append(metrics)
                 episode_log.write(json.dumps(metrics) + "\n")
             if len(replay) >= config.batch_size:
                 eligible = max(0, collector.accepted - max(before, config.warmup))
@@ -184,17 +222,24 @@ def train(config, output):
                     "steps_per_second": collector.accepted / elapsed, "updates_per_second": updates / elapsed,
                     "collection_p50_ms": float(np.percentile(latencies, 50)) * 1000,
                     "collection_p95_ms": float(np.percentile(latencies, 95)) * 1000,
-                    "updates": updates, "recent_success": float(np.mean(successes)) if successes else None,
+                    "updates": updates, "rollout_window_episodes": len(recent),
+                    "recent_success": float(np.mean([episode["success"] for episode in recent])) if recent else None,
                     "episodes": complete_episodes, "partial_transitions": sum(map(len, collector.episode_steps)),
                     "replay_transitions": len(replay), "her_requested": replay.requested,
                     "her_accepted": replay.accepted, "her_positive": replay.positive,
                     "her_unchanged_placement_goals": replay.unchanged_placement_goals,
                     "her_unique_placement_goal_bins": len(replay.placement_goal_bins), **last_losses,
                 }
+                progress.update({
+                    f"recent_mean_{key}": float(np.mean([episode[key] for episode in recent])) if recent else None
+                    for key in ("return", "steps", "collisions", "failed_actions", "truncated")
+                })
+                progress["validation_seconds"] = validation_seconds
+                progress["eta_seconds"] = (config.steps - collector.accepted) / progress["steps_per_second"]
                 line = json.dumps(progress)
                 logs.write(line + "\n")
                 logs.flush()
-                print(line, flush=True)
+                report_progress(config, progress)
                 next_log = (collector.accepted // config.log_every + 1) * config.log_every
             if validation_env is not None and (
                 collector.accepted == config.steps or (updates and collector.accepted >= next_validation)
@@ -215,6 +260,7 @@ def train(config, output):
                     "updates": updates, "seconds": perf_counter() - validation_start,
                     "selected": best_validation is None or score > best_validation, **metrics,
                 }
+                validation_seconds += validation["seconds"]
                 if validation["selected"]:
                     best_validation = score
                     scratch = output / "best-actor.tmp"
@@ -222,7 +268,7 @@ def train(config, output):
                     scratch.replace(output / "best-actor.pt")
                 with (output / "validation.jsonl").open("a", encoding="utf-8") as stream:
                     stream.write(json.dumps(validation) + "\n")
-                print(json.dumps({"validation": {key: value for key, value in validation.items() if key != "results"}}), flush=True)
+                report_validation(config, validation)
                 next_validation = (collector.accepted // config.validation_every + 1) * config.validation_every
     checkpoint = {
         "learner": learner.checkpoint(), "run": provenance, "progress": progress,
@@ -233,6 +279,8 @@ def train(config, output):
     scratch = output / "checkpoint.tmp"
     torch.save(checkpoint, scratch)
     scratch.replace(output / "checkpoint.pt")
+    if config.console_format == "human":
+        print(f"[done] {config.steps:,} transitions | saved {output / 'checkpoint.pt'}", flush=True)
     return progress
 
 
@@ -246,12 +294,15 @@ def arguments():
     parser.add_argument("--manifest")
     parser.add_argument("--split")
     parser.add_argument("--backend", choices=("headless", "window", "cloud"))
+    parser.add_argument("--action-mode", choices=("discrete", "continuous"))
+    parser.add_argument("--console-format", choices=("human", "json"))
     for key in (
         "seed", "num_envs", "startup_batch", "steps", "horizon", "warmup", "batch_size",
         "replay_capacity", "log_every", "validation_every",
     ):
         parser.add_argument("--" + key.replace("_", "-"), type=int)
     parser.add_argument("--utd", type=float)
+    parser.add_argument("--action-gain-jitter", type=float)
     return parser.parse_args()
 
 

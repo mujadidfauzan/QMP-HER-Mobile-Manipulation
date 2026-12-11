@@ -21,7 +21,7 @@ def snapshot(observation):
 @dataclass(frozen=True)
 class Transition:
     observation: dict
-    action: int
+    action: int | np.ndarray
     reward: float
     next_observation: dict
     terminated: bool
@@ -30,6 +30,10 @@ class Transition:
     object_id: str | None = None
     pickup_event: bool = False
     release_event: bool = False
+    collision: bool = False
+    action_success: bool = True
+    scenario_id: str | None = None
+    action_gains: tuple[float, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -49,7 +53,7 @@ class Episode:
 @dataclass(frozen=True)
 class ReplaySample:
     observation: np.ndarray
-    action: int
+    action: int | np.ndarray
     reward: float
     next_observation: np.ndarray
     bootstrap: bool

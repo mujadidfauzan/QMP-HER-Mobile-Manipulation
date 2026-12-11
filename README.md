@@ -78,3 +78,48 @@ python -m mobile_qmp_her.evaluate runs/phase4b-reach-seed11/best-actor.pt \
 ```
 
 Untuk memutar ulang semua skenario referensi di Unity headless, jalankan `python -m mobile_qmp_her.qualify_primitives manifests/phase4-primitives.json --verify`. Integrasi Q-switch dan pengujian primitive saat membawa objek ada pada fase berikutnya.
+
+## Phase 4 continuous dengan furnitur
+
+Profil continuous memakai SAC dengan actor Gaussian yang dibatasi `tanh`, dua critic yang menerima pasangan state–action, dan temperature entropy yang dipelajari. Profil ini memakai HER (`M1`) secara default. Tambahkan `--method M0` untuk baseline SAC murni pada task dan split yang sama. [Haarnoja et al., SAC Algorithms and Applications](https://arxiv.org/abs/1812.05905) · [SAC di Spinning Up](https://spinningup.openai.com/en/latest/algorithms/sac.html)
+
+- **Navigation** menerima dua angka dalam `[-1, 1]` untuk translasi maju/mundur (maksimal 10 cm) dan rotasi yaw (maksimal 15°). Unity menjalankan rotasi sebelum translasi. Untuk setiap fixture, lintasan langsung memicu tabrakan dengan collider furnitur, sedangkan rute memutar yang disimpan mencapai goal tanpa tabrakan.
+- **Stationary Reaching** menerima empat angka dalam `[-1, 1]` untuk delta wrist dalam frame `armBase` dan delta arm lift, maksimal 5 cm per komponen. Base diam. Goal adalah titik pendekatan untuk pusat tangan di sisi objek yang benar-benar berada di meja atau countertop. Episode sukses ketika pusat tangan berada dalam 5 cm dari titik itu dan objek tetap di support-nya. Objek yang bergeser lebih dari 2 cm, rusak, atau lepas dari support mengakhiri episode dengan failure.
+
+Manifest canonical memisahkan lima scene train, dua scene validation, dan tiga scene test. Fase continuous remote memakai manifest domain randomization untuk train. Rute referensi dipakai untuk kualifikasi simulator. Training mengumpulkan pengalamannya sendiri.
+
+```bash
+conda activate qmp-her
+export PYTHONPATH="$PWD/src"
+python -m mobile_qmp_her.train --config configs/phase4a-navigation-continuous.json --output runs/phase4a-nav-dr-seed11 &&
+python -m mobile_qmp_her.train --config configs/phase4b-reaching-continuous.json --output runs/phase4b-reach-dr-seed11
+```
+
+Kedua profil remote memakai 16 worker headless. Checkpoint continuous memerlukan training baru karena bentuk output actor berubah. Untuk evaluasi, gunakan `best-actor.pt` dari run continuous, lalu jalankan evaluator dengan `--split test --all-scenarios`. Integrasi dengan target Mobile Pick-and-Place membutuhkan kontrak aksi yang bisa dipakai bersama oleh target dan primitive.
+
+### Domain randomization
+
+Setiap reset training memilih satu varian pose dari manifest. Seed worker mengendalikan pilihan pose dan pengacakan gain. Manifest seed 403 berisi 58 varian Navigation dan 60 varian Reaching. Rentang di bawah adalah batas proposal. Varian yang masuk manifest harus lolos replay di Unity.
+
+| Parameter | Rentang |
+|---|---|
+| Pose awal base | Offset world X/Z hingga ±6 cm per sumbu dan yaw ±12° |
+| Pose goal Navigation | Offset world X/Z hingga ±8 cm per sumbu dan yaw ±12° |
+| Pose objek Reaching | Offset world X/Z hingga ±8 cm per sumbu dan yaw ±35°, dengan objek tetap pada support yang sama |
+| Tinggi awal arm lift | Offset hingga ±0,035 pada skala ternormalisasi |
+| Gain gerak tiap komponen aksi | Sampel uniform `[0.9, 1.1]` per episode, lalu tetap sampai reset |
+
+Navigation mempertahankan furniture detour pada setiap pose teracak. Reaching menghitung ulang titik pendekatan dari pose objek yang benar-benar ditempatkan oleh Unity. Validation dan test memakai fixture canonical dengan gain 1,0. ID varian dan nilai gain yang dipakai dicatat di `episodes.jsonl`. [AI2-THOR PlaceObjectAtPoint](https://ai2thor.allenai.org/ithor/documentation/interactive-physics/#place-object-at-point)
+
+Gunakan `--manifest manifests/phase4-continuous.json --action-gain-jitter 0` untuk membandingkan training dengan fixture canonical. Gunakan seed yang sama dan direktori output berbeda untuk setiap pasangan run.
+
+```bash
+python -m mobile_qmp_her.qualify_continuous manifests/phase4-randomized.json --verify
+python -m mobile_qmp_her.randomize_primitives manifests/phase4-continuous.json manifests/phase4-randomized-new.json --seed 404
+```
+
+### Membaca output training
+
+Terminal menampilkan progres transisi, throughput, dan ETA. Baris `rollout` merangkum success rate, return, panjang episode, collision, dan timeout pada hingga 100 episode training terakhir. Baris `learner` memuat jumlah update, loss, ukuran replay, proporsi relabel HER dengan reward positif, dan temperature SAC continuous. Baris `validation` memakai actor deterministik pada scene held-out dan menandai kapan `best-actor.pt` disimpan. Format ini mengikuti pemisahan metrik rollout, evaluasi, waktu, dan learner pada SB3. [Stable-Baselines3 Logger](https://stable-baselines3.readthedocs.io/en/master/common/logger.html)
+
+`progress.jsonl`, `episodes.jsonl`, dan `validation.jsonl` menyimpan detail untuk analisis. `--console-format json` mencetak keluaran terstruktur ke terminal. Untuk hasil paper, catat seed serta jumlah episode dan scene evaluasi, lalu laporkan kurva terhadap jumlah transisi dan interval ketidakpastian lintas seed. [Agarwal et al., NeurIPS 2021](https://proceedings.neurips.cc/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html)

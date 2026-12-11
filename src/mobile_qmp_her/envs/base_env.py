@@ -67,6 +67,7 @@ class ThorGoalEnv(gym.Env):
             self.controller.reset(scene=self.scenario.scene)
         controller = self.controller
         controller.step("PausePhysicsAutoSim", raise_for_failure=True)
+        self.prepare_scene()
         if self.scenario.scene not in self.reachable:
             data = controller.step("GetReachablePositions", raise_for_failure=True).metadata["actionReturn"]
             self.reachable[self.scenario.scene] = np.asarray([(p["x"], p["z"]) for p in data])
@@ -81,7 +82,7 @@ class ThorGoalEnv(gym.Env):
             action="TeleportFull", position=position(self.scenario.start),
             rotation=position((0, self.scenario.yaw_degrees, 0)), horizon=0, standing=True, raise_for_failure=True,
         )
-        self.goal = np.asarray(self.scenario.goal, dtype=np.float32)
+        self.goal = np.asarray(self.scenario_goal(event.metadata), dtype=np.float32)
         if self.goal.shape != (self.goal_spec.size,) or not np.isfinite(self.goal).all():
             raise ValueError(f"Malformed goal for {self.scenario.id}")
         if self.task is Task.PLACEMENT:
@@ -94,6 +95,12 @@ class ThorGoalEnv(gym.Env):
         if self.goal_spec.success(observation["achieved_goal"], self.goal):
             raise ValueError(f"Scenario {self.scenario.id} starts already solved")
         return observation, dict(self.info(event.metadata), reset_simulator_calls=controller.calls - before_calls)
+
+    def prepare_scene(self):
+        pass
+
+    def scenario_goal(self, metadata):
+        return self.scenario.goal
 
     def target(self, metadata):
         return next((obj for obj in metadata["objects"] if obj["objectId"] == self.scenario.object_id), None)

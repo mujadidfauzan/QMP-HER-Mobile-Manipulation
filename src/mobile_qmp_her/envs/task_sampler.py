@@ -20,6 +20,14 @@ class Scenario:
     object_id: str | None = None
     supports: tuple[str, ...] = ()
     reference_actions: tuple[int, ...] = ()
+    continuous_reference: tuple[tuple[float, ...], ...] = ()
+    blocked_reference: tuple[tuple[float, ...], ...] = ()
+    obstacle_collider: str | None = None
+    source_id: str | None = None
+    object_spawn_position: tuple[float, float, float] | None = None
+    object_spawn_rotation: tuple[float, float, float] | None = None
+    object_reset_position: tuple[float, float, float] | None = None
+    object_reset_rotation: tuple[float, float, float] | None = None
 
 
 def load_scenarios(path, task, split, *, unity_commit=None):
@@ -50,6 +58,9 @@ def load_scenarios(path, task, split, *, unity_commit=None):
             key: tuple(value) if isinstance(value, list) else value
             for key, value in item.items() if key != "task"
         }
+        for key in ("continuous_reference", "blocked_reference"):
+            if key in fields:
+                fields[key] = tuple(tuple(action) for action in fields[key])
         scenarios.append(Scenario(task=task, **fields))
     if not scenarios:
         raise ValueError(f"No qualified {task.value} episodes in split {split}")

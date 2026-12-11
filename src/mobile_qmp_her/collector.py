@@ -9,6 +9,8 @@ from traceback import format_exc
 
 import numpy as np
 
+import numpy as np
+
 from mobile_qmp_her.algorithms.replay import Episode, Transition, snapshot
 
 
@@ -108,7 +110,9 @@ class ParallelCollector:
     def collect(self, actions):
         if self.closed or not 0 < len(actions) <= len(self.observations):
             raise ValueError("Collector requires a non-empty batch within its worker count")
-        results = self.request([(i, "step", int(action)) for i, action in enumerate(actions)])
+        actions = tuple(np.asarray(action, dtype=np.float32).copy() if np.ndim(action) else int(action)
+                        for action in actions)
+        results = self.request([(i, "step", action) for i, action in enumerate(actions)])
         finished, episodes, infos = [], [], []
         calls = 0
         for worker_id, (action, result) in enumerate(zip(actions, results)):
@@ -116,10 +120,12 @@ class ParallelCollector:
             next_state = snapshot(observation)
             steps = self.episode_steps[worker_id]
             steps.append(Transition(
-                self.observations[worker_id], int(action), reward, next_state,
+                self.observations[worker_id], action, reward, next_state,
                 bool(terminated), bool(truncated), bool(info.get("physical_failure", False)),
                 object_id=info.get("object_id"), pickup_event=bool(info.get("pickup_event", False)),
                 release_event=bool(info.get("release_event", False)),
+                collision=bool(info.get("collision", False)), action_success=bool(info.get("action_success", True)),
+                scenario_id=info.get("scenario_id"), action_gains=info.get("action_gains"),
             ))
             self.observations[worker_id] = next_state
             calls += info.get("simulator_calls", 0)
