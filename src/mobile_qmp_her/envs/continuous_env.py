@@ -128,13 +128,15 @@ class ObjectReachingEnv(ContinuousPrimitiveEnv):
         if target is None or len(self.scenario.supports) != 1 or not self.support(target):
             raise ValueError(f"Missing tabletop object or support for {self.scenario.id}")
         self.target_start = xyz(target["position"])
+        box = target["axisAlignedBoundingBox"]
+        if self.goal_spec.require_object_contact:
+            return (*xyz(box["center"]), 1.0)
         goal = self.scenario.goal
         if self.scenario.object_spawn_position is not None:
             approach = object_goal(target, xyz(metadata["agent"]["position"]), self.config.hand_radius)
             if approach is None:
                 raise ValueError(f"Randomized target is out of approach range for {self.scenario.id}")
             goal, _ = approach
-        box = target["axisAlignedBoundingBox"]
         surface_delta = np.abs(np.asarray(goal) - xyz(box["center"])) - xyz(box["size"]) / 2
         gap = np.linalg.norm(np.maximum(surface_delta, 0.0))
         if not self.config.hand_radius <= gap <= self.config.hand_radius + 0.10:
@@ -143,8 +145,17 @@ class ObjectReachingEnv(ContinuousPrimitiveEnv):
 
     def observe(self, metadata):
         observation = super().observe(metadata)
-        observation["achieved_goal"] = np.asarray(xyz(metadata["arm"]["handSphereCenter"]), dtype=np.float32)
+        achieved = xyz(metadata["arm"]["handSphereCenter"])
+        if self.goal_spec.require_object_contact:
+            achieved = (*achieved, self.target_in_range(metadata))
+        observation["achieved_goal"] = np.asarray(achieved, dtype=np.float32)
         return observation
+
+    def target_in_range(self, metadata):
+        return self.scenario.object_id in metadata["arm"]["pickupableObjects"]
+
+    def info(self, metadata):
+        return {**super().info(metadata), "target_in_range": self.target_in_range(metadata)}
 
     def commands(self, action):
         wrist_delta = action[:3] * self.config.wrist_step

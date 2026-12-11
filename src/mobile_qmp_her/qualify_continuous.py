@@ -273,9 +273,11 @@ def generate(path, count, seed):
 
 
 def verify(path):
+    contact = json.loads(path.read_text(encoding="utf-8")).get("reach_success") == "target_in_hand_sphere"
     for split in SCENES:
         for task in (Task.NAVIGATION, Task.REACHING):
-            env = EnvironmentFactory(task=task.value, manifest=str(path), split=split, continuous=True)(0)
+            env = EnvironmentFactory(task=task.value, manifest=str(path), split=split, continuous=True,
+                                     require_object_contact=contact and task is Task.REACHING)(0)
             try:
                 for scenario in env.scenarios:
                     observation, start = env.reset(options={"scenario_id": scenario.id})
@@ -294,7 +296,7 @@ def verify(path):
                             raise ValueError(f"{scenario.id}: object did not reproduce its qualified position")
                         if np.max(np.abs(yaw_delta)) > 0.5:
                             raise ValueError(f"{scenario.id}: object did not reproduce its qualified orientation")
-                        if not np.allclose(observation["desired_goal"], scenario.goal, rtol=0, atol=0.002):
+                        if not np.allclose(observation["desired_goal"][:3], scenario.goal, rtol=0, atol=0.002):
                             raise ValueError(f"{scenario.id}: object approach goal drifted from its qualified pose")
                     if task is Task.NAVIGATION:
                         blocked = navigation_rollout(env, scenario.blocked_reference, shortcut=True)

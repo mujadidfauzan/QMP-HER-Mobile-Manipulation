@@ -84,18 +84,32 @@ Untuk memutar ulang semua skenario referensi di Unity headless, jalankan `python
 Profil continuous memakai SAC dengan actor Gaussian yang dibatasi `tanh`, dua critic yang menerima pasangan state–action, dan temperature entropy yang dipelajari. Profil ini memakai HER (`M1`) secara default. Tambahkan `--method M0` untuk baseline SAC murni pada task dan split yang sama. [Haarnoja et al., SAC Algorithms and Applications](https://arxiv.org/abs/1812.05905) · [SAC di Spinning Up](https://spinningup.openai.com/en/latest/algorithms/sac.html)
 
 - **Navigation** menerima dua angka dalam `[-1, 1]` untuk translasi maju/mundur (maksimal 10 cm) dan rotasi yaw (maksimal 15°). Unity menjalankan rotasi sebelum translasi. Untuk setiap fixture, lintasan langsung memicu tabrakan dengan collider furnitur, sedangkan rute memutar yang disimpan mencapai goal tanpa tabrakan.
-- **Stationary Reaching** menerima empat angka dalam `[-1, 1]` untuk delta wrist dalam frame `armBase` dan delta arm lift, maksimal 5 cm per komponen. Base diam. Goal adalah titik pendekatan untuk pusat tangan di sisi objek yang benar-benar berada di meja atau countertop. Episode sukses ketika pusat tangan berada dalam 5 cm dari titik itu dan objek tetap di support-nya. Objek yang bergeser lebih dari 2 cm, rusak, atau lepas dari support mengakhiri episode dengan failure.
+- **Stationary Reaching** menerima empat angka dalam `[-1, 1]` untuk delta wrist dalam frame `armBase` dan delta arm lift, maksimal 5 cm per komponen. Base diam. Posisi dari bounding box objek menjadi input goal. Episode sukses saat `objectId` target muncul di `arm.pickupableObjects` dan objek tetap di support-nya. Ini menguji jangkauan bola tangan 10 cm dengan lengan tetap dalam mode reaching. Objek yang bergeser lebih dari 2 cm, rusak, atau lepas dari support mengakhiri episode dengan failure. [Metadata lengan ManipulaTHOR](https://ai2thor.allenai.org/manipulathor/documentation/#arm-metadata)
 
-Manifest canonical memisahkan lima scene train, dua scene validation, dan tiga scene test. Fase continuous remote memakai manifest domain randomization untuk train. Rute referensi dipakai untuk kualifikasi simulator. Training mengumpulkan pengalamannya sendiri.
+Manifest memisahkan lima scene train, dua scene validation, dan tiga scene test. Profil Reaching memakai `phase4-reach-contact.json`, dengan 52/9/14 pose train, validation, dan test yang dikualifikasi ulang memakai kriteria jangkauan objek. HER memberi label terpisah pada goal posisi hipotetis, sehingga reward posisi hasil relabeling tidak dihitung sebagai sukses mencapai objek. Rute referensi dipakai untuk kualifikasi simulator. Training mengumpulkan pengalamannya sendiri.
 
 ```bash
 conda activate qmp-her
 export PYTHONPATH="$PWD/src"
 python -m mobile_qmp_her.train --config configs/phase4a-navigation-continuous.json --output runs/phase4a-nav-dr-seed11 &&
-python -m mobile_qmp_her.train --config configs/phase4b-reaching-continuous.json --output runs/phase4b-reach-dr-seed11
+python -m mobile_qmp_her.train --config configs/phase4b-reaching-continuous.json --output runs/phase4b-reach-contact-seed11
 ```
 
-Kedua profil remote memakai 16 worker headless. Checkpoint continuous memerlukan training baru karena bentuk output actor berubah. Untuk evaluasi, gunakan `best-actor.pt` dari run continuous, lalu jalankan evaluator dengan `--split test --all-scenarios`. Integrasi dengan target Mobile Pick-and-Place membutuhkan kontrak aksi yang bisa dipakai bersama oleh target dan primitive.
+Kedua profil remote memakai 16 worker headless. Profil Reaching dengan kriteria jangkauan memerlukan training baru karena input goal actor kini membedakan goal objek dan goal posisi HER. Checkpoint Reaching lama dapat dievaluasi dengan kontrak pendekatan historis dan melaporkan `target_in_range_rate` secara terpisah. Untuk evaluasi, gunakan `best-actor.pt` dari run continuous, lalu jalankan evaluator dengan `--split test --all-scenarios`. Integrasi dengan target Mobile Pick-and-Place membutuhkan kontrak aksi yang bisa dipakai bersama oleh target dan primitive.
+
+### Video evaluasi
+
+Dari desktop Linux, jalankan evaluator dengan `--video` untuk menyimpan MP4 dari frame Unity. Gunakan `ffmpeg` dan backend `window` untuk perintah berikut. `--scenario-id` memilih satu skenario, `--video-fps` mengatur kecepatan pemutaran, dan `--camera` menerima koordinat world kamera diikuti titik yang ingin dilihat. Kamera bawaan robot dipakai saat `--camera` tidak diberikan.
+
+```bash
+export PYTHONPATH="$PWD/src"
+python -m mobile_qmp_her.evaluate runs/phase4a-nav-dr-seed11/best-actor.pt \
+  --split test --scenario-id floorplan24-detour-01 --backend window --video-fps 4 \
+  --camera 0.645 2.48 1.23 -0.875 0.83 2.75 --video runs/phase4a-nav-dr-seed11/evaluation.mp4
+python -m mobile_qmp_her.evaluate runs/phase4b-reach-contact-seed11/best-actor.pt \
+  --split test --scenario-id floorplan30-tabletop-01 --backend window --video-fps 1 \
+  --camera 1.694 1.99 -0.386 1.694 1.05 1.114 --video runs/phase4b-reach-contact-seed11/evaluation.mp4
+```
 
 ### Domain randomization
 
@@ -109,13 +123,14 @@ Setiap reset training memilih satu varian pose dari manifest. Seed worker mengen
 | Tinggi awal arm lift | Offset hingga ±0,035 pada skala ternormalisasi |
 | Gain gerak tiap komponen aksi | Sampel uniform `[0.9, 1.1]` per episode, lalu tetap sampai reset |
 
-Navigation mempertahankan furniture detour pada setiap pose teracak. Reaching menghitung ulang titik pendekatan dari pose objek yang benar-benar ditempatkan oleh Unity. Validation dan test memakai fixture canonical dengan gain 1,0. ID varian dan nilai gain yang dipakai dicatat di `episodes.jsonl`. [AI2-THOR PlaceObjectAtPoint](https://ai2thor.allenai.org/ithor/documentation/interactive-physics/#place-object-at-point)
+Navigation mempertahankan furniture detour pada setiap pose teracak. Reaching menghitung goal dari pose objek yang benar-benar ditempatkan oleh Unity. Validation dan test memakai pose tetap dengan gain 1,0. ID varian dan nilai gain yang dipakai dicatat di `episodes.jsonl`. [AI2-THOR PlaceObjectAtPoint](https://ai2thor.allenai.org/ithor/documentation/interactive-physics/#place-object-at-point)
 
-Gunakan `--manifest manifests/phase4-continuous.json --action-gain-jitter 0` untuk membandingkan training dengan fixture canonical. Gunakan seed yang sama dan direktori output berbeda untuk setiap pasangan run.
+Gunakan `--action-gain-jitter 0` untuk menguji kontribusi variasi gain pada kumpulan pose yang sama. Gunakan seed yang sama dan direktori output berbeda untuk setiap pasangan run.
 
 ```bash
 python -m mobile_qmp_her.qualify_continuous manifests/phase4-randomized.json --verify
 python -m mobile_qmp_her.randomize_primitives manifests/phase4-continuous.json manifests/phase4-randomized-new.json --seed 404
+python -m mobile_qmp_her.qualify_object_contact manifests/phase4-randomized.json manifests/phase4-reach-contact-new.json
 ```
 
 ### Membaca output training

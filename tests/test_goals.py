@@ -6,6 +6,25 @@ from mobile_qmp_her.goals import GoalSpec, Task, world_to_base
 
 
 class GoalTests(unittest.TestCase):
+    def test_object_reaching_separates_real_overlap_from_spatial_her(self):
+        spec = GoalSpec(Task.REACHING, 0.05, require_object_contact=True)
+        original = [1, 2, 3, 1]
+        approach = [1, 2, 3, 0]
+        overlap = [1.10, 2, 3, 1]
+        self.assertEqual(spec.outcome(approach, original), (-1, False))
+        self.assertEqual(spec.outcome(overlap, original), (0, True))
+        reward, terminal = spec.outcome(overlap, original, physical_failure=True)
+        self.assertLess(reward, -1)
+        self.assertTrue(terminal)
+        hindsight = spec.project_future(overlap)
+        np.testing.assert_allclose(hindsight, [1.10, 2, 3, 0])
+        self.assertTrue(spec.success([1.10, 2, 3, 0], hindsight))
+        observation = {
+            "observation": np.array([0]), "achieved_goal": np.asarray(approach), "desired_goal": np.asarray(original),
+        }
+        self.assertEqual(spec.policy_input(observation)[-1], 1)
+        self.assertEqual(spec.policy_input(observation, hindsight)[-1], 0)
+
     def test_coordinate_frame_and_wrapping(self):
         np.testing.assert_allclose(world_to_base([1, 0, 0], np.pi / 2), [0, 0, 1], atol=1e-8)
         spec = GoalSpec(Task.NAVIGATION, 0.2)

@@ -30,20 +30,25 @@ class GoalSpec:
     yaw_tolerance: float = np.pi / 12
     support_slots: int = 2
     gamma: float = 0.99
+    require_object_contact: bool = False
 
     def __post_init__(self):
         if not 0 < self.gamma < 1 or self.position_tolerance <= 0:
             raise ValueError("Goal tolerance must be positive and gamma must be in (0, 1)")
+        if self.require_object_contact and self.task is not Task.REACHING:
+            raise ValueError("Hand-sphere object goals require stationary reaching")
 
     @property
     def size(self):
-        return 5 if self.task is Task.PLACEMENT else 3
+        if self.task is Task.PLACEMENT:
+            return 5
+        return 4 if self.require_object_contact else 3
 
     @property
     def feature_size(self):
         if self.task is Task.PLACEMENT:
             return 3 + self.support_slots
-        return 4 if self.task is Task.NAVIGATION else 3
+        return 4 if self.task is Task.NAVIGATION or self.require_object_contact else 3
 
     def success(self, achieved, desired):
         achieved, desired = np.asarray(achieved), np.asarray(desired)
@@ -61,6 +66,9 @@ class GoalSpec:
                 & (achieved[..., 4] == 1)
                 & (desired[..., 4] == 1)
             )
+        if self.require_object_contact:
+            # Original object goals use the simulator's overlap signal. HER spatial goals use XYZ.
+            return np.where(desired[..., 3] == 1, achieved[..., 3] == 1, close)
         return close
 
     def outcome(self, achieved, desired, *, physical_failure=False):
@@ -78,6 +86,8 @@ class GoalSpec:
             if not 1 <= goal[3] <= self.support_slots or (placement_only and not goal[4]):
                 return None
             goal[4] = 1
+        if self.require_object_contact:
+            goal[3] = 0
         return goal
 
     def policy_input(self, observation, goal=None):
@@ -93,6 +103,8 @@ class GoalSpec:
         elif self.task is Task.PLACEMENT:
             support = np.arange(1, self.support_slots + 1) == desired[3]
             features = np.concatenate((delta, support))
+        elif self.require_object_contact:
+            features = (*delta, desired[3])
         else:
             features = delta
         return np.concatenate((state, features), dtype=np.float32)

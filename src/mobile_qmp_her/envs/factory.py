@@ -64,10 +64,13 @@ class EnvironmentFactory:
     gamma: float = 0.99
     continuous: bool = False
     action_gain_jitter: float = 0.0
+    require_object_contact: bool = False
 
     def __call__(self, worker_id):
         if self.continuous and self.task not in (Task.NAVIGATION.value, Task.REACHING.value):
             raise ValueError("Continuous actions require a navigation or reaching primitive")
+        if self.require_object_contact and (not self.continuous or self.task != Task.REACHING.value):
+            raise ValueError("Object contact requires continuous stationary reaching")
         if self.task == "toy":
             return ToyReachEnv(horizon=8 if self.horizon is None else self.horizon, gamma=self.gamma)
 
@@ -86,4 +89,5 @@ class EnvironmentFactory:
         if config.log_dir is not None:
             config = replace(config, log_dir=str(Path(config.log_dir) / f"worker-{worker_id}"))
         options = {"action_gain_jitter": self.action_gain_jitter} if self.continuous else {}
-        return env_class(scenarios, config, horizon=self.horizon, gamma=self.gamma, **options)
+        return env_class(scenarios, config, horizon=self.horizon, gamma=self.gamma,
+                         require_object_contact=self.require_object_contact, **options)

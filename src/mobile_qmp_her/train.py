@@ -50,6 +50,7 @@ class RunConfig:
     action_mode: str = "discrete"
     console_format: str = "human"
     action_gain_jitter: float = 0.0
+    require_object_contact: bool = False
 
     def __post_init__(self):
         if self.task not in ("toy", "navigation", "reaching", "placement") or self.method not in ("M0", "M1"):
@@ -68,6 +69,8 @@ class RunConfig:
             raise ValueError("Continuous SAC requires a primitive task and positive initial alpha")
         if not 0 <= self.action_gain_jitter < 1 or (self.action_gain_jitter and self.action_mode != "continuous"):
             raise ValueError("Action gain jitter must be in [0, 1) and requires continuous actions")
+        if self.require_object_contact and (self.action_mode != "continuous" or self.task != "reaching"):
+            raise ValueError("Object contact requires continuous stationary reaching")
 
     def factory(self, output=None):
         log_dir = str(output / "unity") if output is not None and self.task != "toy" else None
@@ -76,6 +79,7 @@ class RunConfig:
             simulator=ThorConfig(backend=self.backend, log_dir=log_dir), horizon=self.horizon, gamma=self.gamma,
             continuous=self.action_mode == "continuous",
             action_gain_jitter=self.action_gain_jitter if self.split == "train" else 0.0,
+            require_object_contact=self.require_object_contact,
         )
 
 
