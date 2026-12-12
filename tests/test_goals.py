@@ -6,6 +6,15 @@ from mobile_qmp_her.goals import GoalSpec, Task, world_to_base
 
 
 class GoalTests(unittest.TestCase):
+    def test_reaching_rewards_require_strict_position_tolerance_with_contact(self):
+        spec = GoalSpec(Task.REACHING, 0.05, require_object_contact=True, reaching_position_tolerance_m=0.02)
+        desired = [0, 0, 0, 1]
+        for distance, in_range, expected in ((0.019, 1, True), (0.02, 1, False), (0.021, 1, False), (0.019, 0, False)):
+            self.assertEqual(spec.outcome([distance, 0, 0, in_range], desired), (0, True) if expected else (-1, False))
+        self.assertEqual(spec.outcome([0.022, 0, 0, 0], [0, 0, 0, 0]), (-1, False))
+        legacy = GoalSpec(Task.REACHING, 0.05, require_object_contact=True)
+        self.assertEqual(legacy.outcome([0.12, 0, 0, 1], desired), (0, True))
+
     def test_object_reaching_separates_real_overlap_from_spatial_her(self):
         spec = GoalSpec(Task.REACHING, 0.05, require_object_contact=True)
         original = [1, 2, 3, 1]

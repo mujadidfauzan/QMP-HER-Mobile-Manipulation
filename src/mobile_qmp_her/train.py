@@ -51,6 +51,7 @@ class RunConfig:
     console_format: str = "human"
     action_gain_jitter: float = 0.0
     require_object_contact: bool = False
+    reaching_position_tolerance_m: float | None = None
 
     def __post_init__(self):
         if self.task not in ("toy", "navigation", "reaching", "placement") or self.method not in ("M0", "M1"):
@@ -80,6 +81,7 @@ class RunConfig:
             continuous=self.action_mode == "continuous",
             action_gain_jitter=self.action_gain_jitter if self.split == "train" else 0.0,
             require_object_contact=self.require_object_contact,
+            reaching_position_tolerance_m=self.reaching_position_tolerance_m,
         )
 
 

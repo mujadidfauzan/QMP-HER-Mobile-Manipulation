@@ -31,12 +31,18 @@ class GoalSpec:
     support_slots: int = 2
     gamma: float = 0.99
     require_object_contact: bool = False
+    reaching_position_tolerance_m: float | None = None
 
     def __post_init__(self):
         if not 0 < self.gamma < 1 or self.position_tolerance <= 0:
             raise ValueError("Goal tolerance must be positive and gamma must be in (0, 1)")
         if self.require_object_contact and self.task is not Task.REACHING:
             raise ValueError("Hand-sphere object goals require stationary reaching")
+        if self.reaching_position_tolerance_m is not None and (
+            not self.require_object_contact or not np.isfinite(self.reaching_position_tolerance_m)
+            or self.reaching_position_tolerance_m <= 0
+        ):
+            raise ValueError("A reaching position tolerance must be positive and requires an object goal")
 
     @property
     def size(self):
@@ -67,8 +73,12 @@ class GoalSpec:
                 & (desired[..., 4] == 1)
             )
         if self.require_object_contact:
-            # Original object goals use the simulator's overlap signal. HER spatial goals use XYZ.
-            return np.where(desired[..., 3] == 1, achieved[..., 3] == 1, close)
+            # Original object goals require overlap and can also enforce a position tolerance.
+            overlap = achieved[..., 3] == 1
+            if self.reaching_position_tolerance_m is not None:
+                close = distance < self.reaching_position_tolerance_m
+                overlap = overlap & close
+            return np.where(desired[..., 3] == 1, overlap, close)
         return close
 
     def outcome(self, achieved, desired, *, physical_failure=False):

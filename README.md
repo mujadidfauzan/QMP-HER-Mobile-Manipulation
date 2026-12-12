@@ -84,18 +84,18 @@ Untuk memutar ulang semua skenario referensi di Unity headless, jalankan `python
 Profil continuous memakai SAC dengan actor Gaussian yang dibatasi `tanh`, dua critic yang menerima pasangan state–action, dan temperature entropy yang dipelajari. Profil ini memakai HER (`M1`) secara default. Tambahkan `--method M0` untuk baseline SAC murni pada task dan split yang sama. [Haarnoja et al., SAC Algorithms and Applications](https://arxiv.org/abs/1812.05905) · [SAC di Spinning Up](https://spinningup.openai.com/en/latest/algorithms/sac.html)
 
 - **Navigation** menerima dua angka dalam `[-1, 1]` untuk translasi maju/mundur (maksimal 10 cm) dan rotasi yaw (maksimal 15°). Unity menjalankan rotasi sebelum translasi. Untuk setiap fixture, lintasan langsung memicu tabrakan dengan collider furnitur, sedangkan rute memutar yang disimpan mencapai goal tanpa tabrakan.
-- **Stationary Reaching** menerima empat angka dalam `[-1, 1]` untuk delta wrist dalam frame `armBase` dan delta arm lift, maksimal 5 cm per komponen. Base diam. Posisi dari bounding box objek menjadi input goal. Episode sukses saat `objectId` target muncul di `arm.pickupableObjects` dan objek tetap di support-nya. Ini menguji jangkauan bola tangan 10 cm dengan lengan tetap dalam mode reaching. Objek yang bergeser lebih dari 2 cm, rusak, atau lepas dari support mengakhiri episode dengan failure. [Metadata lengan ManipulaTHOR](https://ai2thor.allenai.org/manipulathor/documentation/#arm-metadata)
+- **Stationary Reaching** menerima empat angka dalam `[-1, 1]` untuk delta wrist dalam frame `armBase` dan delta arm lift, maksimal 5 cm per komponen. Base diam. Goal posisi adalah pusat bounding box objek. Reward sukses memerlukan error Euclidean **kurang dari 2 cm** antara pusat end effector (`handSphereCenter`) dan goal. ID objek juga harus muncul di `arm.pickupableObjects`. Bola tangan Unity beradius 10 cm. Objek yang bergeser lebih dari 2 cm, rusak, atau lepas dari support mengakhiri episode dengan failure. [Metadata lengan ManipulaTHOR](https://ai2thor.allenai.org/manipulathor/documentation/#arm-metadata)
 
-Manifest memisahkan lima scene train, dua scene validation, dan tiga scene test. Profil Reaching memakai `phase4-reach-contact.json`, dengan 52/9/14 pose train, validation, dan test yang dikualifikasi ulang memakai kriteria jangkauan objek. HER memberi label terpisah pada goal posisi hipotetis, sehingga reward posisi hasil relabeling tidak dihitung sebagai sukses mencapai objek. Rute referensi dipakai untuk kualifikasi simulator. Training mengumpulkan pengalamannya sendiri.
+Manifest memisahkan lima scene train, dua scene validation, dan tiga scene test. Profil Reaching memakai `phase4-reach-contact.json`, dengan 52/9/14 pose train, validation, dan test. Rute referensi manifest dikualifikasi untuk jangkauan bola tangan. Kelayakan setiap pose untuk mencapai error di bawah 2 cm memerlukan verifikasi terpisah. HER memberi label tersendiri pada goal posisi hipotetis dengan toleransi posisi yang sama. Training mengumpulkan pengalamannya sendiri.
 
 ```bash
 conda activate qmp-her
 export PYTHONPATH="$PWD/src"
 python -m mobile_qmp_her.train --config configs/phase4a-navigation-continuous.json --output runs/phase4a-nav-dr-seed11 &&
-python -m mobile_qmp_her.train --config configs/phase4b-reaching-continuous.json --output runs/phase4b-reach-contact-seed11
+python -m mobile_qmp_her.train --config configs/phase4b-reaching-continuous.json --output runs/phase4b-reach-ee2cm-seed11
 ```
 
-Kedua profil remote memakai 16 worker headless. Profil Reaching dengan kriteria jangkauan memerlukan training baru karena input goal actor kini membedakan goal objek dan goal posisi HER. Checkpoint Reaching lama dapat dievaluasi dengan kontrak pendekatan historis dan melaporkan `target_in_range_rate` secara terpisah. Untuk evaluasi, gunakan `best-actor.pt` dari run continuous, lalu jalankan evaluator dengan `--split test --all-scenarios`. Integrasi dengan target Mobile Pick-and-Place membutuhkan kontrak aksi yang bisa dipakai bersama oleh target dan primitive.
+Kedua profil remote memakai 16 worker headless. Checkpoint menyimpan konfigurasi reward dari run asalnya. Latih actor baru untuk mengukur keberhasilan policy dengan ambang 2 cm. Untuk evaluasi, gunakan `best-actor.pt` dari run tersebut, lalu jalankan evaluator dengan `--split test --all-scenarios`. Integrasi dengan target Mobile Pick-and-Place membutuhkan kontrak aksi yang bisa dipakai bersama oleh target dan primitive.
 
 ### Video evaluasi
 
@@ -106,9 +106,9 @@ export PYTHONPATH="$PWD/src"
 python -m mobile_qmp_her.evaluate runs/phase4a-nav-dr-seed11/best-actor.pt \
   --split test --scenario-id floorplan24-detour-01 --backend window --video-fps 4 \
   --camera 0.645 2.48 1.23 -0.875 0.83 2.75 --video runs/phase4a-nav-dr-seed11/evaluation.mp4
-python -m mobile_qmp_her.evaluate runs/phase4b-reach-contact-seed11/best-actor.pt \
+python -m mobile_qmp_her.evaluate runs/phase4b-reach-ee2cm-seed11/best-actor.pt \
   --split test --scenario-id floorplan30-tabletop-01 --backend window --video-fps 1 \
-  --camera 1.694 1.99 -0.386 1.694 1.05 1.114 --video runs/phase4b-reach-contact-seed11/evaluation.mp4
+  --camera 1.694 1.99 -0.386 1.694 1.05 1.114 --video runs/phase4b-reach-ee2cm-seed11/evaluation.mp4
 ```
 
 ### Domain randomization

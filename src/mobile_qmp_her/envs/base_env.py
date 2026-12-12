@@ -16,7 +16,8 @@ class ThorGoalEnv(gym.Env):
     metadata = {"render_modes": []}
     task: Task
 
-    def __init__(self, scenarios, config=ThorConfig(), *, horizon=None, gamma=0.99, require_object_contact=False):
+    def __init__(self, scenarios, config=ThorConfig(), *, horizon=None, gamma=0.99, require_object_contact=False,
+                 reaching_position_tolerance_m=None):
         if not scenarios or any(scenario.task is not self.task for scenario in scenarios):
             raise ValueError(f"Expected at least one {self.task.value} scenario")
         self.scenarios = tuple(scenarios)
@@ -24,8 +25,10 @@ class ThorGoalEnv(gym.Env):
         self.horizon = HORIZONS[self.task] if horizon is None else horizon
         if self.horizon < 1:
             raise ValueError("Horizon must be positive")
-        self.goal_spec = GoalSpec(self.task, TOLERANCES[self.task], gamma=gamma,
-                                  require_object_contact=require_object_contact)
+        self.goal_spec = GoalSpec(
+            self.task, TOLERANCES[self.task], gamma=gamma, require_object_contact=require_object_contact,
+            reaching_position_tolerance_m=reaching_position_tolerance_m,
+        )
         self.action_space = spaces.Discrete(len(Action))
         self.legal_actions = LEGAL_ACTIONS[self.task]
         # Pose/yaw, four arm joints in root frame, wrist, height, clearance, action status.

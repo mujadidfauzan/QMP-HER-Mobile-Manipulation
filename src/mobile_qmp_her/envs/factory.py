@@ -65,6 +65,7 @@ class EnvironmentFactory:
     continuous: bool = False
     action_gain_jitter: float = 0.0
     require_object_contact: bool = False
+    reaching_position_tolerance_m: float | None = None
 
     def __call__(self, worker_id):
         if self.continuous and self.task not in (Task.NAVIGATION.value, Task.REACHING.value):
@@ -90,4 +91,5 @@ class EnvironmentFactory:
             config = replace(config, log_dir=str(Path(config.log_dir) / f"worker-{worker_id}"))
         options = {"action_gain_jitter": self.action_gain_jitter} if self.continuous else {}
         return env_class(scenarios, config, horizon=self.horizon, gamma=self.gamma,
-                         require_object_contact=self.require_object_contact, **options)
+                         require_object_contact=self.require_object_contact,
+                         reaching_position_tolerance_m=self.reaching_position_tolerance_m, **options)

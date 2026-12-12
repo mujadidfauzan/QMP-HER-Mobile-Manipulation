@@ -58,10 +58,18 @@ class EvaluationVideo:
         delta = observation["achieved_goal"][:self.dims] - observation["desired_goal"][:self.dims]
         error = np.linalg.norm(delta)
         title = self.scenario
+        distance = f"Goal error {error:.2f} m"
         if target_in_range is not None:
-            title += " | In range" if target_in_range else " | Out of range"
+            radius_cm = float(event.metadata["arm"]["handSphereRadius"]) * 100
+            state = "YES" if target_in_range else "NO"
+            title += f" | In {radius_cm:g} cm hand sphere: {state}"
+            if env.goal_spec.require_object_contact:
+                distance = f"Center distance {error * 100:.1f} cm"
+            tolerance = env.goal_spec.reaching_position_tolerance_m
+            if tolerance is not None:
+                distance = f"EE error {error * 100:.1f} cm (<{tolerance * 100:g} cm)"
         draw.text((12, height + 5), title, font=self.font, fill="#f1f5f9")
-        draw.text((12, height + 28), f"{status} | Step {steps} | Goal error {error:.2f} m | Collisions {collisions}",
+        draw.text((12, height + 28), f"{status} | Step {steps} | {distance} | Collisions {collisions}",
                   font=self.font, fill="#cbd5e1")
         if self.encoder is None:
             self.encoder = subprocess.Popen([
