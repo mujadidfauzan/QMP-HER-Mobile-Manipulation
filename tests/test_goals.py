@@ -11,7 +11,10 @@ class GoalTests(unittest.TestCase):
         desired = [0, 0, 0, 1]
         for distance, in_range, expected in ((0.019, 1, True), (0.02, 1, False), (0.021, 1, False), (0.019, 0, False)):
             self.assertEqual(spec.outcome([distance, 0, 0, in_range], desired), (0, True) if expected else (-1, False))
-        self.assertEqual(spec.outcome([0.022, 0, 0, 0], [0, 0, 0, 0]), (-1, False))
+        relabeled = [0, 0, 0, 0]
+        self.assertEqual(spec.outcome([0.03, 0, 0, 0], relabeled), (0, True))
+        self.assertEqual(spec.outcome([0.05, 0, 0, 0], relabeled), (0, True))
+        self.assertEqual(spec.outcome([0.051, 0, 0, 0], relabeled), (-1, False))
         legacy = GoalSpec(Task.REACHING, 0.05, require_object_contact=True)
         self.assertEqual(legacy.outcome([0.12, 0, 0, 1], desired), (0, True))
 

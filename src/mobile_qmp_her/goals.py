@@ -76,8 +76,7 @@ class GoalSpec:
             # Original object goals require overlap and can also enforce a position tolerance.
             overlap = achieved[..., 3] == 1
             if self.reaching_position_tolerance_m is not None:
-                close = distance < self.reaching_position_tolerance_m
-                overlap = overlap & close
+                overlap = overlap & (distance < self.reaching_position_tolerance_m)
             return np.where(desired[..., 3] == 1, overlap, close)
         return close
 
