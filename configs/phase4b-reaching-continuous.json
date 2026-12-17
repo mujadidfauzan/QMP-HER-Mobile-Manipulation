@@ -9,7 +9,7 @@
   "num_envs": 16,
   "startup_batch": 8,
   "backend": "headless",
-  "manifest": "manifests/phase4-reach-contact.json",
+  "manifest": "manifests/phase4-reach-pregrasp.json",
   "split": "train",
   "steps": 600000,
   "horizon": 100,

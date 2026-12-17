@@ -86,13 +86,14 @@ Profil continuous memakai SAC dengan actor Gaussian yang dibatasi `tanh`, dua cr
 - **Navigation** menerima dua angka dalam `[-1, 1]` untuk translasi maju/mundur (maksimal 10 cm) dan rotasi yaw (maksimal 15°). Unity menjalankan rotasi sebelum translasi. Untuk setiap fixture, lintasan langsung memicu tabrakan dengan collider furnitur, sedangkan rute memutar yang disimpan mencapai goal tanpa tabrakan.
 - **Stationary Reaching** menerima empat angka dalam `[-1, 1]` untuk delta wrist dalam frame `armBase` dan delta arm lift, maksimal 5 cm per komponen. Base diam. Goal posisi adalah pusat bounding box objek. Reward sukses memerlukan error Euclidean **kurang dari 5 cm** antara pusat end effector (`handSphereCenter`) dan goal. ID objek juga harus muncul di `arm.pickupableObjects`. Bola tangan Unity beradius 10 cm. Objek yang bergeser lebih dari 2 cm, rusak, atau lepas dari support mengakhiri episode dengan failure. [Metadata lengan ManipulaTHOR](https://ai2thor.allenai.org/manipulathor/documentation/#arm-metadata)
 
-Manifest memisahkan lima scene train, dua scene validation, dan tiga scene test. Profil Reaching memakai `phase4-reach-contact.json`, dengan 52/9/14 pose train, validation, dan test. Rute referensi manifest dikualifikasi untuk jangkauan bola tangan. Kelayakan setiap pose untuk mencapai error di bawah 5 cm memerlukan verifikasi terpisah. HER memberi label tersendiri pada goal posisi hipotetis dengan toleransi 5 cm. Training mengumpulkan pengalamannya sendiri.
+Profil Reaching memakai `phase4-reach-pregrasp.json`. Split train berisi 52 pose awal normal dan 17 pose pregrasp yang menempatkan end effector sekitar 8 cm di atas target. Sampling seragam memberi peluang sekitar 25% untuk memulai dari pregrasp. Validation dan test memakai 9 dan 14 pose awal normal dari `phase4-reach-contact.json`. Skrip kualifikasi memeriksa reset Unity dan memutar referensi pregrasp sampai memenuhi ambang 5 cm. Training mengumpulkan pengalamannya sendiri dan HER memberi label tersendiri pada goal posisi hipotetis dengan toleransi 5 cm.
 
 ```bash
 conda activate qmp-her
 export PYTHONPATH="$PWD/src"
 python -m mobile_qmp_her.train --config configs/phase4a-navigation-continuous.json --output runs/phase4a-nav-dr-seed11 &&
-python -m mobile_qmp_her.train --config configs/phase4b-reaching-continuous.json --startup-batch 2 --output runs/phase4b-reach-ee5cm-seed11
+python -m mobile_qmp_her.train --config configs/phase4b-reaching-continuous.json --startup-batch 2 \
+  --steps 50000 --validation-every 10000 --output runs/phase4b-reach-ee5cm-seed11
 ```
 
 Kedua profil remote memakai 16 worker headless. Checkpoint menyimpan konfigurasi reward dari run asalnya. Latih actor baru untuk mengukur keberhasilan policy dengan ambang 5 cm. Untuk evaluasi, gunakan `best-actor.pt` dari run tersebut, lalu jalankan evaluator dengan `--split test --all-scenarios`. Integrasi dengan target Mobile Pick-and-Place membutuhkan kontrak aksi yang bisa dipakai bersama oleh target dan primitive.
@@ -131,6 +132,8 @@ Gunakan `--action-gain-jitter 0` untuk menguji kontribusi variasi gain pada kump
 python -m mobile_qmp_her.qualify_continuous manifests/phase4-randomized.json --verify
 python -m mobile_qmp_her.randomize_primitives manifests/phase4-continuous.json manifests/phase4-randomized-new.json --seed 404
 python -m mobile_qmp_her.qualify_object_contact manifests/phase4-randomized.json manifests/phase4-reach-contact-new.json
+python -m mobile_qmp_her.qualify_reaching_starts manifests/phase4-reach-contact.json manifests/phase4-reach-pregrasp-new.json
+python -m mobile_qmp_her.qualify_reaching_starts manifests/phase4-reach-pregrasp.json --verify
 ```
 
 ### Membaca output training

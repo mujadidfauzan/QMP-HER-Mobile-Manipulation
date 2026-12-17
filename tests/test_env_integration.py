@@ -17,6 +17,27 @@ MANIFEST = Path(__file__).resolve().parents[1] / "manifests" / "pilot.json"
 
 
 class PrimitiveManifestTests(unittest.TestCase):
+    def test_pregrasp_starts_extend_only_the_reaching_train_split(self):
+        source = json.loads(MANIFEST.with_name("phase4-reach-contact.json").read_text())
+        path = MANIFEST.with_name("phase4-reach-pregrasp.json")
+        pregrasp = json.loads(path.read_text())
+        for split in ("validation", "test"):
+            self.assertEqual(pregrasp["splits"][split], source["splits"][split])
+
+        anchors = {row["id"]: row for row in source["splits"]["train"]}
+        train = load_scenarios(path, Task.REACHING, "train", unity_commit=UNITY_COMMIT)
+        variants = [scenario for scenario in train if scenario.id.endswith("-pregrasp")]
+        self.assertEqual(len(train), 69)
+        self.assertEqual(len(variants), 17)
+        self.assertEqual(pregrasp["splits"]["train"][:len(anchors)], list(anchors.values()))
+        for scenario in variants:
+            anchor = anchors[scenario.source_id]
+            self.assertEqual(scenario.scene, anchor["scene"])
+            self.assertEqual(scenario.object_id, anchor["object_id"])
+            self.assertEqual(scenario.start, tuple(anchor["start"]))
+            self.assertNotEqual(scenario.wrist, tuple(anchor["wrist"]))
+            self.assertTrue(scenario.continuous_reference)
+
     def test_oven_door_colliders_share_obstacle_without_matching_other_ovens(self):
         collision = "Collided with static structure in scene: 'OVENDOORBOTTOM.000', could not reach target"
         self.assertTrue(same_obstacle("OVENDOOR.000", collision))
