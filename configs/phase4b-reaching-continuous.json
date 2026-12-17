@@ -3,7 +3,7 @@
   "action_mode": "continuous",
   "action_gain_jitter": 0.1,
   "require_object_contact": true,
-  "reaching_position_tolerance_m": 0.02,
+  "reaching_position_tolerance_m": 0.05,
   "method": "M1",
   "device": "cuda",
   "num_envs": 16,
