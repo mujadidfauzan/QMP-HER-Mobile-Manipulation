@@ -20,9 +20,9 @@ POSITION_TOLERANCE = 0.05
 SUFFIX = "-pregrasp"
 
 
-def reaching_env(path):
+def reaching_env(path, split="train"):
     return EnvironmentFactory(
-        task="reaching", manifest=str(path), split="train", continuous=True,
+        task="reaching", manifest=str(path), split=split, continuous=True,
         require_object_contact=True, reaching_position_tolerance_m=POSITION_TOLERANCE,
     )(0)
 

@@ -17,6 +17,48 @@ MANIFEST = Path(__file__).resolve().parents[1] / "manifests" / "pilot.json"
 
 
 class PrimitiveManifestTests(unittest.TestCase):
+    def test_intermediate_starts_preserve_comparison_splits(self):
+        source = json.loads(MANIFEST.with_name("phase4-reach-pregrasp.json").read_text())
+        path = MANIFEST.with_name("phase4-reach-curriculum.json")
+        curriculum = json.loads(path.read_text())
+        for split in ("validation", "test"):
+            self.assertEqual(curriculum["splits"][split], source["splits"][split])
+
+        anchors = {row["id"]: row for row in source["splits"]["train"]}
+        self.assertEqual(curriculum["splits"]["train"][:len(anchors)], list(anchors.values()))
+        train = load_scenarios(path, Task.REACHING, "train", unity_commit=UNITY_COMMIT)
+        variants = [scenario for scenario in train if scenario.id.endswith("-mid-start")]
+        self.assertEqual(len(train), 86)
+        self.assertEqual(len(variants), 17)
+        for scenario in variants:
+            anchor = anchors[scenario.source_id]
+            self.assertEqual(scenario.scene, anchor["scene"])
+            self.assertEqual(scenario.object_id, anchor["object_id"])
+            self.assertEqual(scenario.start, tuple(anchor["start"]))
+            delta = (scenario.yaw_degrees - anchor["yaw_degrees"] + 180) % 360 - 180
+            self.assertIn(round(delta, 6), (-6.0, -4.0, 4.0, 6.0))
+            self.assertTrue(scenario.continuous_reference)
+
+    def test_alternate_validation_preserves_targets_and_records_coverage(self):
+        source = json.loads(MANIFEST.with_name("phase4-reach-pregrasp.json").read_text())
+        path = MANIFEST.with_name("phase4-reach-validation-v2.json")
+        benchmark = json.loads(path.read_text())
+        for split in ("train", "test"):
+            self.assertEqual(benchmark["splits"][split], source["splits"][split])
+
+        scenarios = load_scenarios(path, Task.REACHING, "validation", unity_commit=UNITY_COMMIT)
+        verified = set(benchmark["validation_audit"]["verified"])
+        unverified = set(benchmark["validation_audit"]["unverified"])
+        self.assertEqual(len(scenarios), 9)
+        self.assertTrue(verified.isdisjoint(unverified))
+        self.assertEqual(verified | unverified, {scenario.id for scenario in scenarios})
+        anchors = {row["id"]: row for row in source["splits"]["validation"]}
+        for scenario in scenarios:
+            anchor = anchors[scenario.source_id or scenario.id]
+            self.assertEqual(scenario.scene, anchor["scene"])
+            self.assertEqual(scenario.object_id, anchor["object_id"])
+            self.assertEqual(scenario.supports, tuple(anchor["supports"]))
+
     def test_pregrasp_starts_extend_only_the_reaching_train_split(self):
         source = json.loads(MANIFEST.with_name("phase4-reach-contact.json").read_text())
         path = MANIFEST.with_name("phase4-reach-pregrasp.json")

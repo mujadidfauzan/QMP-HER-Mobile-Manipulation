@@ -99,7 +99,7 @@ def evaluate_actor(env, actor, legal_actions, *, episodes, seed, device, scenari
 
 
 def evaluate(checkpoint, *, episodes=20, seed=2026, device="cpu", split=None, backend=None,
-             scenario_id=None, video=None):
+             scenario_id=None, video=None, manifest=None):
     import torch
     from mobile_qmp_her.algorithms.discrete_sac import network
     from mobile_qmp_her.train import RunConfig
@@ -116,11 +116,14 @@ def evaluate(checkpoint, *, episodes=20, seed=2026, device="cpu", split=None, ba
         actor = network(model["input_size"], model["action_count"], model["hidden_sizes"]).to(device)
     actor.load_state_dict(model["actor"])
     config = RunConfig(**saved["run"]["config"])
+    if manifest is not None and config.task == "toy":
+        raise ValueError("An alternate manifest requires a simulator task")
     if config.validation_every:
         manifest_hash = sha256(Path(config.manifest).read_bytes()).hexdigest()
         if manifest_hash != saved["run"]["manifest_sha256"]:
             raise ValueError("The scenario manifest differs from the one recorded at training")
-    config = replace(config, split=split or config.split, backend=backend or config.backend, validation_every=0)
+    config = replace(config, split=split or config.split, backend=backend or config.backend,
+                     manifest=str(manifest) if manifest is not None else config.manifest, validation_every=0)
     if video is not None and (config.task == "toy" or config.backend == "headless"):
         raise ValueError("Video recording requires an AI2-THOR renderer (window or cloud)")
     env = config.factory()(0)
@@ -129,6 +132,9 @@ def evaluate(checkpoint, *, episodes=20, seed=2026, device="cpu", split=None, ba
             env, actor, model.get("legal_actions"), episodes=episodes, seed=seed, device=device,
             scenario_id=scenario_id, video=video,
         )
+        if manifest is not None:
+            return {"split": config.split, "manifest": config.manifest,
+                    "manifest_sha256": sha256(Path(config.manifest).read_bytes()).hexdigest(), **summary}
         return {"split": config.split, **summary}
     finally:
         env.close()
@@ -144,6 +150,7 @@ def main():
     parser.add_argument("--seed", type=int, default=2026)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--split")
+    parser.add_argument("--manifest", type=Path, help="explicit alternate evaluation benchmark")
     parser.add_argument("--backend", choices=("headless", "window", "cloud"))
     parser.add_argument("--output", type=Path)
     parser.add_argument("--video", type=Path, help="save evaluation frames as an MP4 using ffmpeg")
@@ -156,7 +163,7 @@ def main():
     episodes = args.episodes if args.episodes is not None else (1 if args.video else 20)
     settings = dict(
         episodes=None if args.all_scenarios else episodes, seed=args.seed, device=args.device,
-        split=args.split, backend=args.backend, scenario_id=args.scenario_id,
+        split=args.split, backend=args.backend, scenario_id=args.scenario_id, manifest=args.manifest,
     )
     if args.video:
         from mobile_qmp_her.evaluation_video import record_video

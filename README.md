@@ -98,6 +98,25 @@ python -m mobile_qmp_her.train --config configs/phase4b-reaching-continuous.json
 
 Kedua profil remote memakai 16 worker headless. Checkpoint menyimpan konfigurasi reward dari run asalnya. Latih actor baru untuk mengukur keberhasilan policy dengan ambang 5 cm. Untuk evaluasi, gunakan `best-actor.pt` dari run tersebut, lalu jalankan evaluator dengan `--split test --all-scenarios`. Integrasi dengan target Mobile Pick-and-Place membutuhkan kontrak aksi yang bisa dipakai bersama oleh target dan primitive.
 
+### Pilot reaching dari jarak menengah
+
+`phase4-reach-curriculum.json` menambahkan 17 pose train pada jarak end effector 15–25 cm dengan variasi yaw base. Referensi setiap pose mereproduksi sukses `< 5 cm` tanpa tabrakan atau pergeseran objek yang mengakhiri episode. Sampling mencakup 52 pose normal, 17 pregrasp, dan 17 pose menengah. Pakai split validation normal yang sama selama pilot agar checkpoint 50k–350k bisa dibandingkan langsung dengan run pregrasp.
+
+```bash
+python -m mobile_qmp_her.train --config configs/phase4b-reaching-continuous.json \
+  --manifest manifests/phase4-reach-curriculum.json --num-envs 16 --startup-batch 2 \
+  --steps 350000 --validation-every 50000 --output runs/phase4b-reach-curriculum-350k-seed11
+```
+
+Audit pose lama tersimpan di `phase4-reach-validation-audit.json`. Benchmark `phase4-reach-validation-v2.json` memasukkan pengganti yang sudah lolos kualifikasi dan mencatat status verifikasi tiap pose. Evaluasi benchmark ini secara terpisah dari perbandingan pilot pada split lama.
+
+```bash
+python -m mobile_qmp_her.evaluate PATH_TO_CHECKPOINT --split validation --all-scenarios \
+  --manifest manifests/phase4-reach-validation-v2.json
+python -m mobile_qmp_her.qualify_reaching_curriculum verify manifests/phase4-reach-curriculum.json
+python -m mobile_qmp_her.qualify_reaching_curriculum verify manifests/phase4-reach-validation-v2.json --validation
+```
+
 ### Video evaluasi
 
 Dari desktop Linux, jalankan evaluator dengan `--video` untuk menyimpan MP4 dari frame Unity. Gunakan `ffmpeg` dan backend `window` untuk perintah berikut. `--scenario-id` memilih satu skenario, `--video-fps` mengatur kecepatan pemutaran, dan `--camera` menerima koordinat world kamera diikuti titik yang ingin dilihat. Kamera bawaan robot dipakai saat `--camera` tidak diberikan.
