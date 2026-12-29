@@ -7,8 +7,8 @@ from gymnasium import spaces
 import numpy as np
 
 from mobile_qmp_her.envs.base_env import ThorGoalEnv
-from mobile_qmp_her.envs.thor_controller import lift_command, position, xyz
-from mobile_qmp_her.goals import Task
+from mobile_qmp_her.envs.thor_controller import Action, command_for, lift_command, position, xyz
+from mobile_qmp_her.goals import ReachLiftGoalSpec, Task
 
 
 def object_goal(obj, base, hand_radius):
@@ -173,4 +173,60 @@ class ObjectReachingEnv(ContinuousPrimitiveEnv):
             return "tabletop_object_missing_or_off_support"
         if np.linalg.norm(xyz(target["position"]) - self.target_start) > 0.02:
             return "tabletop_object_displaced"
+        return None
+
+
+class ObjectReachLiftEnv(ObjectReachingEnv):
+    """Pick the target on approach and learn arm motion until the target is lifted."""
+
+    def __init__(self, *args, lift_height_m, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.lift_height_m = lift_height_m
+        self.goal_spec = ReachLiftGoalSpec(
+            self.task, self.goal_spec.position_tolerance, gamma=self.goal_spec.gamma, require_object_contact=True,
+        )
+        for name in ("achieved_goal", "desired_goal"):
+            self.observation_space.spaces[name] = spaces.Box(-np.inf, np.inf, (self.goal_spec.size,), dtype=np.float32)
+
+    def scenario_goal(self, metadata):
+        self.pickup_y = None
+        return (*super().scenario_goal(metadata), self.lift_height_m)
+
+    def lift_state(self, metadata):
+        held = self.scenario.object_id in metadata["arm"]["heldObjects"]
+        if not held or self.pickup_y is None:
+            return held, 0.0
+        target = self.target(metadata)
+        rise = target["position"]["y"] - self.pickup_y if target is not None else 0.0
+        return held, rise
+
+    def observe(self, metadata):
+        observation = super().observe(metadata)
+        held, rise = self.lift_state(metadata)
+        observation["achieved_goal"] = np.asarray((*observation["achieved_goal"][:3], held, rise), dtype=np.float32)
+        return observation
+
+    def info(self, metadata):
+        return {**super().info(metadata), "object_rise_m": self.lift_state(metadata)[1]}
+
+    def commands(self, action):
+        metadata = self.controller.last_event.metadata
+        if self.pickup_y is not None or not self.target_in_range(metadata):
+            yield from super().commands(action)
+            metadata = self.controller.last_event.metadata
+        if self.pickup_y is None and self.target_in_range(metadata) and not super().failure(metadata):
+            yield command_for(Action.PICKUP, metadata, self.config, self.scenario.object_id)
+            metadata = self.controller.last_event.metadata
+            target = self.target(metadata)
+            if target is not None and self.scenario.object_id in metadata["arm"]["heldObjects"]:
+                self.pickup_y = target["position"]["y"]
+
+    def failure(self, metadata):
+        if self.pickup_y is None:
+            return super().failure(metadata)
+        target = self.target(metadata)
+        if target is None or target.get("isBroken", False):
+            return "lift_target_missing_or_broken"
+        if self.scenario.object_id not in metadata["arm"]["heldObjects"]:
+            return "lift_target_dropped"
         return None

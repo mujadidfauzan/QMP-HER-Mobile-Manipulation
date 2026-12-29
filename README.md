@@ -98,6 +98,22 @@ python -m mobile_qmp_her.train --config configs/phase4b-reaching-continuous.json
 
 Kedua profil remote memakai 16 worker headless. Checkpoint menyimpan konfigurasi reward dari run asalnya. Gunakan `best-actor.pt` dari run hand sphere 10 cm untuk menjalankan evaluator dengan `--split test --all-scenarios`. Integrasi dengan target Mobile Pick-and-Place membutuhkan kontrak aksi yang bisa dipakai bersama oleh target dan primitive.
 
+### Uji reaching, pickup, dan lift
+
+Tambahkan `--pick-lift-height 0.10` untuk mencoba mengangkat objek 10 cm setelah reaching sukses. Actor menggerakkan lengan sampai objek berada dalam jangkauan. Evaluator lalu memerintahkan pickup target dan lift. Evaluasi pickup-lift sukses saat objek masih tercatat di `heldObjects` dan posisi `y` objek naik sesuai target. Ringkasan `pick_lift` melaporkan keberhasilan rangkaian ini pada seluruh episode.
+
+```bash
+python -m mobile_qmp_her.evaluate runs/phase4b-reach-contact-seed11/best-actor.pt \
+  --split test --all-scenarios --pick-lift-height 0.10
+```
+
+Untuk melatih gerakan lift, profil `phase4b-reach-lift.json` memakai pickup otomatis saat target masuk jangkauan. Episode berlanjut setelah pickup dan mendapat reward sukses saat objek masih di tangan dan posisi objek naik 10 cm sejak pickup. Policy mengendalikan gerakan reach dan lift. Gunakan evaluator biasa untuk checkpoint profil ini. Metrik `held_at_end_rate` dan `mean_object_rise_m` dicatat di validasi.
+
+```bash
+python -m mobile_qmp_her.train --config configs/phase4b-reach-lift.json \
+  --output runs/phase4b-reach-lift-350k-seed11
+```
+
 ### Eksperimen reaching dengan ambang posisi 5 cm
 
 Profil `phase4b-reaching-5cm.json` memakai syarat tambahan jarak antarpusat `< 5 cm` dan manifest dengan 17 pose pregrasp. Untuk pilot jarak menengah, `phase4-reach-curriculum.json` menambahkan 17 pose train pada jarak end effector 15–25 cm dengan variasi yaw base. Referensi setiap pose mereproduksi sukses `< 5 cm` tanpa tabrakan atau pergeseran objek yang mengakhiri episode. Sampling mencakup 52 pose normal, 17 pregrasp, dan 17 pose menengah. Pakai split validation normal yang sama selama pilot agar checkpoint 50k–350k bisa dibandingkan langsung dengan run pregrasp.

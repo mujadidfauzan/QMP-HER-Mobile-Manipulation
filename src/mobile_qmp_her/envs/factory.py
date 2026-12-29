@@ -66,6 +66,7 @@ class EnvironmentFactory:
     action_gain_jitter: float = 0.0
     require_object_contact: bool = False
     reaching_position_tolerance_m: float | None = None
+    lift_height_m: float | None = None
 
     def __call__(self, worker_id):
         if self.continuous and self.task not in (Task.NAVIGATION.value, Task.REACHING.value):
@@ -82,7 +83,7 @@ class EnvironmentFactory:
         task = Task(self.task)
         env_class = {Task.NAVIGATION: NavigationEnv, Task.REACHING: ReachingEnv, Task.PLACEMENT: MobilePickPlaceEnv}[task]
         if self.continuous:
-            from mobile_qmp_her.envs.continuous_env import ContinuousNavigationEnv, ObjectReachingEnv
+            from mobile_qmp_her.envs.continuous_env import ContinuousNavigationEnv, ObjectReachingEnv, ObjectReachLiftEnv
 
             env_class = {Task.NAVIGATION: ContinuousNavigationEnv, Task.REACHING: ObjectReachingEnv}[task]
         scenarios = load_scenarios(self.manifest, task, self.split, unity_commit=UNITY_COMMIT)
@@ -90,6 +91,13 @@ class EnvironmentFactory:
         if config.log_dir is not None:
             config = replace(config, log_dir=str(Path(config.log_dir) / f"worker-{worker_id}"))
         options = {"action_gain_jitter": self.action_gain_jitter} if self.continuous else {}
+        if self.lift_height_m is not None:
+            if not self.require_object_contact or self.reaching_position_tolerance_m is not None:
+                raise ValueError("Reach-and-lift requires the hand-sphere reaching profile")
+            if not np.isfinite(self.lift_height_m) or self.lift_height_m <= 0.0001:
+                raise ValueError("Lift height must be finite and greater than 0.1 mm")
+            env_class = ObjectReachLiftEnv
+            options["lift_height_m"] = self.lift_height_m
         return env_class(scenarios, config, horizon=self.horizon, gamma=self.gamma,
                          require_object_contact=self.require_object_contact,
                          reaching_position_tolerance_m=self.reaching_position_tolerance_m, **options)

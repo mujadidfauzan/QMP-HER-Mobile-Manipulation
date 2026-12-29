@@ -9,9 +9,10 @@ from mobile_qmp_her.algorithms.replay import Episode, EpisodeReplay, Transition,
 from mobile_qmp_her.envs.factory import EnvironmentFactory
 from mobile_qmp_her.envs.task_sampler import load_scenarios
 from mobile_qmp_her.envs.thor_controller import Action, LEGAL_ACTIONS, UNITY_COMMIT, command_for
+from mobile_qmp_her.evaluate import pick_and_lift
 from mobile_qmp_her.goals import Task, wrap_angle
 from mobile_qmp_her.qualify_continuous import same_obstacle
-from mobile_qmp_her.scripted_demo import rollout
+from mobile_qmp_her.scripted_demo import ACTIONS, rollout
 
 MANIFEST = Path(__file__).resolve().parents[1] / "manifests" / "pilot.json"
 
@@ -143,6 +144,46 @@ class PrimitiveManifestTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("RUN_THOR") == "1", "requires the pinned Unity build")
 class ThorIntegrationTests(unittest.TestCase):
+    def test_reach_lift_continues_through_pickup_and_requires_object_rise(self):
+        manifest = MANIFEST.with_name("phase4-reach-contact.json")
+        env = EnvironmentFactory("reaching", str(manifest), split="test", continuous=True,
+                                 require_object_contact=True, lift_height_m=0.10)(0)
+        try:
+            observation, _ = env.reset(options={"scenario_id": "floorplan30-tabletop-01"})
+            np.testing.assert_allclose(observation["desired_goal"][4], 0.10)
+            for action in env.scenario.continuous_reference:
+                observation, reward, terminated, truncated, info = env.step(action)
+                if info["held"]:
+                    break
+            self.assertTrue(info["held"])
+            self.assertFalse(terminated or truncated)
+            self.assertEqual(reward, -1)
+            self.assertAlmostEqual(info["object_rise_m"], 0.0)
+            _, reward, terminated, _, info = env.step((0.0, 0.0, 0.0, 1.0))
+            self.assertFalse(terminated)
+            self.assertEqual(reward, -1)
+            _, reward, terminated, _, info = env.step((0.0, 0.0, 0.0, 1.0))
+            self.assertTrue(terminated and info["success"] and info["held"])
+            self.assertEqual(reward, 0)
+            self.assertAlmostEqual(info["object_rise_m"], 0.10, places=4)
+        finally:
+            env.close()
+
+    def test_pick_and_lift_raises_the_held_target(self):
+        env = EnvironmentFactory("placement", str(MANIFEST))(0)
+        try:
+            _, start = env.reset(seed=0)
+            for action in ACTIONS[:ACTIONS.index(Action.PICKUP)]:
+                env.step(action)
+            initial_y = env.target(env.controller.last_event.metadata)["position"]["y"]
+            result = pick_and_lift(env, 0.10)
+            self.assertTrue(result["success"], result)
+            metadata = env.controller.last_event.metadata
+            self.assertIn(start["object_id"], metadata["arm"]["heldObjects"])
+            self.assertAlmostEqual(env.target(metadata)["position"]["y"] - initial_y, 0.10, places=3)
+        finally:
+            env.close()
+
     def test_seeded_action_gains_scale_continuous_motion(self):
         factory = EnvironmentFactory("navigation", str(MANIFEST), continuous=True, action_gain_jitter=0.1)
         env = factory(0)

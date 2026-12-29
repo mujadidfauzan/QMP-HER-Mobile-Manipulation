@@ -117,3 +117,27 @@ class GoalSpec:
         else:
             features = delta
         return np.concatenate((state, features), dtype=np.float32)
+
+
+class ReachLiftGoalSpec(GoalSpec):
+    """A fixed object-lift goal and optional spatial hindsight goals."""
+
+    @property
+    def size(self):
+        return 5
+
+    @property
+    def feature_size(self):
+        return super().feature_size + 2
+
+    def success(self, achieved, desired):
+        achieved, desired = np.asarray(achieved), np.asarray(desired)
+        lifted = (achieved[..., 3] == 1) & (achieved[..., 4] >= desired[..., 4] - 0.0001)
+        spatial = np.linalg.norm(achieved[..., :3] - desired[..., :3], axis=-1) <= self.position_tolerance
+        return np.where(desired[..., 3] == 1, lifted, spatial)
+
+    def policy_input(self, observation, goal=None):
+        desired = observation["desired_goal"] if goal is None else goal
+        achieved = observation["achieved_goal"]
+        remaining = max(0.0, float(desired[4] - achieved[4])) if desired[3] == 1 else 0.0
+        return np.concatenate((super().policy_input(observation, goal), (achieved[3], remaining)), dtype=np.float32)

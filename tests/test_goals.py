@@ -2,10 +2,20 @@ import unittest
 
 import numpy as np
 
-from mobile_qmp_her.goals import GoalSpec, Task, world_to_base
+from mobile_qmp_her.goals import GoalSpec, ReachLiftGoalSpec, Task, world_to_base
 
 
 class GoalTests(unittest.TestCase):
+    def test_object_lift_requires_held_target_and_measured_rise(self):
+        spec = ReachLiftGoalSpec(Task.REACHING, 0.05, require_object_contact=True)
+        goal = [0, 0, 0, 1, 0.10]
+        self.assertEqual(spec.outcome([0, 0.10, 0, 0, 0.10], goal), (-1, False))
+        self.assertEqual(spec.outcome([0, 0.10, 0, 1, 0.04], goal), (-1, False))
+        self.assertEqual(spec.outcome([0, 0.10, 0, 1, 0.10], goal), (0, True))
+        hindsight = spec.project_future([0, 0.10, 0, 0, 0])
+        self.assertEqual(hindsight[3], 0)
+        self.assertEqual(spec.outcome([0, 0.12, 0, 0, 0], hindsight), (0, True))
+
     def test_reaching_rewards_require_strict_position_tolerance_with_contact(self):
         spec = GoalSpec(Task.REACHING, 0.05, require_object_contact=True, reaching_position_tolerance_m=0.02)
         desired = [0, 0, 0, 1]

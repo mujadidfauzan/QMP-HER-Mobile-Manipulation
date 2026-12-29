@@ -38,14 +38,42 @@ class EvaluationVideo:
             env.controller.step("AddThirdPartyCamera", **self.camera, fieldOfView=60, raise_for_failure=True)
         self._write(env, observation, "RESET", 0, 0, self.fps, info.get("target_in_range"))
 
-    def capture(self, env, observation, info, steps, collisions, terminated, truncated):
+    def capture(self, env, observation, info, steps, collisions, terminated, truncated, *, pick_lift=False):
         status = "TIMEOUT" if truncated else "FAILED" if terminated else "RUNNING"
+        repeat = 2 * self.fps if terminated or truncated else 1
+        if "object_rise_m" in info:
+            status = "LIFT SUCCESS" if info["success"] else status
+            self.capture_pick_lift(env, status, info["held"], info["object_rise_m"], finished=terminated or truncated)
+            return
         if info["success"]:
             status = "APPROACH OK" if info.get("target_in_range") is False else "SUCCESS"
-        self._write(env, observation, status, steps, collisions, 2 * self.fps if terminated or truncated else 1,
-                    info.get("target_in_range"))
+            if pick_lift:
+                status, repeat = "REACH SUCCESS", self.fps
+        self._write(env, observation, status, steps, collisions, repeat, info.get("target_in_range"))
+
+    def capture_pick_lift(self, env, status, held, object_rise_m, *, finished=False):
+        held_text = "YES" if held else "NO"
+        caption = f"{status} | Held: {held_text} | Object rise {object_rise_m * 100:.1f} cm"
+        self._write_frame(env, self.scenario, caption, (2 if finished else 1) * self.fps)
 
     def _write(self, env, observation, status, steps, collisions, repeat, target_in_range):
+        delta = observation["achieved_goal"][:self.dims] - observation["desired_goal"][:self.dims]
+        error = np.linalg.norm(delta)
+        title = self.scenario
+        distance = f"Goal error {error:.2f} m"
+        if target_in_range is not None:
+            radius_cm = float(env.controller.last_event.metadata["arm"]["handSphereRadius"]) * 100
+            state = "YES" if target_in_range else "NO"
+            title += f" | In {radius_cm:g} cm hand sphere: {state}"
+            if env.goal_spec.require_object_contact:
+                distance = f"Center distance {error * 100:.1f} cm"
+            tolerance = env.goal_spec.reaching_position_tolerance_m
+            if tolerance is not None:
+                distance = f"EE error {error * 100:.1f} cm (<{tolerance * 100:g} cm)"
+        caption = f"{status} | Step {steps} | {distance} | Collisions {collisions}"
+        self._write_frame(env, title, caption, repeat)
+
+    def _write_frame(self, env, title, caption, repeat):
         event = env.controller.last_event
         frames = event.third_party_camera_frames if self.camera is not None else [event.frame]
         if not frames or frames[0] is None:
@@ -55,22 +83,8 @@ class EvaluationVideo:
         frame = Image.new("RGB", (width, height + 56), "#111827")
         frame.paste(image, (0, 0))
         draw = ImageDraw.Draw(frame)
-        delta = observation["achieved_goal"][:self.dims] - observation["desired_goal"][:self.dims]
-        error = np.linalg.norm(delta)
-        title = self.scenario
-        distance = f"Goal error {error:.2f} m"
-        if target_in_range is not None:
-            radius_cm = float(event.metadata["arm"]["handSphereRadius"]) * 100
-            state = "YES" if target_in_range else "NO"
-            title += f" | In {radius_cm:g} cm hand sphere: {state}"
-            if env.goal_spec.require_object_contact:
-                distance = f"Center distance {error * 100:.1f} cm"
-            tolerance = env.goal_spec.reaching_position_tolerance_m
-            if tolerance is not None:
-                distance = f"EE error {error * 100:.1f} cm (<{tolerance * 100:g} cm)"
         draw.text((12, height + 5), title, font=self.font, fill="#f1f5f9")
-        draw.text((12, height + 28), f"{status} | Step {steps} | {distance} | Collisions {collisions}",
-                  font=self.font, fill="#cbd5e1")
+        draw.text((12, height + 28), caption, font=self.font, fill="#cbd5e1")
         if self.encoder is None:
             self.encoder = subprocess.Popen([
                 "ffmpeg", "-hide_banner", "-loglevel", "error", "-nostdin", "-f", "rawvideo", "-pixel_format", "rgb24",
