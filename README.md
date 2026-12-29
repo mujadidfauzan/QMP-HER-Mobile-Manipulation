@@ -114,6 +114,19 @@ python -m mobile_qmp_her.train --config configs/phase4b-reach-lift.json \
   --output runs/phase4b-reach-lift-350k-seed11
 ```
 
+### Uji perpindahan antar-primitive
+
+Evaluator handoff memakai pose awal dari skenario navigation dan pose pendekatan dari skenario reach-and-lift di scene yang sama. Setelah navigation, actor reach-and-lift memakai pose aktual di Unity. Jika lift berhasil, actor navigation mencoba kembali ke pose awal sambil membawa objek. Hasil JSON menunjukkan keberhasilan, error pose, dan aksi gagal pada tiap tahap.
+
+```bash
+python -m mobile_qmp_her.evaluate_handoff \
+  runs/phase4a-nav-seed11/best-actor.pt \
+  runs/phase4b-reach-lift-350k-seed11-20261229-142601/best-actor.pt \
+  --split test --nav-scenario-id floorplan26-navigation-01 --scenario-id floorplan26-tabletop-02
+```
+
+Tambahkan `--carry-retract-steps 5` untuk menguji lima langkah retraction wrist terprogram sebelum navigation kembali. Persiapan membawa objek tercatat sebagai `carry_preparation` pada JSON.
+
 ### Eksperimen reaching dengan ambang posisi 5 cm
 
 Profil `phase4b-reaching-5cm.json` memakai syarat tambahan jarak antarpusat `< 5 cm` dan manifest dengan 17 pose pregrasp. Untuk pilot jarak menengah, `phase4-reach-curriculum.json` menambahkan 17 pose train pada jarak end effector 15–25 cm dengan variasi yaw base. Referensi setiap pose mereproduksi sukses `< 5 cm` tanpa tabrakan atau pergeseran objek yang mengakhiri episode. Sampling mencakup 52 pose normal, 17 pregrasp, dan 17 pose menengah. Pakai split validation normal yang sama selama pilot agar checkpoint 50k–350k bisa dibandingkan langsung dengan run pregrasp.
@@ -176,3 +189,24 @@ python -m mobile_qmp_her.qualify_reaching_starts manifests/phase4-reach-pregrasp
 Terminal menampilkan progres transisi, throughput, dan ETA. Baris `rollout` merangkum success rate, return, panjang episode, collision, dan timeout pada hingga 100 episode training terakhir. Baris `learner` memuat jumlah update, loss, ukuran replay, proporsi relabel HER dengan reward positif, dan temperature SAC continuous. Baris `validation` memakai actor deterministik pada scene held-out dan menandai kapan `best-actor.pt` disimpan. Format ini mengikuti pemisahan metrik rollout, evaluasi, waktu, dan learner pada SB3. [Stable-Baselines3 Logger](https://stable-baselines3.readthedocs.io/en/master/common/logger.html)
 
 `progress.jsonl`, `episodes.jsonl`, dan `validation.jsonl` menyimpan detail untuk analisis. `--console-format json` mencetak keluaran terstruktur ke terminal. Untuk hasil paper, catat seed serta jumlah episode dan scene evaluasi, lalu laporkan kurva terhadap jumlah transisi dan interval ketidakpastian lintas seed. [Agarwal et al., NeurIPS 2021](https://proceedings.neurips.cc/paper/2021/hash/f514cec81cb148559cf475e7426eed5e-Abstract.html)
+
+## Phase 6 — Pilot QMP-HER untuk placement
+
+Jalankan M4 (QMP-HER) dan M1 (SAC+HER) dengan [konfigurasi pilot yang sama](configs/phase6-placement-pilot.json). Keduanya memakai 16 worker headless, CUDA, seed 11, dan 102.400 transisi. Setelah 5.120 transisi warm-up, 10% dari keputusan diambil secara acak dari 14 aksi. Pilot memakai satu skenario apel di FloorPlan1 dan evaluasi deterministik actor utama setiap 10.240 transisi pada skenario tersebut. Evaluasi disimpan di `validation.jsonl` dengan `split: pilot`.
+
+M4 membekukan dua actor. Navigation memakai pose pendekatan sumber dan tujuan dalam format `(world x, world z, yaw radian)`. Kedua pose dicatat dari lintasan placement terprogram, sehingga M4 mendapat informasi geometri tambahan dalam pilot ini. Reach-and-Lift memakai pusat objek untuk reach, tinggi relatif terhadap pickup untuk lift, dan target spatial HER untuk menurunkan payload ke posisi tujuan dengan offset objek terhadap tangan dan clearance 15 cm. Komponen reach dengan magnitudo terbesar menentukan satu aksi wrist atau lift diskret. Pickup dan release tetap menjadi aksi actor utama.
+
+Di luar langkah eksplorasi, Q-switch menggabungkan satu sampel actor utama dan proposal deterministik primitive. Aksi yang sama dinilai sekali dengan `min(Q1_target, Q2_target)`. Jika nilai sama, action index terkecil dipilih. Kredit aksi yang dipilih dibagi rata antar sumber yang mengusulkannya. `progress.jsonl` mencatat cakupan kandidat, proposal per objective, kredit saat objek bebas atau dipegang, perbandingan dengan greedy atas seluruh aksi, dan waktu Q-switch. `run.json` memuat hash checkpoint dan parameter kedua primitive.
+
+```bash
+export PYTHONPATH="$PWD/src"
+stamp=$(date +%Y%m%d-%H%M%S)
+nav=runs/phase4a-nav-seed11/best-actor.pt
+reach=runs/phase4b-reach-lift-350k-seed11-20261229-142601/best-actor.pt
+
+test -r "$nav" && test -r "$reach" && \
+python -m mobile_qmp_her.train --config configs/phase6-placement-pilot.json --method M4 \
+  --nav-checkpoint "$nav" --reach-checkpoint "$reach" --output "runs/phase6-m4-seed11-$stamp" && \
+python -m mobile_qmp_her.train --config configs/phase6-placement-pilot.json --method M1 \
+  --output "runs/phase6-m1-seed11-$stamp"
+```

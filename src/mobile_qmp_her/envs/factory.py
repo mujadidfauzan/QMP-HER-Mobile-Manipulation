@@ -67,6 +67,7 @@ class EnvironmentFactory:
     require_object_contact: bool = False
     reaching_position_tolerance_m: float | None = None
     lift_height_m: float | None = None
+    primitive_context: bool = False
 
     def __call__(self, worker_id):
         if self.continuous and self.task not in (Task.NAVIGATION.value, Task.REACHING.value):
@@ -91,6 +92,8 @@ class EnvironmentFactory:
         if config.log_dir is not None:
             config = replace(config, log_dir=str(Path(config.log_dir) / f"worker-{worker_id}"))
         options = {"action_gain_jitter": self.action_gain_jitter} if self.continuous else {}
+        if task is Task.PLACEMENT:
+            options["primitive_context"] = self.primitive_context
         if self.lift_height_m is not None:
             if not self.require_object_contact or self.reaching_position_tolerance_m is not None:
                 raise ValueError("Reach-and-lift requires the hand-sphere reaching profile")

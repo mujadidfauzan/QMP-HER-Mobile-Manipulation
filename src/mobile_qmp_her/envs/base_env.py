@@ -10,6 +10,7 @@ from mobile_qmp_her.goals import GoalSpec, Task, world_to_base
 TOLERANCES = {Task.NAVIGATION: 0.20, Task.REACHING: 0.05, Task.PLACEMENT: 0.10}
 HORIZONS = {Task.NAVIGATION: 150, Task.REACHING: 100, Task.PLACEMENT: 300}
 DIRECTIONS = np.arange(8) * np.pi / 4
+SHARED_STATE_SIZE = 30
 
 
 class ThorGoalEnv(gym.Env):
@@ -32,7 +33,7 @@ class ThorGoalEnv(gym.Env):
         self.action_space = spaces.Discrete(len(Action))
         self.legal_actions = LEGAL_ACTIONS[self.task]
         # Pose/yaw, four arm joints in root frame, wrist, height, clearance, action status.
-        self.state_size = 30 + (10 if self.task is Task.PLACEMENT else 0)
+        self.state_size = SHARED_STATE_SIZE + (10 if self.task is Task.PLACEMENT else 0)
         self.observation_space = spaces.Dict({
             "observation": spaces.Box(-np.inf, np.inf, (self.state_size,), dtype=np.float32),
             "achieved_goal": spaces.Box(-np.inf, np.inf, (self.goal_spec.size,), dtype=np.float32),

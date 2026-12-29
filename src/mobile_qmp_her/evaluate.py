@@ -1,4 +1,4 @@
-"""Evaluate the deterministic actor in an M0/M1 checkpoint."""
+"""Evaluate the deterministic actor saved by the trainer."""
 
 import argparse
 from dataclasses import replace
@@ -136,6 +136,8 @@ def evaluate_actor(env, actor, legal_actions, *, episodes, seed, device, scenari
             }
             if task is Task.NAVIGATION:
                 row["final_yaw_error_deg"] = float(abs(np.rad2deg(wrap_angle(error[2]))))
+            if task is Task.PLACEMENT:
+                row.update(picked=bool(info["picked"]), released=bool(info["released"]), held_at_end=bool(info["held"]))
             if "object_rise_m" in info:
                 row.update(object_rise_m=info["object_rise_m"], held_at_end=info["held"])
             if pick_lift_height is not None:
@@ -160,6 +162,11 @@ def evaluate_actor(env, actor, legal_actions, *, episodes, seed, device, scenari
     }
     if task is Task.NAVIGATION:
         summary["mean_final_yaw_error_deg"] = float(np.mean([row["final_yaw_error_deg"] for row in rows]))
+    if task is Task.PLACEMENT:
+        summary.update(
+            pickup_rate=float(np.mean([row["picked"] for row in rows])),
+            release_rate=float(np.mean([row["released"] for row in rows])),
+        )
     target_range = [row["target_in_range"] for row in rows if row["target_in_range"] is not None]
     if target_range:
         summary["target_in_range_rate"] = float(np.mean(target_range))
@@ -177,8 +184,7 @@ def evaluate_actor(env, actor, legal_actions, *, episodes, seed, device, scenari
     return summary
 
 
-def evaluate(checkpoint, *, episodes=20, seed=2026, device="cpu", split=None, backend=None,
-             scenario_id=None, video=None, manifest=None, pick_lift_height=None):
+def load_evaluation_actor(checkpoint, device):
     import torch
     from mobile_qmp_her.algorithms.discrete_sac import network
     from mobile_qmp_her.train import RunConfig
@@ -195,6 +201,16 @@ def evaluate(checkpoint, *, episodes=20, seed=2026, device="cpu", split=None, ba
         actor = network(model["input_size"], model["action_count"], model["hidden_sizes"]).to(device)
     actor.load_state_dict(model["actor"])
     config = RunConfig(**saved["run"]["config"])
+    if config.validation_every:
+        manifest_hash = sha256(Path(config.manifest).read_bytes()).hexdigest()
+        if manifest_hash != saved["run"]["manifest_sha256"]:
+            raise ValueError("The scenario manifest differs from the one recorded at training")
+    return actor, model.get("legal_actions"), config
+
+
+def evaluate(checkpoint, *, episodes=20, seed=2026, device="cpu", split=None, backend=None,
+             scenario_id=None, video=None, manifest=None, pick_lift_height=None):
+    actor, legal_actions, config = load_evaluation_actor(checkpoint, device)
     if pick_lift_height is not None:
         if not np.isfinite(pick_lift_height) or pick_lift_height <= 0:
             raise ValueError("Pick-and-lift height must be a positive finite distance in meters")
@@ -202,10 +218,6 @@ def evaluate(checkpoint, *, episodes=20, seed=2026, device="cpu", split=None, ba
             raise ValueError("Pick-and-lift evaluation requires an object-reaching checkpoint")
     if manifest is not None and config.task == "toy":
         raise ValueError("An alternate manifest requires a simulator task")
-    if config.validation_every:
-        manifest_hash = sha256(Path(config.manifest).read_bytes()).hexdigest()
-        if manifest_hash != saved["run"]["manifest_sha256"]:
-            raise ValueError("The scenario manifest differs from the one recorded at training")
     config = replace(config, split=split or config.split, backend=backend or config.backend,
                      manifest=str(manifest) if manifest is not None else config.manifest, validation_every=0)
     if video is not None and (config.task == "toy" or config.backend == "headless"):
@@ -213,7 +225,7 @@ def evaluate(checkpoint, *, episodes=20, seed=2026, device="cpu", split=None, ba
     env = config.factory()(0)
     try:
         summary = evaluate_actor(
-            env, actor, model.get("legal_actions"), episodes=episodes, seed=seed, device=device,
+            env, actor, legal_actions, episodes=episodes, seed=seed, device=device,
             scenario_id=scenario_id, video=video, pick_lift_height=pick_lift_height,
         )
         if manifest is not None:

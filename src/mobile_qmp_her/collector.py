@@ -63,6 +63,7 @@ class ParallelCollector:
         self.run_id, self.timeout = run_id, timeout
         self.connections, self.processes = [], []
         self.observations, self.episode_steps = [], [[] for _ in range(count)]
+        self.infos = []
         self.episode_ids = [0] * count
         self.accepted = self.simulator_calls = self.reset_simulator_calls = self.worker_errors = 0
         self.closed = False
@@ -80,6 +81,7 @@ class ParallelCollector:
                     self.processes.append(process)
                 results = self.request([(i, "reset", int(seeds[i])) for i in range(start, end)])
                 self.observations.extend(snapshot(obs) for obs, _ in results)
+                self.infos.extend(info for _, info in results)
                 self.reset_simulator_calls += sum(info.get("reset_simulator_calls", 0) for _, info in results)
         except BaseException:
             self.close()
@@ -131,6 +133,7 @@ class ParallelCollector:
             calls += info.get("simulator_calls", 0)
             info = dict(info, worker_id=worker_id, episode_id=self.episode_ids[worker_id], step_id=len(steps))
             infos.append(info)
+            self.infos[worker_id] = info
             if terminated or truncated:
                 key = (self.run_id, worker_id, self.episode_ids[worker_id])
                 episodes.append(Episode(key, tuple(steps)))
@@ -144,6 +147,7 @@ class ParallelCollector:
                 self.episode_steps[worker_id] = []
                 self.episode_ids[worker_id] += 1
                 self.observations[worker_id] = snapshot(observation)
+                self.infos[worker_id] = info
         return Collection(tuple(episodes), len(actions), calls, tuple(infos))
 
     def close(self):

@@ -28,6 +28,8 @@ class Scenario:
     object_spawn_rotation: tuple[float, float, float] | None = None
     object_reset_position: tuple[float, float, float] | None = None
     object_reset_rotation: tuple[float, float, float] | None = None
+    source_approach: tuple[float, float, float] | None = None
+    destination_approach: tuple[float, float, float] | None = None
 
 
 def load_scenarios(path, task, split, *, unity_commit=None):

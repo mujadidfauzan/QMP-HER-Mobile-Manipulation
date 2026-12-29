@@ -1,4 +1,4 @@
-"""Train M0/M1 SAC on toy, placement, or THOR primitive tasks."""
+"""Train SAC baselines or the M4 QMP-HER placement policy."""
 
 import argparse
 from collections import deque
@@ -18,6 +18,8 @@ from mobile_qmp_her.envs.factory import EnvironmentFactory
 from mobile_qmp_her.envs.thor_controller import ThorConfig, UNITY_COMMIT
 from mobile_qmp_her.evaluate import evaluate_actor
 from mobile_qmp_her.goals import Task
+
+METHODS = ("M0", "M1", "M4")
 
 
 @dataclass(frozen=True)
@@ -53,18 +55,30 @@ class RunConfig:
     require_object_contact: bool = False
     reaching_position_tolerance_m: float | None = None
     lift_height_m: float | None = None
+    nav_checkpoint: str | None = None
+    reach_checkpoint: str | None = None
+    exploration_probability: float = 0.0
 
     def __post_init__(self):
-        if self.task not in ("toy", "navigation", "reaching", "placement") or self.method not in ("M0", "M1"):
-            raise ValueError("Unknown task or baseline method")
+        if self.task not in ("toy", "navigation", "reaching", "placement") or self.method not in METHODS:
+            raise ValueError("Unknown task or training method")
+        if self.method == "M4" and (
+            self.task != "placement" or self.action_mode != "discrete"
+            or not self.nav_checkpoint or not self.reach_checkpoint
+        ):
+            raise ValueError("M4 requires discrete placement and both primitive checkpoints")
+        if self.method != "M4" and (self.nav_checkpoint or self.reach_checkpoint):
+            raise ValueError("Primitive checkpoints require method M4")
+        if not 0 <= self.exploration_probability <= 1 or (self.exploration_probability and self.action_mode != "discrete"):
+            raise ValueError("Post-warm-up random exploration requires discrete actions and a probability in [0, 1]")
         if min(self.steps, self.num_envs, self.batch_size, self.replay_capacity, self.log_every) < 1:
             raise ValueError("Training sizes must be positive")
         if self.seed < 0 or self.warmup < 0 or self.utd < 0 or self.alpha < 0 or not 0 < self.tau <= 1:
             raise ValueError("Invalid seed, warm-up, update ratio, entropy coefficient or tau")
         if self.placement_only and self.task != "placement":
             raise ValueError("Placement-only relabeling requires the placement task")
-        if self.validation_every < 0 or (self.validation_every and (self.task == "toy" or self.split != "train")):
-            raise ValueError("Held-out validation requires the THOR train split and a positive interval")
+        if self.validation_every < 0 or (self.validation_every and (self.task == "toy" or self.split not in ("train", "pilot"))):
+            raise ValueError("Periodic evaluation requires a THOR train or pilot split and a positive interval")
         if self.action_mode not in ("discrete", "continuous") or self.console_format not in ("human", "json"):
             raise ValueError("Unknown action mode or console format")
         if self.action_mode == "continuous" and (self.task not in ("navigation", "reaching") or self.alpha <= 0):
@@ -74,7 +88,7 @@ class RunConfig:
         if self.require_object_contact and (self.action_mode != "continuous" or self.task != "reaching"):
             raise ValueError("Object contact requires continuous stationary reaching")
 
-    def factory(self, output=None):
+    def factory(self, output=None, *, primitive_context=False):
         log_dir = str(output / "unity") if output is not None and self.task != "toy" else None
         return EnvironmentFactory(
             task=self.task, manifest=self.manifest, split=self.split,
@@ -83,7 +97,7 @@ class RunConfig:
             action_gain_jitter=self.action_gain_jitter if self.split == "train" else 0.0,
             require_object_contact=self.require_object_contact,
             reaching_position_tolerance_m=self.reaching_position_tolerance_m,
-            lift_height_m=self.lift_height_m,
+            lift_height_m=self.lift_height_m, primitive_context=primitive_context,
         )
 
 
@@ -120,7 +134,7 @@ def train(config, output):
     if config.device == "cpu":
         torch.set_num_threads(1)
     rng = np.random.default_rng(config.seed)
-    factory = config.factory(output)
+    factory = config.factory(output, primitive_context=config.method == "M4")
     prototype = factory(0)
     goal_spec = prototype.goal_spec
     action_shape = prototype.action_space.shape
@@ -130,8 +144,9 @@ def train(config, output):
         raise ValueError("Replay capacity must fit one full episode and one training batch")
     prototype.close()
     validation_env = None
+    evaluation_split = "pilot" if config.split == "pilot" else "validation"
     if config.validation_every:
-        validation_config = replace(config, split="validation", validation_every=0)
+        validation_config = replace(config, split=evaluation_split, validation_every=0)
         validation_env = validation_config.factory(output / "validation")(0)
     settings = dict(
         device=config.device, hidden_sizes=config.hidden_sizes,
@@ -145,9 +160,14 @@ def train(config, output):
         from mobile_qmp_her.algorithms.discrete_sac import DiscreteSAC
 
         learner = DiscreteSAC(input_size, prototype.action_space.n, legal_actions, **settings)
+    q_switch = None
+    if config.method == "M4":
+        from mobile_qmp_her.algorithms.q_switch import QSwitch
+
+        q_switch = QSwitch(config.nav_checkpoint, config.reach_checkpoint, learner)
     replay = EpisodeReplay(
         goal_spec, config.replay_capacity, config.seed,
-        her_probability=config.her_probability if config.method == "M1" else 0.0,
+        her_probability=config.her_probability if config.method != "M0" else 0.0,
         placement_only=config.placement_only,
     )
     output.mkdir(parents=True, exist_ok=False)
@@ -161,6 +181,8 @@ def train(config, output):
         "unity_commit": UNITY_COMMIT if config.task != "toy" else None,
         "manifest_sha256": manifest_hash,
     }
+    if q_switch is not None:
+        provenance["primitives"] = q_switch.provenance
     (output / "run.json").write_text(json.dumps(provenance, indent=2) + "\n")
     if config.console_format == "human":
         print(
@@ -172,6 +194,8 @@ def train(config, output):
             flush=True,
         )
     updates = complete_episodes = 0
+    exploratory_transitions = 0
+    q_switch_seconds = 0.0
     update_credit = 0.0
     next_log = config.log_every
     next_validation = config.validation_every
@@ -201,8 +225,24 @@ def train(config, output):
                 actions = np.empty(count, dtype=np.int64)
                 actions[:random_count] = rng.choice(legal_actions, size=random_count)
             if random_count < count:
-                inputs = [goal_spec.policy_input(state) for state in collector.observations[random_count:count]]
-                actions[random_count:] = learner.act(np.stack(inputs))
+                observations = collector.observations[random_count:count]
+                inputs = np.stack([goal_spec.policy_input(state) for state in observations])
+                policy_actions = learner.act(inputs)
+                explored = np.zeros(len(policy_actions), dtype=bool)
+                if config.exploration_probability:
+                    explored = rng.random(len(policy_actions)) < config.exploration_probability
+                    policy_actions[explored] = rng.choice(legal_actions, size=int(explored.sum()))
+                    exploratory_transitions += int(explored.sum())
+                if q_switch is not None and not explored.all():
+                    switch_start = perf_counter()
+                    indices = np.flatnonzero(~explored)
+                    policy_actions[indices] = q_switch.select(
+                        [observations[i] for i in indices],
+                        [collector.infos[random_count + i] for i in indices],
+                        inputs[indices], policy_actions[indices],
+                    )
+                    q_switch_seconds += perf_counter() - switch_start
+                actions[random_count:] = policy_actions
             collect_start = perf_counter()
             result = collector.collect(actions)
             latencies.append(perf_counter() - collect_start)
@@ -243,6 +283,15 @@ def train(config, output):
                     for key in ("return", "steps", "collisions", "failed_actions", "truncated")
                 })
                 progress["validation_seconds"] = validation_seconds
+                if goal_spec.task is Task.PLACEMENT:
+                    for kind in ("pickup", "release"):
+                        progress[f"recent_{kind}_rate"] = (float(np.mean([
+                            episode[f"first_{kind}_step"] is not None for episode in recent
+                        ])) if recent else None)
+                if q_switch is not None or config.exploration_probability:
+                    progress["exploratory_transitions"] = exploratory_transitions
+                if q_switch is not None:
+                    progress["q_switch"] = {**q_switch.metrics(), "seconds": q_switch_seconds}
                 progress["eta_seconds"] = (config.steps - collector.accepted) / progress["steps_per_second"]
                 line = json.dumps(progress)
                 logs.write(line + "\n")
@@ -264,7 +313,7 @@ def train(config, output):
                     -metrics["mean_final_position_error_m"],
                 )
                 validation = {
-                    "split": "validation", "seed": 2026, "transitions": collector.accepted,
+                    "split": evaluation_split, "seed": 2026, "transitions": collector.accepted,
                     "updates": updates, "seconds": perf_counter() - validation_start,
                     "selected": best_validation is None or score > best_validation, **metrics,
                 }
@@ -278,6 +327,8 @@ def train(config, output):
                     stream.write(json.dumps(validation) + "\n")
                 report_validation(config, validation)
                 next_validation = (collector.accepted // config.validation_every + 1) * config.validation_every
+    if q_switch is not None:
+        q_switch.verify_frozen()
     checkpoint = {
         "learner": learner.checkpoint(), "run": provenance, "progress": progress,
         "torch_rng": torch.get_rng_state(), "numpy_rng": rng.bit_generator.state,
@@ -297,7 +348,7 @@ def arguments():
     parser.add_argument("--config", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--task", choices=("toy", "navigation", "reaching", "placement"))
-    parser.add_argument("--method", choices=("M0", "M1"))
+    parser.add_argument("--method", choices=METHODS)
     parser.add_argument("--device")
     parser.add_argument("--manifest")
     parser.add_argument("--split")
@@ -311,6 +362,9 @@ def arguments():
         parser.add_argument("--" + key.replace("_", "-"), type=int)
     parser.add_argument("--utd", type=float)
     parser.add_argument("--action-gain-jitter", type=float)
+    parser.add_argument("--exploration-probability", type=float)
+    parser.add_argument("--nav-checkpoint")
+    parser.add_argument("--reach-checkpoint")
     return parser.parse_args()
 
 

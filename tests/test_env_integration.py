@@ -144,6 +144,40 @@ class PrimitiveManifestTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("RUN_THOR") == "1", "requires the pinned Unity build")
 class ThorIntegrationTests(unittest.TestCase):
+    def test_q_switch_inputs_follow_the_scripted_placement_state(self):
+        from mobile_qmp_her.algorithms.q_switch import RELEASE_CLEARANCE_M, primitive_inputs
+
+        env = EnvironmentFactory("placement", str(MANIFEST.with_name("phase6-placement-pilot.json")),
+                                 primitive_context=True)(0)
+        try:
+            state, info = env.reset(seed=11)
+            proposals = {name: data for name, _, data in primitive_inputs(state, info, 0.10)}
+            self.assertEqual(set(proposals), {"source_approach", "destination_approach", "reach"})
+            np.testing.assert_allclose(proposals["reach"][-6:-3],
+                                       info["target_center"] - info["hand_position"], atol=1e-6)
+            for action in ACTIONS:
+                if action in (Action.PICKUP, Action.RELEASE):
+                    approach = info["source_approach" if action == Action.PICKUP else "destination_approach"]
+                    base_x, _, base_z = info["base_position"]
+                    np.testing.assert_allclose((base_x, base_z, np.deg2rad(info["base_yaw_deg"])), approach, atol=1e-4)
+                if action == Action.RELEASE:
+                    proposals = {name: data for name, _, data in primitive_inputs(state, info, 0.10)}
+                    np.testing.assert_allclose(proposals["place"][-6:-3],
+                                               env.goal[:3] - state["achieved_goal"][:3] + (0, RELEASE_CLEARANCE_M, 0),
+                                               atol=1e-6)
+                state, _, _, _, info = env.step(action)
+                if action == Action.PICKUP:
+                    self.assertTrue(info["pickup_event"])
+                    self.assertAlmostEqual(info["object_rise_m"], 0.0)
+                    proposals = {name: data for name, _, data in primitive_inputs(state, info, 0.10)}
+                    np.testing.assert_allclose(proposals["lift"][-3:], (1.0, 1.0, 0.10), atol=1e-6)
+            self.assertTrue(info["success"] and info["release_event"])
+            self.assertIsNone(info["pickup_center"])
+            _, info = env.reset(seed=11)
+            self.assertIsNone(info["pickup_center"])
+        finally:
+            env.close()
+
     def test_reach_lift_continues_through_pickup_and_requires_object_rise(self):
         manifest = MANIFEST.with_name("phase4-reach-contact.json")
         env = EnvironmentFactory("reaching", str(manifest), split="test", continuous=True,

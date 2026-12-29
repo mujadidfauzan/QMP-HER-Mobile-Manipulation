@@ -25,6 +25,7 @@ class CollectorTests(unittest.TestCase):
             self.assertTrue(last.truncated)
             self.assertEqual(float(last.next_observation["achieved_goal"][0]), 0.25)
             self.assertEqual(float(collector.observations[1]["achieved_goal"][0]), 0.0)
+            self.assertEqual(collector.infos[1], {"scenario_id": "toy-reach"})
             next_batch = collector.collect([0])
             self.assertEqual(next_batch.episodes[0].key, ("test", 0, 1))
             self.assertEqual(collector.accepted, 3)
