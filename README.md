@@ -84,26 +84,26 @@ Untuk memutar ulang semua skenario referensi di Unity headless, jalankan `python
 Profil continuous memakai SAC dengan actor Gaussian yang dibatasi `tanh`, dua critic yang menerima pasangan state–action, dan temperature entropy yang dipelajari. Profil ini memakai HER (`M1`) secara default. Tambahkan `--method M0` untuk baseline SAC murni pada task dan split yang sama. [Haarnoja et al., SAC Algorithms and Applications](https://arxiv.org/abs/1812.05905) · [SAC di Spinning Up](https://spinningup.openai.com/en/latest/algorithms/sac.html)
 
 - **Navigation** menerima dua angka dalam `[-1, 1]` untuk translasi maju/mundur (maksimal 10 cm) dan rotasi yaw (maksimal 15°). Unity menjalankan rotasi sebelum translasi. Untuk setiap fixture, lintasan langsung memicu tabrakan dengan collider furnitur, sedangkan rute memutar yang disimpan mencapai goal tanpa tabrakan.
-- **Stationary Reaching** menerima empat angka dalam `[-1, 1]` untuk delta wrist dalam frame `armBase` dan delta arm lift, maksimal 5 cm per komponen. Base diam. Goal posisi adalah pusat bounding box objek. Reward sukses memerlukan error Euclidean **kurang dari 5 cm** antara pusat end effector (`handSphereCenter`) dan goal. ID objek juga harus muncul di `arm.pickupableObjects`. Bola tangan Unity beradius 10 cm. Objek yang bergeser lebih dari 2 cm, rusak, atau lepas dari support mengakhiri episode dengan failure. [Metadata lengan ManipulaTHOR](https://ai2thor.allenai.org/manipulathor/documentation/#arm-metadata)
+- **Stationary Reaching** menerima empat angka dalam `[-1, 1]` untuk delta wrist dalam frame `armBase` dan delta arm lift, maksimal 5 cm per komponen. Base diam. Goal posisi adalah pusat bounding box objek. Episode sukses saat ID objek masuk `arm.pickupableObjects` dalam jangkauan hand sphere Unity beradius **10 cm** dan objek tetap stabil. Objek yang bergeser lebih dari 2 cm, rusak, atau lepas dari support mengakhiri episode dengan failure. [Metadata lengan ManipulaTHOR](https://ai2thor.allenai.org/manipulathor/documentation/#arm-metadata)
 
-Profil Reaching memakai `phase4-reach-pregrasp.json`. Split train berisi 52 pose awal normal dan 17 pose pregrasp yang menempatkan end effector sekitar 8 cm di atas target. Sampling seragam memberi peluang sekitar 25% untuk memulai dari pregrasp. Validation dan test memakai 9 dan 14 pose awal normal dari `phase4-reach-contact.json`. Skrip kualifikasi memeriksa reset Unity dan memutar referensi pregrasp sampai memenuhi ambang 5 cm. Training mengumpulkan pengalamannya sendiri dan HER memberi label tersendiri pada goal posisi hipotetis dengan toleransi 5 cm.
+Profil Reaching default memakai `phase4-reach-contact.json`, dengan 52 pose train, 9 pose validation, dan 14 pose test yang dikualifikasi untuk jangkauan hand sphere. Training mengumpulkan pengalamannya sendiri dan HER memberi label tersendiri pada goal posisi hipotetis dengan toleransi 5 cm.
 
 ```bash
 conda activate qmp-her
 export PYTHONPATH="$PWD/src"
 python -m mobile_qmp_her.train --config configs/phase4a-navigation-continuous.json --output runs/phase4a-nav-dr-seed11 &&
-python -m mobile_qmp_her.train --config configs/phase4b-reaching-continuous.json --startup-batch 2 \
-  --steps 50000 --validation-every 10000 --output runs/phase4b-reach-ee5cm-seed11
+python -m mobile_qmp_her.train --config configs/phase4b-reaching-continuous.json \
+  --output "runs/phase4b-reach-contact-seed11-$(date +%Y%m%d-%H%M%S)"
 ```
 
-Kedua profil remote memakai 16 worker headless. Checkpoint menyimpan konfigurasi reward dari run asalnya. Latih actor baru untuk mengukur keberhasilan policy dengan ambang 5 cm. Untuk evaluasi, gunakan `best-actor.pt` dari run tersebut, lalu jalankan evaluator dengan `--split test --all-scenarios`. Integrasi dengan target Mobile Pick-and-Place membutuhkan kontrak aksi yang bisa dipakai bersama oleh target dan primitive.
+Kedua profil remote memakai 16 worker headless. Checkpoint menyimpan konfigurasi reward dari run asalnya. Gunakan `best-actor.pt` dari run hand sphere 10 cm untuk menjalankan evaluator dengan `--split test --all-scenarios`. Integrasi dengan target Mobile Pick-and-Place membutuhkan kontrak aksi yang bisa dipakai bersama oleh target dan primitive.
 
-### Pilot reaching dari jarak menengah
+### Eksperimen reaching dengan ambang posisi 5 cm
 
-`phase4-reach-curriculum.json` menambahkan 17 pose train pada jarak end effector 15–25 cm dengan variasi yaw base. Referensi setiap pose mereproduksi sukses `< 5 cm` tanpa tabrakan atau pergeseran objek yang mengakhiri episode. Sampling mencakup 52 pose normal, 17 pregrasp, dan 17 pose menengah. Pakai split validation normal yang sama selama pilot agar checkpoint 50k–350k bisa dibandingkan langsung dengan run pregrasp.
+Profil `phase4b-reaching-5cm.json` memakai syarat tambahan jarak antarpusat `< 5 cm` dan manifest dengan 17 pose pregrasp. Untuk pilot jarak menengah, `phase4-reach-curriculum.json` menambahkan 17 pose train pada jarak end effector 15–25 cm dengan variasi yaw base. Referensi setiap pose mereproduksi sukses `< 5 cm` tanpa tabrakan atau pergeseran objek yang mengakhiri episode. Sampling mencakup 52 pose normal, 17 pregrasp, dan 17 pose menengah. Pakai split validation normal yang sama selama pilot agar checkpoint 50k–350k bisa dibandingkan langsung dengan run pregrasp.
 
 ```bash
-python -m mobile_qmp_her.train --config configs/phase4b-reaching-continuous.json \
+python -m mobile_qmp_her.train --config configs/phase4b-reaching-5cm.json \
   --manifest manifests/phase4-reach-curriculum.json --num-envs 16 --startup-batch 2 \
   --steps 350000 --validation-every 50000 --output runs/phase4b-reach-curriculum-350k-seed11
 ```
@@ -126,9 +126,9 @@ export PYTHONPATH="$PWD/src"
 python -m mobile_qmp_her.evaluate runs/phase4a-nav-dr-seed11/best-actor.pt \
   --split test --scenario-id floorplan24-detour-01 --backend window --video-fps 4 \
   --camera 0.645 2.48 1.23 -0.875 0.83 2.75 --video runs/phase4a-nav-dr-seed11/evaluation.mp4
-python -m mobile_qmp_her.evaluate runs/phase4b-reach-ee5cm-seed11/best-actor.pt \
+python -m mobile_qmp_her.evaluate runs/phase4b-reach-contact-seed11/best-actor.pt \
   --split test --scenario-id floorplan30-tabletop-01 --backend window --video-fps 1 \
-  --camera 1.694 1.99 -0.386 1.694 1.05 1.114 --video runs/phase4b-reach-ee5cm-seed11/evaluation.mp4
+  --camera 1.694 1.99 -0.386 1.694 1.05 1.114 --video runs/phase4b-reach-contact-seed11/evaluation.mp4
 ```
 
 ### Domain randomization
