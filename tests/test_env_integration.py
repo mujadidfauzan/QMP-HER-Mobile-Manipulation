@@ -144,6 +144,32 @@ class PrimitiveManifestTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("RUN_THOR") == "1", "requires the pinned Unity build")
 class ThorIntegrationTests(unittest.TestCase):
+    def test_distant_placement_starts_and_island_detour(self):
+        env = EnvironmentFactory("placement", str(MANIFEST.with_name("phase6-placement-distant.json")),
+                                 primitive_context=True)(0)
+        try:
+            for scenario in env.scenarios:
+                with self.subTest(scenario=scenario.id):
+                    options = {"scenario_id": scenario.id}
+                    observation, _ = env.reset(seed=11, options=options)
+                    metadata = env.controller.last_event.metadata
+                    self.assertNotIn(scenario.object_id, metadata["arm"]["pickupableObjects"])
+                    distance = np.linalg.norm(observation["achieved_goal"][[0, 2]] - np.asarray(scenario.start)[[0, 2]])
+                    self.assertGreater(distance, 1.0)
+                    if scenario.id.endswith("island-detour"):
+                        for _ in range(7):
+                            _, _, _, _, info = env.step(Action.FORWARD)
+                        self.assertIn("StandardIslandHeight", info["action_error"])
+                        env.reset(seed=11, options=options)
+                    for index, action in enumerate(scenario.reference_actions, 1):
+                        _, _, terminated, truncated, info = env.step(action)
+                        self.assertTrue(info["action_success"], info["action_error"])
+                        self.assertFalse(truncated)
+                        self.assertEqual(terminated, index == len(scenario.reference_actions))
+                    self.assertTrue(info["success"] and info["release_event"])
+        finally:
+            env.close()
+
     def test_q_switch_inputs_follow_the_scripted_placement_state(self):
         from mobile_qmp_her.algorithms.q_switch import RELEASE_CLEARANCE_M, primitive_inputs
 

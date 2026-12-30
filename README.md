@@ -210,3 +210,9 @@ python -m mobile_qmp_her.train --config configs/phase6-placement-pilot.json --me
 python -m mobile_qmp_her.train --config configs/phase6-placement-pilot.json --method M1 \
   --output "runs/phase6-m1-seed11-$stamp"
 ```
+
+### Bantuan primitive dengan batas transisi
+
+Untuk menguji M4 dengan bantuan sementara, tambahkan `--primitive-until 650000` pada run 1 juta transisi. Setelah warm-up, Q-switch berlaku hingga transisi global 650.000. Mulai transisi 650.001, actor utama mengumpulkan pengalaman sendiri dengan probabilitas eksplorasi yang sama. Replay, HER, dan optimizer tetap berjalan. Jika opsi dihilangkan, Q-switch tetap aktif sepanjang run di luar eksplorasi.
+
+Run M4 menyimpan `action_selection.jsonl.gz` dengan satu baris per transisi, termasuk ID worker, episode, langkah, aksi, dan mode (`warmup`, `random_exploration`, `q_switch`, atau `target_actor`). Untuk keputusan Q-switch, log juga memuat skor dan sumber tiap kandidat serta semua sumber yang mengusulkan aksi terpilih. Baca dengan `gzip -cd runs/NAMA_RUN/action_selection.jsonl.gz | head`.

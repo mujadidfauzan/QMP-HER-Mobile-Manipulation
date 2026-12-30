@@ -2,8 +2,10 @@
 
 import argparse
 from collections import deque
+from contextlib import nullcontext
 from dataclasses import asdict, dataclass, fields, replace
 from hashlib import sha256
+import gzip
 import json
 from pathlib import Path
 import platform
@@ -58,6 +60,7 @@ class RunConfig:
     nav_checkpoint: str | None = None
     reach_checkpoint: str | None = None
     exploration_probability: float = 0.0
+    primitive_until: int | None = None
 
     def __post_init__(self):
         if self.task not in ("toy", "navigation", "reaching", "placement") or self.method not in METHODS:
@@ -69,6 +72,8 @@ class RunConfig:
             raise ValueError("M4 requires discrete placement and both primitive checkpoints")
         if self.method != "M4" and (self.nav_checkpoint or self.reach_checkpoint):
             raise ValueError("Primitive checkpoints require method M4")
+        if self.primitive_until is not None and (self.method != "M4" or self.primitive_until < 0):
+            raise ValueError("Primitive cutoff requires M4 and a nonnegative transition count")
         if not 0 <= self.exploration_probability <= 1 or (self.exploration_probability and self.action_mode != "discrete"):
             raise ValueError("Post-warm-up random exploration requires discrete actions and a probability in [0, 1]")
         if min(self.steps, self.num_envs, self.batch_size, self.replay_capacity, self.log_every) < 1:
@@ -205,7 +210,11 @@ def train(config, output):
     latencies = deque(maxlen=4096)
     validation_seconds = 0.0
     startup = perf_counter()
+    primitive_until = config.steps if config.primitive_until is None else config.primitive_until
+    trace_context = (gzip.open(output / "action_selection.jsonl.gz", "xt", compresslevel=1, encoding="utf-8")
+                     if q_switch is not None else nullcontext())
     with (
+        trace_context as action_log,
         ParallelCollector(
             factory, config.num_envs, seed=config.seed, run_id=run_id,
             startup_batch=config.startup_batch, timeout=config.timeout,
@@ -218,6 +227,7 @@ def train(config, output):
             before = collector.accepted
             count = min(config.num_envs, config.steps - before)
             random_count = min(count, max(0, config.warmup - before))
+            decisions = {}
             if action_shape:
                 actions = np.empty((count, *action_shape), dtype=np.float32)
                 actions[:random_count] = rng.uniform(-1, 1, size=(random_count, *action_shape))
@@ -233,19 +243,36 @@ def train(config, output):
                     explored = rng.random(len(policy_actions)) < config.exploration_probability
                     policy_actions[explored] = rng.choice(legal_actions, size=int(explored.sum()))
                     exploratory_transitions += int(explored.sum())
-                if q_switch is not None and not explored.all():
-                    switch_start = perf_counter()
-                    indices = np.flatnonzero(~explored)
-                    policy_actions[indices] = q_switch.select(
-                        [observations[i] for i in indices],
-                        [collector.infos[random_count + i] for i in indices],
-                        inputs[indices], policy_actions[indices],
-                    )
-                    q_switch_seconds += perf_counter() - switch_start
+                if q_switch is not None:
+                    eligible = before + random_count + np.arange(len(policy_actions)) < primitive_until
+                    indices = np.flatnonzero(eligible & ~explored)
+                    if indices.size:
+                        switch_start = perf_counter()
+                        selected, trace = q_switch.select(
+                            [observations[i] for i in indices],
+                            [collector.infos[random_count + i] for i in indices],
+                            inputs[indices], policy_actions[indices],
+                        )
+                        policy_actions[indices] = selected
+                        decisions.update((random_count + int(i), {"mode": "q_switch", **entry})
+                                         for i, entry in zip(indices, trace))
+                        q_switch_seconds += perf_counter() - switch_start
+                    for i in np.flatnonzero(explored):
+                        decisions[random_count + int(i)] = {"mode": "random_exploration"}
                 actions[random_count:] = policy_actions
             collect_start = perf_counter()
             result = collector.collect(actions)
             latencies.append(perf_counter() - collect_start)
+            if action_log is not None:
+                action_log.writelines(
+                    json.dumps({
+                        "transition": before + i + 1, "worker": info["worker_id"],
+                        "episode": info["episode_id"], "step": info["step_id"],
+                        "scenario": info["scenario_id"], "action": int(actions[i]),
+                        **decisions.get(i, {"mode": "warmup" if i < random_count else "target_actor"}),
+                    }, separators=(",", ":")) + "\n"
+                    for i, info in enumerate(result.infos)
+                )
             for episode in result.episodes:
                 replay.add(episode)
                 complete_episodes += 1
@@ -296,6 +323,8 @@ def train(config, output):
                 line = json.dumps(progress)
                 logs.write(line + "\n")
                 logs.flush()
+                if action_log is not None:
+                    action_log.flush()
                 report_progress(config, progress)
                 next_log = (collector.accepted // config.log_every + 1) * config.log_every
             if validation_env is not None and (
@@ -363,6 +392,7 @@ def arguments():
     parser.add_argument("--utd", type=float)
     parser.add_argument("--action-gain-jitter", type=float)
     parser.add_argument("--exploration-probability", type=float)
+    parser.add_argument("--primitive-until", type=int, help="Last global transition eligible for Q-switch (M4)")
     parser.add_argument("--nav-checkpoint")
     parser.add_argument("--reach-checkpoint")
     return parser.parse_args()

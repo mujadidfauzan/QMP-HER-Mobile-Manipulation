@@ -140,10 +140,17 @@ class QSwitch:
         scores = torch.minimum(*(critic(batch) for critic in self.learner.targets)).cpu().numpy()
         if not np.isfinite(scores).all():
             raise FloatingPointError("Q-switch critic scores must be finite")
-        chosen = []
+        chosen, decisions = [], []
         for scores_i, pool, info in zip(scores, candidates, infos):
             action, full_greedy = rank_candidates(scores_i, pool, self.legal_actions)
             chosen.append(action)
+            decisions.append({
+                "selected_sources": pool[action],
+                "candidates": [
+                    {"action": candidate, "sources": sources, "score": float(scores_i[candidate])}
+                    for candidate, sources in sorted(pool.items())
+                ],
+            })
             self.counts["decisions"] += 1
             self.counts["unique_candidates"] += len(pool)
             self.counts["duplicates"] += sum(map(len, pool.values())) - len(pool)
@@ -153,7 +160,7 @@ class QSwitch:
             state = "held" if info["held"] else "free"
             for source in pool[action]:
                 self.selected[f"{state}/{source}"] += 1 / len(pool[action])
-        return np.asarray(chosen, dtype=np.int64)
+        return np.asarray(chosen, dtype=np.int64), decisions
 
     def metrics(self):
         decisions = self.counts["decisions"]
