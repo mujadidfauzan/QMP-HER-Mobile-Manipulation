@@ -61,6 +61,7 @@ class RunConfig:
     reach_checkpoint: str | None = None
     exploration_probability: float = 0.0
     primitive_until: int | None = None
+    primitive_mix_until: int | None = None
 
     def __post_init__(self):
         if self.task not in ("toy", "navigation", "reaching", "placement") or self.method not in METHODS:
@@ -74,6 +75,11 @@ class RunConfig:
             raise ValueError("Primitive checkpoints require method M4")
         if self.primitive_until is not None and (self.method != "M4" or self.primitive_until < 0):
             raise ValueError("Primitive cutoff requires M4 and a nonnegative transition count")
+        if self.primitive_mix_until is not None and (
+            self.method != "M4" or self.primitive_mix_until <= self.warmup
+            or (self.primitive_until is not None and self.primitive_mix_until > self.primitive_until)
+        ):
+            raise ValueError("Primitive mix requires M4 and must end after warm-up and within the assistance period")
         if not 0 <= self.exploration_probability <= 1 or (self.exploration_probability and self.action_mode != "discrete"):
             raise ValueError("Post-warm-up random exploration requires discrete actions and a probability in [0, 1]")
         if min(self.steps, self.num_envs, self.batch_size, self.replay_capacity, self.log_every) < 1:
@@ -139,6 +145,7 @@ def train(config, output):
     if config.device == "cpu":
         torch.set_num_threads(1)
     rng = np.random.default_rng(config.seed)
+    mix_rng = np.random.default_rng(np.random.SeedSequence(config.seed, spawn_key=(2,)))
     factory = config.factory(output, primitive_context=config.method == "M4")
     prototype = factory(0)
     goal_spec = prototype.goal_spec
@@ -167,7 +174,7 @@ def train(config, output):
         learner = DiscreteSAC(input_size, prototype.action_space.n, legal_actions, **settings)
     q_switch = None
     if config.method == "M4":
-        from mobile_qmp_her.algorithms.q_switch import QSwitch
+        from mobile_qmp_her.algorithms.q_switch import QSwitch, at_approach_pose
 
         q_switch = QSwitch(config.nav_checkpoint, config.reach_checkpoint, learner)
     replay = EpisodeReplay(
@@ -244,17 +251,21 @@ def train(config, output):
                     policy_actions[explored] = rng.choice(legal_actions, size=int(explored.sum()))
                     exploratory_transitions += int(explored.sum())
                 if q_switch is not None:
-                    eligible = before + random_count + np.arange(len(policy_actions)) < primitive_until
-                    indices = np.flatnonzero(eligible & ~explored)
+                    transitions = before + random_count + 1 + np.arange(len(policy_actions))
+                    eligible = (transitions <= primitive_until) & ~explored
+                    early = transitions <= (config.primitive_mix_until or 0)
+                    early_indices = np.flatnonzero(eligible & early)
+                    eligible[early_indices] = mix_rng.random(len(early_indices)) < 0.5
+                    indices = np.flatnonzero(eligible)
                     if indices.size:
                         switch_start = perf_counter()
                         selected, trace = q_switch.select(
                             [observations[i] for i in indices],
                             [collector.infos[random_count + i] for i in indices],
-                            inputs[indices], policy_actions[indices],
+                            inputs[indices], policy_actions[indices], primitive_only=early[indices],
                         )
                         policy_actions[indices] = selected
-                        decisions.update((random_count + int(i), {"mode": "q_switch", **entry})
+                        decisions.update((random_count + int(i), entry)
                                          for i, entry in zip(indices, trace))
                         q_switch_seconds += perf_counter() - switch_start
                     for i in np.flatnonzero(explored):
@@ -269,6 +280,11 @@ def train(config, output):
                         "transition": before + i + 1, "worker": info["worker_id"],
                         "episode": info["episode_id"], "step": info["step_id"],
                         "scenario": info["scenario_id"], "action": int(actions[i]),
+                        "at_source_after_step": bool(at_approach_pose(
+                            np.array([info["base_position"][0], info["base_position"][2], np.deg2rad(info["base_yaw_deg"])]),
+                            np.asarray(info["source_approach"]),
+                        )),
+                        "pickup_event": info["pickup_event"],
                         **decisions.get(i, {"mode": "warmup" if i < random_count else "target_actor"}),
                     }, separators=(",", ":")) + "\n"
                     for i, info in enumerate(result.infos)
@@ -393,6 +409,7 @@ def arguments():
     parser.add_argument("--action-gain-jitter", type=float)
     parser.add_argument("--exploration-probability", type=float)
     parser.add_argument("--primitive-until", type=int, help="Last global transition eligible for Q-switch (M4)")
+    parser.add_argument("--primitive-mix-until", type=int, help="Last transition of the 50:50 primitive-Q/actor phase after exploration")
     parser.add_argument("--nav-checkpoint")
     parser.add_argument("--reach-checkpoint")
     return parser.parse_args()

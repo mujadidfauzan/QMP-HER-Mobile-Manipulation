@@ -32,6 +32,11 @@ def rank_candidates(scores, candidates, legal_actions):
     return max(proposed, key=scores.__getitem__), max(legal, key=scores.__getitem__)
 
 
+def at_approach_pose(base_pose, goal):
+    return (np.linalg.norm(goal[:2] - base_pose[:2]) <= 0.05
+            and abs(wrap_angle(goal[2] - base_pose[2])) <= np.deg2rad(7.5))
+
+
 def primitive_inputs(observation, info, lift_height):
     """Produce primitive policy inputs from the current placement state, in their native frames."""
     state = observation["observation"][:SHARED_STATE_SIZE]
@@ -40,8 +45,7 @@ def primitive_inputs(observation, info, lift_height):
     base_pose = np.asarray((base[0], base[2], yaw))
     for source in ("source_approach", "destination_approach"):
         goal = np.asarray(info[source])
-        if (np.linalg.norm(goal[:2] - base_pose[:2]) > 0.05
-                or abs(wrap_angle(goal[2] - yaw)) > np.deg2rad(7.5)):
+        if not at_approach_pose(base_pose, goal):
             yield source, NAVIGATION, NAVIGATION.policy_input({
                 "observation": state, "achieved_goal": base_pose, "desired_goal": goal,
             })
@@ -117,8 +121,9 @@ class QSwitch:
         self.score_gap = 0.0
 
     @torch.inference_mode()
-    def select(self, observations, infos, inputs, target_actions):
-        candidates = [{int(action): ["target"]} for action in target_actions]
+    def select(self, observations, infos, inputs, target_actions, *, primitive_only):
+        candidates = [{} if only else {int(action): ["target"]}
+                      for action, only in zip(target_actions, primitive_only)]
         proposals = defaultdict(list)
         for i, (observation, info) in enumerate(zip(observations, infos)):
             for source, spec, features in primitive_inputs(observation, info, self.lift_height):
@@ -141,10 +146,15 @@ class QSwitch:
         if not np.isfinite(scores).all():
             raise FloatingPointError("Q-switch critic scores must be finite")
         chosen, decisions = [], []
-        for scores_i, pool, info in zip(scores, candidates, infos):
+        for scores_i, pool, info, target, only in zip(scores, candidates, infos, target_actions, primitive_only):
+            if not pool:
+                chosen.append(int(target))
+                decisions.append({"mode": "target_actor_fallback", "selected_sources": ["target"], "candidates": []})
+                continue
             action, full_greedy = rank_candidates(scores_i, pool, self.legal_actions)
             chosen.append(action)
             decisions.append({
+                "mode": "primitive_q_switch" if only else "q_switch",
                 "selected_sources": pool[action],
                 "candidates": [
                     {"action": candidate, "sources": sources, "score": float(scores_i[candidate])}
